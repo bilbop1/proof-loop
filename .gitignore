@@ -1,0 +1,6 @@
+*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/references/
+!/references/*.md
