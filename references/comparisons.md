@@ -24,6 +24,22 @@ Before the first result, choose one outcome, the minimum useful difference and a
 4. Run candidates in both orders when caching, load or position could matter. Keep the misses. Explain exclusions. With few runs, show individual results and avoid promises about typical or worst-case performance.
 5. Fix the specific defect, then repeat against the same control. Keep a separate fresh example for confirmation. If you tune on the fresh example, count it as development evidence from then on.
 
+## The day identical code beat itself
+
+Before timing a rewrite of a database audit, we put the original program behind both labels. Both sides read the same snapshot and returned the same results. The following times are medians in milliseconds from one eight-pair control.
+
+| Order | P | Q | Apparent saving for P |
+| --- | ---: | ---: | ---: |
+| P first | 1,528 | 1,598 | 4.4% |
+| Q first | 1,325 | 1,955 | 32.2% |
+| Combined | 1,414 | 1,677 | 15.7% |
+
+P won six pairs. Our proposed rule would have accepted it. The entire apparent gain came from a test in which the code never changed.
+
+We kept that failed run. Before scoring a rewrite we required a material saving in each order and corroboration from process CPU time. We repeated the unchanged control. Neither label qualified. That narrowed one source of error. The right margin for your task depends on normal variability, how often the code runs and how much a mistake costs.
+
+**Try it.** Hide the original behind two labels. Run both orders on the same inputs. If your rule selects a winner, fix the experiment before optimizing the code. Keep the failed control in your report.
+
 ## When taste matters
 
 If independent review is available and permitted, hide authorship, proposed fixes and prior scores. Give reviewers the same task, artifacts and conditions. Let them prefer either version, call a tie or reject both. Ask for the exact spot that decided the choice and what the user would notice there.
