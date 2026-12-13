@@ -27,7 +27,7 @@ Send work to whoever already knows the project when you can. Give independent qu
 
 If the work gets stuck, [trace the last place the instruction arrived](references/handoffs.md). Apply corrections to the work they affect. A message can arrive after a decision has changed. Verify what the next person did with it before reporting success.
 
-Give the user's top priority helpers and machines first. Sweeps and dormant projects get leftover capacity. When a hold or a missing key blocks that priority, treat it as the top bug: assign someone to clear the cause or find another local path, and report that progress instead of repeating the hold.
+Give the user's top priority helpers and machines first. Sweeps and dormant projects get leftover capacity. When a hold or a missing key blocks that priority, treat it as the top bug: assign someone to clear the cause or find another local path, and report that progress instead of repeating the hold. Keep a standing domain-expert challenge in the loop for each recurring vertical (not a one-off check), and periodically prune bloated rules or duplicate automations so checks stay self-healing instead of piling up.
 
 ## Challenge the part that matters most
 
