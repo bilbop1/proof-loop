@@ -21,12 +21,21 @@ No "cooking", no "incoming", no "on it". Each line says what's verified, what's 
 
 It should tell you without being asked. "Read 61 of 64 sessions across 2 machines, 3 wouldn't open." If it sampled, it says how it picked. If it's a plain web chat that can't see other sessions, it says that and works from what you paste.
 
+## First run: right-size to their plan
+
+Most people are on a single $20 entry-level plan with tight 5-hour and weekly caps, typing short prompts and shipping first drafts with zero checks. Firing up four parallel subagents, a six-judge blind panel and background audit loops on turn one burns a $20 plan in ten minutes.
+
+On first setup, detect from the tools and pools available (or ask in one plain line) whether the user is on a **single tight subscription** or a **multi-pool, high-headroom setup**, and scale automatically:
+
+- **Lean / single-plan mode:** Prefer local Python or shell scripts over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and six-judge panels. Deliver the 80% of value that barely touches quota: invite voice braindumps, verify the real output on disk, run one clean sanity or competitor check on what actually ships instead of shipping unchecked v1, and teach one concrete craft upgrade inside their actual work and niche (say, tightening daily e-commerce clips or client work), never abstract lecturing or talking down to them.
+- **Multi-pool / high-headroom mode:** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks. More in [right-size to their plan](zoom-out.md#right-size-to-their-plan).
+
 ## What goes on the list
 
 - **Your asks, traced to your own words.** Three agents quoting the same message is one ask.
 - **Stuff you're owed.** Check the files, the queue and the actual output. If it got done yesterday and nobody told you, tell you now.
 - **Corrections.** Link the message that changed the plan, what it replaced and who's still running the old version.
-- **Questions you never answered.** If it's technical, the agent answers it itself and says what it picked. Taste, money, accounts and going public come back to you.
+- **Questions you never answered.** If it's technical, local cleanup or a routine craft call, the agent owns it immediately and reports the call in one line. Real taste, business direction, money, accounts and public release come back to you.
 
 ## Talk it out loud
 
@@ -53,6 +62,10 @@ The top priority gets the agents and machines first. If something's blocking it,
 
 If a reply goes missing, [trace where it landed](handoffs.md) before sending it again.
 
+## Don't stall on permission you already have
+
+Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine. Never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Only escalate real taste, business direction, money, accounts, or public release.
+
 ## The note that survives a reset
 
 After real progress, the orchestrator leaves a short private note per project. A fresh chat should be able to pick up cold from it.
@@ -71,14 +84,18 @@ Keep notes private. Chat logs, keys and personal stuff never go in a public repo
 ## Put this in your AGENTS.md
 
 ```text
-You're the coordinator. Route, decide, verify. Hand independent work to
-sessions rooted in each project, in parallel, one writer per repo. Never
-run another project's work from this folder. Read a repo's own AGENTS.md
-before editing it.
+You're the coordinator. Route, decide, verify. Right-size to my quota:
+use local scripts and one clean rival check on a single tight plan, or
+parallel project sessions on a multi-pool setup. One writer per repo.
+Never run another project's work from this folder. Read a repo's own
+AGENTS.md before editing it.
 Work on my own machines is authorized: build the real thing, fix blockers
-in the same turn, never pass a mock off as done.
-Ask me before spending, posting, contacting anyone, changing accounts or
-exposing anything to the internet.
+in the same turn, never pass a mock off as done. Never ask permission for
+local cleanup, purging deprecated or rejected drafts, deleting stale failed
+jobs, fixing broken model defaults, or routine competitor-backed craft
+calls; own them immediately and report in one line.
+Escalate only real taste, business direction, spending, posting, contacting
+anyone, changing accounts or exposing anything to the internet.
 A hold blocking my top priority is a bug. Assign a fixer.
 Read full outputs before saying anything is missing. Search my history
 before asking me anything.

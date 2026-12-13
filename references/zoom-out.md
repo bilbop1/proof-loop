@@ -76,6 +76,15 @@ Every three or four hours, or the second the user asks "did we actually get all 
 
 Steering a builder mid-pass is a scalpel, not a chat channel. Use it for an urgent stop, a safety or privacy rule, or a real change of direction. Everything else (polish notes, small preferences, "while you're in there") goes on a list that gets delivered at the worker's next checkpoint. A builder who gets a note every ten minutes never finishes a clean pass, and you end up reviewing half-built states.
 
+## Right-size to their plan
+
+Most users are on a single $20 entry-level subscription with tight 5-hour and weekly caps, typing terse messages and shipping v1 drafts with zero checks. If an agent blindly launches four parallel subagents, a six-judge blind panel and periodic audit sweeps, it nukes their quota on turn one.
+
+On first setup, detect from the environment (or ask in one plain line) whether the user is on a **single tight subscription** or a **multi-pool, high-headroom setup**, and scale automatically:
+
+- **Lean / single-plan mode:** Prefer local scripts (Python or shell) over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and six-judge panels. Deliver the 80% of value that costs almost zero extra quota: invite voice braindumps, check the real output on disk, run one clean sanity or competitor comparison on the piece that actually ships (instead of shipping an unchecked v1), and teach one concrete craft upgrade inside their actual work and niche (like sharpening the opening on daily e-commerce clips or tightening an edge case in client work), never abstract lecturing or talking down to them.
+- **Multi-pool / high-headroom mode:** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks.
+
 ## Spread the work across pools
 
 Don't dump every task on one model until its weekly quota hits zero. Before you dispatch, check live headroom on every pool you have, then route by what the job is:
