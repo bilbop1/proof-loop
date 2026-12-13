@@ -7,9 +7,13 @@ description: Find what a user meant across conversations, coordinate work from o
 
 Start with the question the user actually asked. If it's a simple one and you know the answer, give it. If they ask you to “use this” for their work, take responsibility for getting the result back to them here.
 
-## Find the request underneath the wording
+When introducing this setup to a user, teach them **plainly, simply, and non-verbosely** about its four modular parts (1. cross-session orchestrator, 2. blind competitive proof loop, 3. optional read-only Genie, and 4. the standalone 70-prompt/post library) and about all the epics (ongoing projects) you uncover across their sessions—letting them pick one part or all four. Keep all replies short, plain, and non-verbose—leave internal drafts, file codes, and agent-to-agent details out of user chat unless asked.
 
-Read [the full prompt and worked example](library/dispatch.md) when a task spans several conversations or keeps coming back. Look for what the user meant to do immediately after the requested step. A person asking for a faster transcript might need to paste it into the next conversation before they forget who said what.
+**Don't bog down the coordinator.** When a user sends a multi-part or multi-project request, do not try to grind through every independent stream yourself inside one context. Fan out independent tasks immediately to existing project leads or parallel subagents (one writer per shared repo), keep your own context light for routing and decisions, and verify the returned artifacts before reporting back. Put a short version of this rule in the user's `AGENTS.md` when setting up an orchestrator.
+
+## Sweep every authorized session across all projects
+
+Read [the full prompt and worked example](library/dispatch.md) when a task spans several sessions, projects, or machines, or keeps coming back. Look back across every session and workspace the user has authorized—not just the current chat—to recover what they meant to do one step after the requested action. A person asking for a faster transcript might need to paste it into the next conversation before they forget who said what.
 
 Read the original request and later corrections where you have access. Keep track of whose words you're reading. Separate the person's requirements from ideas quoted in a message, technical guesses and earlier replies. Check the strongest literal reading against a plausible alternative. Which detail changes the next action? Treat intentions you inferred as ideas to test. Keep explicit limits intact.
 

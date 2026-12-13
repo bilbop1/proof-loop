@@ -2,38 +2,58 @@
 
 I got tired of being the only one who remembered what I told the other chat.
 
-I had one chat working on a video, another fixing my recording setup, and a third helping me plan the next thing. Every time I switched tabs, I had to explain what the other two had figured out. Half the time I forgot something.
+I had one session working on a video, another fixing my recording setup, and a third planning the next thing—across different tabs, projects, and machines. Every time I switched, I had to explain what the other sessions had already figured out. Half the time something got dropped.
 
-So I started asking one chat to go back through the others and figure out what I was actually trying to get done. Then I gave it a second job. **Find the best example of the thing we're making and try to beat it.**
+So I built a **modular, four-headed setup** you can run all together or split apart depending on what you actually need:
 
-This is the collection of prompts I wish I'd had when I started.
+## A four-headed beast — use all four or just one
 
-## Try this in the chat you use most
+| Head | What it does | Use it alone? |
+| --- | --- | --- |
+| **1. Cross-Session Orchestrator** (`SKILL.md` + `references/orchestrator.md`) | Sweeps the last two weeks of every prompt you've shared across **every session on your system(s) and all projects**, recovers what you actually meant, catches dropped promises and buried corrections, **delegates separate workstreams to subagents/leads so the orchestrator never bogs down**, and brings verified results back to one chat. | Yes — drop into your main coding/workspace agent. |
+| **2. Blind Proof Loop** (`SKILL.md` + `library/watch.md`, `references/comparisons.md`) | Protects your working baseline, puts your most important result head-to-head against the **strongest real-world alternative** you'd actually lose to, lets an independent blind judge pick without knowing which is which, and fixes what loses. | Yes — run it on a single project or deliverable. |
+| **3. Genie** (`skills/genie/SKILL.md`) | **Strictly read-only** catch-up across all projects (*"What did I miss?"*). Tells you what's actually running, what's only scheduled, what stalled, and what needs you—without editing files, starting work, or sending anything. | Yes — separate optional skill you can install by itself. |
+| **4. Prompt & Post Library** (`library/phrases.md`, `library/posts.md`, `references/field-guide.md`) | **70 real prompts**, **23 sourced posts** (with failure modes), and **14 field-guide questions** you can cherry-pick one at a time in any ordinary chat—zero install, zero orchestration required. | Yes — copy one line into any chat right now. |
 
-Paste the block in the chat where you work. If it can't see your other chats, add the relevant parts underneath. Take out personal details first.
+**Modular all the way down:** you don't need to install the whole system to get value. Grab one question from the library, install only [Genie](skills/genie/SKILL.md), run only the blind comparison loop, or wire all four heads together across your machines.
+
+> **Important note for your `AGENTS.md`:** If you run Head 1 (the Orchestrator), put an explicit **no-bogdown delegation rule** in your `AGENTS.md`: the coordinator routes, delegates independent workstreams to subagents/project leads in parallel (keeping one writer per repo), and verifies returned artifacts—it does **not** try to grind through 10 heavy tasks itself inside one bloated chat.
+
+## Try the full setup in your main agent
+
+Paste this in the agent that can see your sessions and workspaces. (If you're in a single-chat web app that can't read other sessions, paste or attach the relevant threads underneath—and the agent should tell you plainly what it couldn't see instead of pretending.)
 
 ```text
 Read https://github.com/bilbop1/proof-loop/blob/main/SKILL.md and use it.
 
-Look back through the last two weeks of work I've shared with you.
+First, teach me plainly, simply, and non-verbosely (no jargon, no wall of text)
+about the four modular parts of this repo and—once you sweep my sessions—about
+all the epics (big ongoing projects) you found and which parts fit my setup.
+
+Then look back through the last two weeks of every prompt I've shared
+across every session on my system(s) — ALL PROJECTS I've given you access to.
 What keeps coming up that we still haven't solved?
 What would still disappoint me if you did exactly what I asked last time?
 
-Pick up the work from here. Give separate parts to other agents
-when they can help. Keep track of who owes me what.
+Pick up the work from here, and do NOT bog yourself down doing every
+independent stream yourself—delegate separate workstreams to other agents
+or project leads in parallel (one writer per shared repo), track who owes
+me what, and verify the actual results when they come back.
 
 Take the result that matters most and put it up against the best
 real example you can find. Let someone who didn't make ours
 compare them without knowing which is which. Fix what loses.
 Show me what changed and where the other one is still better.
 
-If you can't read something or bring in a second opinion, tell me.
-Use what you have and leave a note I can carry into the next chat.
+Keep your updates short, plain, and non-verbose. Leave internal
+details between agents unless I ask. If you can't read other sessions,
+machines, or bring in an independent judge, tell me plainly.
+Use what you have and leave a note I can carry into the next session.
 ```
 
-Here's a quick way to try it. One chat planned a Friday concert in the auditorium. In another, the concert moved to the gym. Your invitation says Gym, but where does **Add to calendar** send your guests? Ask your assistant to check both.
+Here's a quick way to test it. One session planned a Friday concert in the auditorium. In another, the concert moved to the gym. Your invitation says Gym, but where does **Add to calendar** send your guests? Ask your assistant to check both.
 
-If the chat can't open links, [download the whole folder](https://github.com/bilbop1/proof-loop/archive/refs/heads/main.zip) and give it to your assistant. Keep your conversations private.
+If your chat can't open links, [download the whole folder](https://github.com/bilbop1/proof-loop/archive/refs/heads/main.zip) and hand it over. Keep your conversations private.
 
 ## Want a catch-up without starting any work?
 
