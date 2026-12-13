@@ -1,90 +1,79 @@
-# Compare against the strongest alternative
+# Put it up against the best thing out there
 
-What result would make you keep the old version? What would convince you to use a competitor instead? Decide before seeing the scores.
+Agents love telling you their work is good. Duh, they made it. The only score I trust anymore is ours against the strongest real alternative, judged blind by somebody who made neither, with both sides allowed to lose.
+
+The bar I set for my own stuff: "11 out of 10 versus our competitors' 9 out of 10." Matching the leader is the floor.
+
+Before you look at any scores, decide what would make you keep the old version and what would make you just use the competitor instead.
 
 ## Pick the right opponent
 
-Choose the control that would change the decision.
-
-| Claim | Control | Catch |
+| What you're claiming | Test it against | The catch |
 | --- | --- | --- |
-| The fix works | The last version that reproduces the bug | A test that also succeeds on the broken version teaches you little. |
-| This is faster | The version people actually use, on the same input and hardware | Match first use to first use. Measure warmed or cached requests separately. |
-| This is easier to follow | A strong example for the same audience and task | Ask a fresh reader to complete the task. A preference vote cannot establish comprehension. |
-| This beats the competition | The strongest relevant external example you can legally inspect | Match the audience, format, budget and viewing conditions. If the best example is inaccessible, narrow the claim to the examples reviewed. |
-| This new instruction earns its cost | The original request with the same tools and ordinary context | Verify which instructions each worker actually received. Removing a copy from one file may leave another loaded. |
+| The fix works | The last version that still has the bug | A test that also passes on the broken version proves nothing. |
+| It's faster | What people actually use, same input, same hardware | Match first run to first run. Warm or cached runs get their own number. |
+| It's easier to follow | A strong example for the same audience and task | Have a fresh person actually do the task. A preference vote can't prove they understood it. |
+| It beats the competition | The best relevant thing you can legally look at | Same audience, format, budget and viewing conditions. Can't get the best one? Shrink the claim to what you actually tested. |
+| This new rule is worth it | The same task without the rule, same tools | Check which rules each agent actually loaded. A copy in another file can sneak back in. |
 
-For a competitive challenge, keep **both** the current best version and a real outside reference. Look for the alternative the intended user would actually choose. Record its source, version and the evidence that makes it a strong match. A top-performing opening for the same audience or a widely used importer that handles the same format gives you something concrete to beat. Popularity helps select a reference. It doesn't decide the test.
+For a competitive test, keep both your current best and a real outside reference. Find the thing your actual audience would pick instead of you. Write down where it came from and why it's a fair match. The top video in your niche at the same length, or the importer everybody already uses on the same messy files, gives you something concrete to beat. Popularity helps you pick the opponent. It doesn't decide the test.
 
-If the best reference is inaccessible, name the gap. If nothing comparable exists, test the user's actual task against the incumbent and report the external comparison as untested. A weak substitute or a rival invented by the maker can't establish a win.
+If the best opponent is off limits, say so. If nothing comparable exists, test against what you had before and call the outside comparison untested. A weak stand-in, or a rival the maker invented, can't give you a win.
 
-Before the first result, choose one outcome, the minimum useful difference and any behavior that cannot regress. Respect the user's threshold. Label any working threshold you choose. A hard requirement can veto an attractive average.
+Before the first result, pick one outcome, the smallest difference that would matter and anything that isn't allowed to get worse. A hard requirement can veto a great average.
 
-Reserve enough of the available quota to retest the best candidate on fresh evidence. Count failed attempts and review costs. If nobody set a quota, pick a small set of distinct causes you can test with the resources already available. Don't spend money or send private material to a reviewer without authority.
+Save enough budget to retest the winner on something fresh. Count the failed tries and the review cost too. Don't spend money or send private stuff to an outside reviewer without permission.
 
-## Run the comparison
+## Run it
 
-1. Preserve both versions. Record enough to rerun the decisive check with the same input. Choose an ordinary case, a known failure and, where it matters, a new case you will leave untouched until the change is ready.
-2. Change one thing when you need to identify a cause. If several things change together, report what the combination did. Keep setup, retries, review and recovery costs visible.
-3. Ensure the test can fail. For a parser, include malformed input and an unusual but valid example. For a detector, check a convincing lookalike where intervention would be wrong. A fix can eliminate every reported miss by flagging everything.
-4. Run candidates in both orders when caching, load or position could matter. Keep the misses. Explain exclusions. With few runs, show individual results and avoid promises about typical or worst-case performance.
-5. Fix the specific defect, then repeat against the same control. Keep a separate fresh example for confirmation. If you tune on the fresh example, count it as development evidence from then on.
+1. **Keep both versions.** Save enough to rerun the deciding check on the same input. Use a normal case, a known failure and, when it matters, a fresh case you don't touch until the change is ready.
+2. **Change one thing** when you need to know what caused the difference. If several things changed at once, report what the bundle did.
+3. **Make sure the test can fail.** A parser test needs broken input and a weird-but-valid example. A detector needs a convincing lookalike it should ignore. A "fix" can clear every reported miss by flagging everything.
+4. **Run both orders** whenever caching, load or position could matter. Keep the misses. Explain anything you threw out. With only a few runs, show every result and skip the promises about typical performance.
+5. **Fix the specific problem, then rerun against the same opponent.** Keep a separate fresh case for confirmation. Once you've tuned on it, it's not fresh anymore.
 
-### Code has to deliver the result
-
-For an importer, run the incumbent, candidate and strongest comparable tool on the same permitted files. Compare the saved records against an independently checked answer. Include a valid quoted line break and an invalid row. An importer that drops both can win on speed. Time from the user's action until the saved records are usable. If the outside tool only exposes a parser, compare parsing separately and limit the claim.
-
-For transcription, waking a worker sooner might be a real improvement. Start a second clock when the user requests a transcript. Stop it when the complete, correctly ordered text arrives. If the worker wakes immediately but the user still waits for recognition, keep the wake measurement and investigate the remaining wait. [See what a first-request experiment actually measured](first-copy.md).
+For code, the result has to land where the user needs it. Run the old version, the new one and the strongest comparable tool on the same files. Check the saved output against an answer somebody verified independently. Throw in a valid edge case and an invalid row. An importer that silently drops both can win on speed. Time it from the user's click to usable output.
 
 ## The day identical code beat itself
 
-Before timing a rewrite of a database audit, we put the original program behind both labels. Both sides read the same snapshot and returned the same results. The following times are medians in milliseconds from one eight-pair control.
+Before timing a rewrite of a database audit, we ran the original program under both labels. Same code, same snapshot, same results. Medians in milliseconds from one eight-pair control:
 
-| Order | P | Q | Apparent saving for P |
+| Order | P | Q | Fake savings for P |
 | --- | ---: | ---: | ---: |
 | P first | 1,528 | 1,598 | 4.4% |
 | Q first | 1,325 | 1,955 | 32.2% |
 | Combined | 1,414 | 1,677 | 15.7% |
 
-P won six pairs. Our proposed rule would have accepted it. The entire apparent gain came from a test in which the code never changed.
+P won six of eight pairs. Our proposed rule would've accepted it. The entire "gain" came from a test where the code never changed.
 
-We kept that failed run. Before scoring a rewrite we required a material saving in each order and corroboration from process CPU time. We repeated the unchanged control. Neither label qualified. That narrowed one source of error. The right margin for your task depends on normal variability, how often the code runs and how much a mistake costs.
+We kept that embarrassing run. From then on a rewrite had to show real savings in each order, backed up by process CPU time. We repeated the unchanged control and neither label qualified. The right margin for you depends on your normal noise, how often the code runs and what a wrong call costs.
 
-**Try it.** Hide the original behind two labels. Run both orders on the same inputs. If your rule selects a winner, fix the experiment before optimizing the code. Keep the failed control in your report.
+**Try it yourself.** Put your original behind two labels and run both orders on the same inputs. If your rule picks a winner, fix the experiment before you touch the code. Keep the failed control in the report.
 
-## When taste matters
+## When it's about taste
 
-Use judges who didn't make the work. Where available, use different model families. Compare one candidate with one real opponent at a time. Hide authorship, filenames, popularity, the maker's rationale, prior scores and the user's preferred answer. Keep the identity key outside the review. If the work itself gives away the source, disclose the limit.
+Judges who didn't make the work. Different model families where you can get them. One candidate against one real opponent at a time. Hide who made it, filenames, view counts, the maker's reasoning, old scores and which answer you're hoping for. Keep the answer key outside the review. If the work itself gives away the source, say so.
 
-For an opening, play the same length of each actual clip with sound at the intended viewing size. Give reviewers only the audience and the decision they would face.
+For a video opening, play the same length of each real clip with sound at the size people will actually watch it. Give the judges only the audience and the choice they'd face:
 
-> Which would you keep watching? Pick either, tie, or reject both. Point to the moment that decided it and say what happened there.
+> Which one would you keep watching? Pick either, call it a tie, or reject both. Point to the moment that decided it and say what happened there.
 
-Randomize the first order. Reverse it in a fresh session within each judge family. Keep the task and material otherwise identical. Lock the decisions before decoding labels. A win requires the same entry to win in both orders. Count that as one pair. Keep splits, ties and rejections in the denominator and report them separately. Never count copied votes or repeated views as new examples.
+Randomize the first order, then reverse it in a fresh session for each judge family. Lock every decision before decoding the labels. A win means the same entry wins in both orders, and that counts as one pair. Splits, ties and "reject both" stay in the denominator. Repeat views and copied votes don't count as new.
 
-Use the threshold set up front. For example, a creative team might require wins in at least 60% of complete pairs overall and a separate win against the strongest opponent. Give the counts for each opponent and judge family. A tiny sample supports a local choice at most. A preference test cannot establish public performance.
+My bar: at least 60% of complete pairs, plus a separate win against the single strongest opponent. Show the counts per opponent and per judge family. A tiny sample supports a local call, nothing more. A preference test can't tell you how it'll do in public.
 
-Verify what each reviewer actually received. A file fingerprint identifies a version. It cannot tell you whether a reviewer heard the audio, watched continuous motion or saw a handful of frames. If one reader lacked sound, remove the audio judgment. Keep a valid comparison of still details if that was a separate question. Replace failed deliveries under the original conditions and retain the failed record. A disappointing vote is a valid result.
+Check what each judge actually received. A file hash proves the version. It can't tell you whether the judge heard the audio or only saw six frames. If one judge had no sound, throw out their audio verdict. Rerun failed deliveries under the same conditions and keep the failed record. A disappointing vote is still a real result.
 
-Keep defect checks separate from votes. A sound dropout at a specific instant can be reproduced even if the clip wins. With one agent, use a reproducible task or measurable fault. Label your taste as judgment and the independent review as unavailable.
+Keep defect checks separate from votes. A sound dropout at 0:41 is a bug even if the clip wins. Working solo with no outside judge? Use a task or a fault you can measure, call your taste what it is, and say the independent review didn't happen.
 
-## Keep wins and question the design
+## Keep the wins, question the setup
 
-Save the best verified version before each change. Pick a loss that matters to the user and predict what a fix will change. Test against the same opponents under the same conditions. Keep it only if the gain clears the agreed margin over the incumbent and preserves required behavior. An internal gain can be worth keeping while the outside opponent still wins.
+Save the best checked version before every change. Pick a loss the user would actually notice and predict what your fix will change. Test against the same opponents under the same conditions. Keep the change only if it clears the agreed margin and nothing required got worse. You can beat your own old version and still lose to the outside rival. Say both.
 
-When the same failure survives repeated tweaks, return to first principles. What has to happen for the user? Which constraints are real requirements? Which choices did the maker quietly freeze? Test a change to one of those choices before claiming a physical limit.
+When the same failure survives tweak after tweak, go back to basics. What actually has to happen for the user? Which constraints are real? Which choices did the maker freeze without noticing?
 
-**Example.** A face disappears against a window. Raising brightness washes out the room. The tested exposure settings failed for that pose and camera angle. If the goal is a readable expression, turn the subject toward the light or change the camera angle. Compare the new shot with the saved best and the same reference at viewing size. If the user requires that exact framing, preserve it and test another permitted variable. A failed setup establishes a limit only for the conditions tested.
+**Example.** A face keeps disappearing against a bright window. Cranking brightness washes out the room. Those exposure settings failed for that pose and that camera angle, nothing more. If the goal is a readable face, turn the subject toward the light or move the camera. Compare that against the saved best and the same rival at real viewing size. If the user insists on that exact framing, keep it and test something else they'll allow.
 
-Stop when the target holds on fresh evidence, the available budget runs out or no distinct check remains within scope. Preserve the best result and the strongest failure. Report what beat the incumbent, whether it beat the outside reference and what still fails. Keep approval to release separate.
+Stop when the target holds up on fresh evidence, the budget runs out or there's nothing new left to test. Keep the best result and the strongest failure. Report what beat your old version, whether it beat the outside rival and what still fails. Permission to publish is a separate question.
 
-## When a correction deserves to stick
-
-Find the smallest change that would have prevented the mistake.
-
-- **A fact changed.** Update the current record and reopen only the decisions that relied on it.
-- **A rule can be checked.** Put the check at the point of failure if editing that system is in scope. An error that points to the right recovery step may replace a paragraph loaded into every task.
-- **A judgment keeps going wrong.** Try one short instruction against the original on fresh cases. Include a case where leaving the request alone is correct. Score what the agent actually returns. A clearer prompt can still cause a worse answer.
-- **The correction is local.** Apply it to this task. Leave shared defaults alone.
-
-Retire a proposed instruction if it adds work without a repeatable benefit, hides the answer or creates a new failure. Preserve the user's explicit constraints even when a small experiment fails to show their value.
+When a correction keeps coming up, [turn it into a patched rule](zoom-out.md#every-screwup-patches-a-rule).

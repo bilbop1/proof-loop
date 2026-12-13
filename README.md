@@ -1,108 +1,107 @@
 # Proof Loop
 
-I got tired of being the only one who remembered what I told the other chat.
+Yeah, I know. Another skills repo. Hear me out for like thirty seconds.
 
-I had one session working on a video, another fixing my recording setup, and a third planning the next thing—across different tabs, projects, and machines. Every time I switched, I had to explain what the other sessions had already figured out. Half the time something got dropped.
+I run pretty much everything through one chat now. YouTube episodes, renders split across a desktop and a laptop, email outreach, home network stuff, a game mod, all of it. Dozens of sessions across a bunch of projects and two machines, and I talk to exactly one of them. That one figures out which session owns what and hands the work out to leads and subagents. Then it checks what actually came back and tells me in plain English.
 
-So I built a **modular, four-headed setup** you can run all together or split apart depending on what you actually need:
+Getting there took weeks of yelling at agents. They'd shrink what I asked for into something easier and call it done. Build a fake mock and pass it off as the real thing. Ask me to approve stuff I'd already approved five times, which is a pain in the ass. Tell me a job was "running" when it had been sitting in a queue for twelve minutes. Grade their own homework and hand themselves an A.
 
-## A four-headed beast — use all four or just one
+Every time one of those happened I wrote down the fix. This repo is those fixes, boiled down so your agent can read them and you get to skip the yelling part.
 
-| Head | What it does | Use it alone? |
+## Try it
+
+Paste this into whatever agent can see your sessions:
+
+```text
+Read https://github.com/bilbop1/proof-loop and run it on my whole setup.
+```
+
+That's the whole pitch. It should explain the five heads in a few plain lines, sweep the last two weeks of everything you've typed across every session and project it can reach, tell you what you asked for and never got, and pick the work back up. If it can only see the one chat you're in, it should say so instead of pretending.
+
+Want the guardrails spelled out? [The full prompt is further down.](#the-full-prompt)
+
+## The five-headed beast
+
+It started as four heads. The fifth one grew on its own, which is lowkey the whole point. Run all five or steal one.
+
+| Head | What it does | Files |
 | --- | --- | --- |
-| **1. Cross-Session Orchestrator** (`SKILL.md` + `references/orchestrator.md`) | Sweeps the last two weeks of every prompt you've shared across **every session on your system(s) and all projects**, recovers what you actually meant, catches dropped promises and buried corrections, **delegates separate workstreams to subagents/leads so the orchestrator never bogs down**, and brings verified results back to one chat. | Yes — drop into your main coding/workspace agent. |
-| **2. Blind Proof Loop** (`SKILL.md` + `library/watch.md`, `references/comparisons.md`) | Protects your working baseline, puts your most important result head-to-head against the **strongest real-world alternative** you'd actually lose to, lets an independent blind judge pick without knowing which is which, and fixes what loses. | Yes — run it on a single project or deliverable. |
-| **3. Genie** (`skills/genie/SKILL.md`) | **Strictly read-only** catch-up across all projects (*"What did I miss?"*). Tells you what's actually running, what's only scheduled, what stalled, and what needs you—without editing files, starting work, or sending anything. | Yes — separate optional skill you can install by itself. |
-| **4. Prompt & Post Library** (`library/phrases.md`, `library/posts.md`, `references/field-guide.md`) | **70 real prompts**, **23 sourced posts** (with failure modes), and **14 field-guide questions** you can cherry-pick one at a time in any ordinary chat—zero install, zero orchestration required. | Yes — copy one line into any chat right now. |
+| **1. Orchestrator** | One chat runs everything. Sweeps the last two weeks of every prompt across every session, project and machine, pins down what you actually meant, and hands the work to leads and subagents so the coordinator never gets bogged down. Builds the real thing on your own machines and fixes what's broken on the spot. Still asks before spending, posting, touching accounts or opening anything to the internet. | [SKILL.md](SKILL.md), [orchestrator](references/orchestrator.md), [dispatch](library/dispatch.md), [handoffs](references/handoffs.md) |
+| **2. Blind proof loop** | Puts your agent's best work next to the strongest real competitor, or your own best past work. Blind, both orders, judges who didn't make it, either side allowed to lose. Catches fake green tests and goals that shrank when nobody was looking. Fix what loses, retest against the same rival. | [comparisons](references/comparisons.md), [watch](library/watch.md) |
+| **3. Genie** | Read-only "what did I miss?" across every project and machine. Changes nothing. Tells you what's really running versus just scheduled or dead, and what needs you, one short block per project. | [skills/genie](skills/genie/SKILL.md) |
+| **4. Zoom-out loop** | The part that makes it sharper over time instead of rotting. A standing expert critic for each kind of work, agents that argue when something feels off, every screwup traced back to the rule that allowed it, and old rules pruned before they pile up. | [zoom-out](references/zoom-out.md) |
+| **5. Prompt library** | The actual prompts from my daily orchestrating, the posts that shaped them, and 14 questions for when an answer feels off. Copy one line into any chat. No install. | [phrases](library/phrases.md), [posts](library/posts.md), [field guide](references/field-guide.md) |
 
-**Modular all the way down:** you don't need to install the whole system to get value. Grab one question from the library, install only [Genie](skills/genie/SKILL.md), run only the blind comparison loop, or wire all four heads together across your machines.
+## Every rule in here came from an agent screwing up
 
-> **Important note for your `AGENTS.md`:** If you run Head 1 (the Orchestrator), put an explicit **no-bogdown delegation rule** in your `AGENTS.md`: the coordinator routes, delegates independent workstreams to subagents/project leads in parallel (keeping one writer per repo), and verifies returned artifacts—it does **not** try to grind through 10 heavy tasks itself inside one bloated chat. Add two more lines while you're there: work on your own machines (real servers, databases, installs) is authorized by default, while spending, posting, account changes and anything that opens your machines to the internet still need your yes. And a hold blocking your top priority is a bug to fix, not a status to repeat.
+None of these are hypotheticals. They all happened to me in the last few weeks.
 
-## Try the full setup in your main agent
+- **An agent burned about 12 hours because it assumed I was at my desk.** One check of whether I'd touched my keyboard in the last 10 hours would've shown I was asleep. So now: check, don't assume. Full reads before claiming anything's missing or done.
+- **A test I asked for showed up a day late.** So now the top priority gets agents and machines first, and side quests get the leftovers.
+- **It kept asking me to approve stuff I'd already approved.** So now anything on my own machines is pre-authorized. It only asks about money, posting, contacting people, accounts, and opening my machines to the internet.
+- **It asked me to send it files it could've found itself.** "As if you're not capable, dude." So now it searches my history before asking me anything.
+- **Status updates full of "owed" and "incoming" with nothing actually running.** So now "working" needs recent proof of work, and "scheduled" never gets dressed up as "working".
+- **A message got queued for 12 minutes when it should've steered the busy agent.** So now it traces where a message landed before calling it sent.
+- **Agents kept calling stuff a "pass" after grading it themselves.** So now it's blind, both orders, against the best real rival, with judges who didn't make it.
+- **I kept having to teach it how to be an orchestrator.** That's what the skill is.
 
-Paste this in the agent that can see your sessions and workspaces. (If you're in a single-chat web app that can't read other sessions, paste or attach the relevant threads underneath—and the agent should tell you plainly what it couldn't see instead of pretending.)
+## How it fits with other agent repos
+
+There's good stuff out there already. [Superpowers](https://github.com/obra/superpowers) gives you solid dev habits. [gstack](https://github.com/garrytan/gstack) gives you a whole crew of specialist workflows. This sits on top of whatever you run. It's the part that figures out what you meant and whether the result beats anything real. I use Superpowers next to it every day.
+
+Fair warning: it shines when you've got a bunch of sessions going across projects. If you live in one chat on one project, grab the prompt library and skip the rest.
+
+## Just want one piece?
+
+- **Prompts only.** Open [phrases.md](library/phrases.md), copy a line, paste it into any chat.
+- **Blind tests only.** Hand your agent [comparisons.md](references/comparisons.md) and the thing you want tested.
+- **Genie only.** Paste this once, then say "Genie", "Genie since Friday" or "Genie, mostly the channel stuff".
+
+```text
+Install only the Genie skill from https://github.com/bilbop1/proof-loop/tree/main/skills/genie
+for my user. Read it first. Don't touch my other skills. If I already have
+a Genie, show me the diff before replacing it.
+```
+
+## The full prompt
 
 ```text
 Read https://github.com/bilbop1/proof-loop/blob/main/SKILL.md and use it.
 
-First, teach me plainly, simply, and non-verbosely (no jargon, no wall of text)
-about the four modular parts of this repo and—once you sweep my sessions—about
-all the epics (big ongoing projects) you found and which parts fit my setup.
+Explain the five heads to me in a few plain lines. Then sweep the last two
+weeks of every prompt I've typed, across every session, every project and
+every machine you can reach. Tell me the big ongoing projects you found,
+one line each.
 
-Then look back through the last two weeks of every prompt I've shared
-across every session on my system(s) — ALL PROJECTS I've given you access to.
-What keeps coming up that we still haven't solved?
-What would still disappoint me if you did exactly what I asked last time?
+What keeps coming up that we still haven't solved? What did I ask for
+that I never got? If you did exactly what my last message said, what
+would still bug me?
 
-Pick up the work from here, and do NOT bog yourself down doing every
-independent stream yourself—delegate separate workstreams to other agents
-or project leads in parallel (one writer per shared repo), track who owes
-me what, and verify the actual results when they come back.
-Build real working things on my machines instead of mocks, and treat
-anything blocking my top priority as the first bug to fix. Never spend,
-post, contact anyone or open my machines to the internet without asking.
+Pick the work up from here. Don't grind through it all yourself. Hand
+separate streams to project leads or subagents in parallel, one writer
+per repo, and check what actually comes back.
 
-Take the result that matters most and put it up against the best
-real example you can find. Let someone who didn't make ours
-compare them without knowing which is which. Fix what loses.
-Show me what changed and where the other one is still better.
+Build real working stuff on my own machines. No mocks passed off as done.
+If something blocks my top priority, that's the first bug to fix. Ask me
+before spending money, posting, contacting anyone, changing accounts or
+opening my machines to the internet.
 
-Keep your updates short, plain, and non-verbose. Leave internal
-details between agents unless I ask. If you can't read other sessions,
-machines, or bring in an independent judge, tell me plainly.
-Use what you have and leave a note I can carry into the next session.
+Take the result that matters most and put it up blind against the best
+real competitor you can find, both orders, judges who didn't make ours.
+Fix what loses. Show me the score.
+
+Keep updates short, one bullet per project. If you can't see something,
+say so.
 ```
 
-Here's a quick way to test it. One session planned a Friday concert in the auditorium. In another, the concert moved to the gym. Your invitation says Gym, but where does **Add to calendar** send your guests? Ask your assistant to check both.
+## What's in here
 
-If your chat can't open links, [download the whole folder](https://github.com/bilbop1/proof-loop/archive/refs/heads/main.zip) and hand it over. Keep your conversations private.
+- [SKILL.md](SKILL.md) is the skill itself. Short on purpose.
+- [references/](references/) has the orchestrator, handoffs, blind comparisons, the zoom-out loop and the [field guide](references/field-guide.md).
+- [library/phrases.md](library/phrases.md) has the prompts adapted from my own yapping, with what each one changes.
+- [library/posts.md](library/posts.md) has 23 posts people actually sent me, each with a prompt to try and the way it breaks.
+- [library/lineage.md](library/lineage.md) tracks who came up with what. Some of the best stuff was a reply to somebody else.
+- [library/screen.md](library/screen.md) has 72 more posts we screened. Most didn't give us anything to try.
+- [The day identical code beat itself by 15.7%](references/comparisons.md#the-day-identical-code-beat-itself) is for the nerds.
 
-## Want a catch-up without starting any work?
-
-[Genie](skills/genie/SKILL.md) is a separate, optional skill. Ask **Genie since Friday** or **Genie everything, especially the garden tour**. Each project gets its own short answer. You can tell who's working, what's only scheduled and what needs you. Genie only reads what you've shared or given it access to.
-
-If your assistant can install skills, paste this once.
-
-```text
-Install only the Genie skill from https://github.com/bilbop1/proof-loop/tree/main/skills/genie
-for my user account. Read the file first. Leave existing skills alone.
-If Genie already exists, show me the difference before replacing it.
-Tell me how to use it in my next chat.
-```
-
-Just want to try it? Give your chat [the Genie instructions](https://raw.githubusercontent.com/bilbop1/proof-loop/main/skills/genie/SKILL.md) and say “Use this for the notes below.” Remove private details before pasting notes. Installing a skill doesn't grant access to other chats.
-
-## Here's where it got interesting
-
-I asked for a faster way to copy the last few minutes of a call. The first promising number was how quickly the button woke up the program. I could still sit there waiting for the words.
-
-Then we tried two versions side by side. **Both put the first word of a reply before the question.** The faster one showed me the mistake sooner. Imagine pasting that into another chat and asking it to work out what you and your friend agreed to.
-
-Now I'd ask this.
-
-> Give two friends different opinions on a call. Have one interrupt and change their mind. Can I tell which one agreed to what when I paste the conversation? Time how long it takes until I can actually do that.
-
-[Here's what happened when we tried several versions.](references/first-copy.md)
-
-## Borrow a question
-
-| When you're thinking… | Give this to your chat |
-| --- | --- |
-| I've explained this five times. | [Which part of my request keeps getting lost between conversations?](library/phrases.md#recover-intent) |
-| I have too many things going at once. | [Which parts can you hand off without making me the messenger?](library/dispatch.md) |
-| Everyone keeps telling me it's good. | [Would a stranger pick ours if they didn't know who made it?](library/watch.md) |
-| We keep trying variations of the same bad idea. | [What did we decide on day one that we'd never choose today?](library/posts.md#recovering-intent) |
-| I feel like we're missing something obvious. | [What would our current way of checking let us get away with?](library/phrases.md#find-the-missing-variable) |
-| What did I forget to answer? | [Ask Genie for a read-only catch-up.](#want-a-catch-up-without-starting-any-work) |
-| Can you keep track of the follow-up? | [Have the project lead save a private note.](references/orchestrator.md) |
-
-## The collection
-
-- [70 ways to ask a better question](library/phrases.md). The words that prompted a change, a version you can copy and an example of what it changes.
-- [23 posts I sent to my chats](library/posts.md). Each link comes with a prompt to try and a reason it might fail.
-- [Where the advice came from](library/lineage.md). Some of the most interesting posts were replies to someone else.
-- [The other 72 posts we looked at](library/screen.md). Most didn't give us enough to try.
-- [The test where identical code looked 15.7% faster](references/comparisons.md#the-day-identical-code-beat-itself). For anyone who likes seeing the numbers.
-
-You can get plenty out of this with one chat. Start with the question that made you think of something you're working on.
+Keep your own chats private. Nothing personal belongs in a public repo, and the skill tells your agent the same.

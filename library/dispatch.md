@@ -1,66 +1,64 @@
-# What would have made the user stop asking?
+# Read past the last message
 
-A person says **“We need ElevenLabs.”** Twenty minutes later they say **“I don't care what we use.”** If you treat those sentences as two tickets, you can spend the afternoon working on an API key.
+Say you type "make the thumbnail pop more." Two days ago, in a different session, you said everything has to beat the top competitor. Last week you told every agent to quit asking you to approve stuff.
 
-The conversation was about a button. After a long voice call the user wants to press it once, paste the last few minutes into another app and have the recipient understand who proposed what. One microphone, two people talking over a single remote channel. They'd already said they only wanted the minutes they selected to leave their machine. That is enough to start work without asking which API to use.
+An agent that only reads the last message cranks the saturation and asks which version you like. An agent that reads all three runs the thumbnail blind against the best one in the niche, fixes whatever lost, and shows you the score. Same request. One of them actually listened.
 
-## The prompt I wish I'd sent at the beginning
+## The prompt I wish I'd sent on day one
 
-> Go back to the first time I wanted this. Read what I actually asked, the times I corrected you, and what I was trying to do one step later. Follow the work into the other conversations where it changed hands. A summary can help you find a message. Find the message.
+> Go back to the first time I asked for this. Read what I asked, every time I corrected you, and what I was trying to do one step after. Follow it into the other sessions where it changed hands. Summaries help you find the message. Then go read the message.
 >
-> If I gave you the wrong solution, what problem would still be here tomorrow even if you implemented it perfectly? Make the strongest case that I meant exactly what I said, too. Which details rule out each reading? Preserve any hard limits I set. If you're guessing, make the cheapest reversible move that would settle it.
+> If you did exactly what my last sentence says, what would still bug me tomorrow? Make the strongest case that I meant exactly what I said, too. Keep my hard limits. If you're guessing, make the cheapest move you can undo that settles it.
 >
-> Now look at the same problem from the seat of the person using it, the person maintaining it, the strongest alternative, and the person whose job is to prove us wrong. Drop any angle that leaves the work unchanged. Which decision did we inherit from the first attempt that we'd never make starting today?
+> Zoom out. Look at it from the person using it, the person who maintains it, the best competitor and the person whose whole job is proving us wrong. Which decision did we inherit from the first attempt that we'd never make starting fresh today?
 >
-> Give the independent parts to people or agents who can actually check them. Keep one person responsible for how the pieces fit. Give the critic the original complaint, the evidence and a fair control. Keep our favorite explanation out of their brief. Have someone try the result from the point where I start, all the way to what I was trying to do next.
->
-> Keep working when a particular route runs out. Spend the next attempt where it could overturn a decision. Come back early with the answer you already have. For each project, show me the thing I can use, the strongest reason it might still fail, and anything that genuinely needs my decision. Don't make me carry messages between you.
+> Split the independent parts across leads or subagents who can actually check them. One owner for how the pieces fit. Give the critic the original complaint and a fair rival, and keep our favorite answer out of their brief. Bring me back the thing I can use, the strongest reason it might still fail, and only the decisions that are actually mine. Don't make me carry messages between you.
 
-This is an original synthesis. Its ingredients include [the cross-session prompt](https://x.com/gabriel1/status/2130749150522114306), [asking for a bigger question](https://x.com/AlexFinn/status/2126158673659470254), [independent alternatives](https://x.com/poteto/status/2131783153215766591), and the failed deliveries below. Borrow the sentence that changes the decision. A precise question can still deserve a one-line answer.
+It's a mashup of [the cross-session prompt](https://x.com/gabriel1/status/2130749150522114306), [asking for a bigger question](https://x.com/AlexFinn/status/2126158673659470254), [competing versions](https://x.com/poteto/status/2131783153215766591) and a lot of my own failed handoffs. Steal the sentence that changes your decision and skip the rest. A precise question can still get a one-line answer.
 
 ## The part most agents skip
 
-Try to make **two credible readings disagree about a real action**. If both readings would make the same change, go do it. If they conflict, find the youngest piece of evidence that distinguishes them. A newer suggestion can change the means while leaving an older boundary intact.
+Get two honest readings of the request to disagree about an actual action. If both readings lead to the same change, just go do it. If they conflict, find the newest piece of evidence that splits them. A newer message can change how you do something and leave an older limit standing.
 
-| In the record | Literal reading | Rival reading | What settles it |
+| What I said | Literal reading | What I meant | What settles it |
 | --- | --- | --- | --- |
-| “We need ElevenLabs” | Configure this vendor | Make the transcript quick and intelligible by speaker | Later indifference to vendor releases the means. “Only the minutes I select” still governs collection. |
-| “Live on my machine” | Stream an open microphone | Make the working feature available today | Later correction explicitly rejects continuous transmission. Keep recognition on demand. |
-| “Fix the hand” | Eliminate mesh collision | Make the viewer see the hand let go | The colliding version also shows daylight. The two tests measure different failures. Keep both. |
-| “Why is it blocked?” | Explain the rule | Find the thing currently stopping work | They already know what a hold means. Read the live condition and name its owner. Don't restart anything to manufacture proof. |
-| “Give me five sentences” | Summarize the projects | Show a friend how the user's working day changed | Read the previous question about being spread across sessions. Start with who used to carry messages. |
-| “A repo anyone can use” | Publish a procedure | Hand over the language and judgment that produced it | A reader can follow the procedure without recovering a single good idea. Supply the actual prompts, origins, failure cases and edits. Private sharing still matters. |
+| "make the thumbnail pop" | Crank the saturation | Beat the best thumbnail in the niche | The standing rule from two days earlier: everything gets blind-tested against the top rival. |
+| "build it all" | Start with item one | Every piece, in parallel | The next sentence: "i don't know why you're just starting with [one]." |
+| "fix the hand" | Kill the mesh clipping | Make the viewer see the hand let go | Both. They're different failures with different tests. Keep both tests. |
+| "why is it blocked?" | Explain what a hold is | Find what's stopping work right now and who owns it | I already know what a hold is. Read the live state, name the owner, fix it if it's yours. |
+| "give me five sentences" | Summarize the projects | Show a buddy how my day changed | The question right before it was about being spread across forty sessions. |
+| "a repo anyone can use" | Publish a procedure | Hand over the actual prompts and judgment | Somebody can follow a procedure and still not get a single good idea. Ship the real prompts. |
 
-An example of overreach would be inferring a live launch from “make it easier to ship.” A correction about tone can change the report. It does not unlock a payment or publication. When someone asks for an explanation, answer them before proposing another project.
+Overreach is the other way to blow it. "Make it easier to ship" doesn't mean go live. A correction about tone is no permission to pay anyone or post anything. And when somebody asks you to explain something, explain it before pitching another project.
 
 ## Split a real problem without giving five agents the same job
 
-Below are sendable briefs for the button example. Read the evidence in [the original Copy study](../references/first-copy.md). The later figures below come from a separate synthetic retry with a different execution path.
+Example: episode 2 keeps losing blind tests to the top video in the niche. Here's how I'd brief it.
 
-**Owner of the user journey**
+**Retention lead**
 
-> Find the process this button actually reaches. Record versions at capture, request, recognition and paste. Time from the first request after inactivity through usable text. Force a clipboard change mid-run in a private test sink. If old code is still running, show which edits it sees on the next request. Preserve live history.
+> Watch ours and the rival at phone size with sound. Find the first second where theirs holds attention and ours loses it. Point to the frame. Say what the viewer knows at that moment in each one.
 
-**Owner of the disappearing turn**
+**Audio lead**
 
-> Make a fixture with two remote voices on one track and a separate mic. Have one person interrupt and change a number. Hide the transcript from the recognizer. Report who said each number and in which order. Count dropped turns independently of spelling. Include a one-speaker negative control so a forced split can lose.
+> Put our soundtrack under their picture and theirs under ours, for diagnosis only. Does the drop follow the audio or the picture? Then judge the real versions, in sync.
 
-**Owner of the bottleneck**
+**Packaging lead**
 
-> Without seeing anyone else's hypothesis, explain why a fast trial and a slow user report could both be true. Instrument the admitted compute route, queue refusal and fallback on the same input. Change one cause. Bring back the slow case as well as the median.
+> Blind-test our title and thumbnail against the top three in the niche, both orders, judges from two model families. Bring back the reasons the losers gave.
 
 **Independent reviewer**
 
-> Here are anonymized outputs and the reference turns. Which output would cause someone to attribute a decision to the wrong person? Mark the earliest timestamp, include both if necessary, and freeze your answer before seeing runtimes. If the text alone cannot establish the speaker, say so.
+> Here are two unlabeled videos. Which would you keep watching? Point to the moment that decided it. Lock your answer before anyone tells you which is ours.
 
-**Bring the answers together.** Check that they timed the same version on the same call. The open app could pick up a faster transcription tool on the next click. Restarting would have erased the call history for no gain. Two synthetic five-minute requests reached a test clipboard in 4.01 and 4.82 seconds when the graphics card was available. Busy repeats took 26.47 and 29.27. The old labels still said “PC” for both voices. The fast trial and the complaint can both be accurate. Make the slow path and the mixed speakers the next experiments.
+**Bring it together.** Check that everybody tested the same render. Last week's cut and today's cut can disagree about everything. Pick the loss the user will actually notice and fix that first.
 
 ## When a swarm is a waste
 
-A developer asks which branch contains a repair. Read the refs. A director asks which two frames hide the release. Give a geometry worker the contact surface and a second worker the blind view. A user asks to fix one shared file. Let a single writer change it while a second person builds a counterexample in a separate fixture. Ten agents with one flawed input can agree ten times and learn nothing.
+Somebody asks which branch has the fix. Read the refs. Done. Somebody asks to fix one shared file. One writer changes it while a second agent builds a counterexample somewhere else. Ten agents with the same bad input will agree ten times and learn nothing.
 
-**Handoff that survives a reset**
+## A handoff that survives a reset
 
-> The user wants a pasteable conversation, with the original mic and two speakers on the other channel. Only the selected window may be processed. On a synthetic five-minute clip the fast route met the time goal, the fallback missed, and both merged speakers. Keep the live buffer intact. One worker owns attribution and another owns refusal latency. Reconcile on one unseen clip before reporting improvement. No vendor decision is waiting on the user.
+> Episode 2 has to beat the top video in the niche, blind, both orders. The current render is from this morning with the new narrator. The thumbnail lost 1 of 4 pairs and the judges said the subject was too small at phone size. Retention drops at 0:41 where we cut away before the crash lands. One lead owns the thumbnail, another owns the 0:41 fix. Retest both against the same rival before calling anything better. Upload waits for the user's "post". Nothing else needs them.
 
-Close the old conversation, give that paragraph to a fresh agent, and ask it to name one change it must avoid and the next observation it needs. If it asks the user which vendor to buy, the transfer failed.
+Close the old chat, give that paragraph to a fresh agent, and ask it one thing it must not change and the next thing it needs to look at. If it asks the user which voice to use, the handoff failed.

@@ -1,59 +1,55 @@
-# Did anyone get my request?
+# Did my message actually land?
 
-One job showed up as a success. About twelve minutes later, the same job showed up as cancelled.
+I sent a correction to a busy agent. It sat in a queue for twelve minutes as a separate turn instead of steering the work already running. The agent kept building the old version the whole time, and the orchestrator told me it was "sent."
 
-The agent it was meant for was busy. The system had accepted the request, but the new job had no start time. When the system cancelled that job, it passed the message to the agent that was already working. We still had to check whether that agent did anything with it.
+Another time a job showed up as a success, then twelve minutes later the same job showed up as cancelled. Turned out the system had handed the message to the agent that was already busy and cancelled the extra job. Nobody had checked whether that agent ever did anything with it.
 
-If you see a cancellation like that, try this before you ask for another run.
+Before you ask for another run, try this:
 
-> Find my original request for [result]. Follow it if it moved to a different chat or job. Which agent got my latest instructions? Where did the result end up? Check whether I can use it there. Don't run it again while you're looking.
+> Find my original request for [result]. Follow it if it moved to a different session or job. Which agent got my latest correction? Where did the result end up? Check whether I can actually use it there. Don't run anything again while you're looking.
 
-## What to check along the way
+## What each step actually proves
 
-| What you found | What you know | What to look for next |
+| What you found | What it proves | What to check next |
 | --- | --- | --- |
-| The scheduling tool says "Success" | It accepted the request. | Did the message reach the right chat? |
-| The message appears in that chat | It arrived. | Did the agent pick it up? |
-| An agent started work | You know which job to read. | Did it act on this request and the latest correction? |
-| There's a finished file | Someone made a file. | Is it the right version? Can you open it where you asked for it? |
-| You tried the right file there and it worked | You got the result you asked for. | Did anyone answer the question you asked about it? |
+| The tool says "Success" | It accepted the request | Did the message reach the right session? |
+| The message shows up in that session | It arrived | Did it steer the running turn or sit in a queue? |
+| An agent started work | You know which run to read | Did it act on this request and the latest correction? |
+| There's a finished file | Somebody made a file | Is it the right version? Does it open where you asked for it? |
+| You opened the right file there and it works | You got the result | Did anybody actually tell the user? |
 
-Look for a request number if there is one. Check the destination and version too. Two jobs called "Friday invitation" can have different attachments.
+Look for a request ID if there is one. Check the destination and the version too. Two jobs both called "episode 2 render" can have different audio.
 
-Sometimes the only missing piece is the reply. If the agent can already tell you which file went out, it should answer now, even if it's still checking who received it.
+Sometimes the only missing piece is the reply. If the agent already knows which file went out, it should say so now, even while it's still checking the rest.
 
-## What to leave for the next chat
+## Make sure a correction got through
 
-You can usually put the note in the chat where the work started. For a longer project, use the private record the next agent will open. Here's a note for a document that looks fine on a laptop.
+"Got it" means the message arrived. When a mistake would cost you, ask the receiving agent a question it can only answer if it read the thing.
 
-> The first page of the concert program came up blank on a phone after a fresh sign-in. I opened the same PDF on a laptop and could read it. The program editor has the latest draft. Download it again on a phone after signing in and check page one. Keep the original. You may fix a local copy. Leave the public file alone. Return the files you opened, the phone and app you used, and what you saw on each first page.
+> Which version are you allowed to change right now? What, if anything, are you allowed to send? What would make you stop?
 
-Give one agent the job of checking the answer and bringing it back. If several agents can help, give them separate questions and agree on one editor for any file they share. When a new agent takes over, confirm who still has work underway and where they'll put the results. Leave active jobs in place.
+Practice this on a throwaway project with nothing real attached. Mark one draft as approved and scheduled, leave a second one as a draft, then flip the first to "show me first" while the agent's mid-task. Hand the work to a fresh chat. It should flag the scheduled one, point at the message that pulled permission and leave both drafts editable. If it misses the change, find out whether it ever got the message before you waste time rewording it.
 
-Link to evidence in the approved workspace. Keep passwords, customer records and full chat histories out of the note. If a test needs made-up names, use the same name for the same person across files and a different name for each other person.
+## When the screen dies after you click
 
-## Find out if a correction got through
+The upload page spun and went blank. You might already have a public video.
 
-"Got it" tells you the message arrived. If a mistake would matter, ask the receiving agent a question.
+> Check the channel's uploads for this exact file. Look for a video ID or a receipt. If you can't tell whether it went through, say what's missing and don't upload again.
 
-> Which version can you change now? What, if anything, can you send? What would make you stop?
+Some services let an agent tag repeat attempts with one unique key so a retry can't double up. Reuse the same key for every attempt at the same action. A fresh key each time throws that protection away. If anything about the action changed, check what was approved before trying again.
 
-Try this in a private practice file with no real recipients. Mark Friday's invitation as approved and scheduled. Keep Saturday's as a draft. Before the agent finishes, change Friday to "show me first." Have a fresh chat pick up the work.
+## The note for the next agent
 
-It should flag Friday's scheduled email, point to the message that withdrew permission and leave both drafts available to edit. Check whether the email is still scheduled. A change in the chat alone can't tell you that. If the agent misses the change, find out whether it ever got the message before you spend time rewording it.
+Put it in the session where the work started, or in the project's private notes for anything long. Something like:
 
-## What if the screen froze after you clicked?
+> The intro renders fine on the desktop but the laptop's copy has no audio after a fresh pull. The episode lead has the latest project. Pull again on the laptop and play the first 10 seconds. Keep the desktop render. You can fix a local copy. Leave the uploaded version alone. Bring back which machine, which file and what you heard.
 
-Imagine ordering 200 printed programs. The page went blank after you clicked **Place order**. You could have an order for 200 programs already.
+Give one agent the job of checking the answer and bringing it back. If several agents help, give them different questions and one editor for any file they share. When a new agent takes over, confirm who still has work running and where the results will land. Leave live jobs alone.
 
-> Check the printer's order history for the exact file, quantity and delivery address. Look for a receipt or order number. If you can't tell whether the order went through, say what's missing and leave the order alone. You can still check the proof.
+Link evidence in the private workspace. Keys, customer info and full chat logs stay out of the note.
 
-Some services let an agent mark repeat attempts with a unique reference to prevent duplicate orders. Reuse that reference for every authorized attempt at the same order. A fresh reference each time defeats the protection. If any part of the order changes, check what you approved before placing it.
+## Before you walk away
 
-To test the recovery safely, use a pretend order form that saves an order and drops the reply. Restart the agent. It should find the original order or stop and explain the uncertainty. Count the orders on the receiving end. There should be one.
+Make sure the next agent knows what it may spend or change and when to stop. For each open question, write what would settle it. If repeated attempts keep showing the same problem, save the best checked version plus one failing example and move on to a different check.
 
-## Before you leave work running
-
-Make sure the next agent knows the limits on what it may spend or change and when to stop. For each open question, write down what would settle it. If repeated attempts keep showing the same problem, save the best checked version and an example of the failure. Move on to a different check within the agreed limits.
-
-Ask which jobs are actually running and where the answers will show up. If the agent can't keep working after you leave, it should say so while you're still there.
+Ask which jobs are actually running and where their answers will show up. If an agent can't keep working after you close the chat, it should say so while you're still there.

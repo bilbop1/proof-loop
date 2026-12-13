@@ -1,62 +1,66 @@
-# What's waiting on me?
+# One chat for everything
 
-> Look through the last two weeks of [chats you may read]. What did I forget to answer? What am I still waiting for from you? Check the later replies and the work itself before putting anything on either list. Keep a private note in [workspace] so I can ask here next time.
+This is the prompt that made the whole thing click for me:
 
-Say you left this message in a chat about two school concerts.
+> Look back through the last two weeks of every prompt I've typed, in every session, every project, every machine you can reach. What did I ask for that I never got? What did you promise that never showed up? What did I correct that the worker never heard? Check the actual work before you put anything on a list. Then pick it all up from here.
 
-> Friday's concert moved to the gym. Saturday's still in the auditorium. Fix Friday's invitation and let me see it before you send it.
+Your agent reads one chat by default. Your actual life is spread across forty. Somewhere in there is the correction you made on Tuesday that the render worker never got, and the question you asked twice and nobody answered.
 
-The draft says "Gym." Tap **Add to calendar** and it still sends you to the auditorium.
+## The shape of a good answer
 
-Whose turn is it? The calendar needs fixing before you have anything worth approving. If a different chat made the calendar file, the chat you asked should follow up there and bring you the corrected invitation. That's the job of the orchestrator.
+Something like this, one bullet per project:
 
-## How much could your chat see?
+> - **Gaming channel, episode 2.** Render finished on the laptop overnight. Nobody's reviewed it yet. Blind test against the top video in the niche is next. Nothing needed from you.
+> - **Outreach emails.** 28 sent Tuesday, 3 replies. One asks a pricing question only you can answer. Draft reply is ready for you to read.
+> - **Home network.** You asked twice whether to keep 2.4 and 5 GHz split for the cheap smart bulbs and never got an answer. Yes, keep them split. Changed it, and here's how to undo it.
+> - **Couldn't read.** 4 sessions on the laptop were offline.
 
-Unless you choose other dates, the agent looks back 14 days in your time zone. It reads the history without changing it. For each source, it should tell you how much it read and point out gaps.
+No "cooking", no "incoming", no "on it". Each line says what's verified, what's next and whether you're needed.
 
-> I read 18 of 21 chats. Three wouldn't open, and the first half of the concert chat was missing.
+## How much did it actually read?
 
-If it read a sample, it should say how it picked the chats. If it can't read a source, it can start with what you supplied and ask for just the missing excerpt if a decision depends on it. Keep private notes in your approved workspace. Leave personal details and chat logs out of public files, the skill itself and requests for outside review.
+It should tell you without being asked. "Read 61 of 64 sessions across 2 machines, 3 wouldn't open." If it sampled, it says how it picked. If it's a plain web chat that can't see other sessions, it says that and works from what you paste.
 
-## What belongs on the list?
+## What goes on the list
 
-- **Your own requests.** Three agents quoting the same message can make one task look like four. Trace it back to your words. Keep separate versions and destinations straight, even if Friday and Saturday have identical filenames.
-- **Answers you never got.** Check later replies, scheduled work and the actual files. If the attachment was fixed yesterday, the agent can answer you now and leave the file alone.
-- **Changes of plan.** Link to the message that changed the decision. Say what it replaced and who still has the old instructions. Moving this Friday's concert says nothing about next week's venue. If a mistake keeps happening, [test a proposed rule on a fresh example](comparisons.md#when-a-correction-deserves-to-stick).
+- **Your asks, traced to your own words.** Three agents quoting the same message is one ask.
+- **Stuff you're owed.** Check the files, the queue and the actual output. If it got done yesterday and nobody told you, tell you now.
+- **Corrections.** Link the message that changed the plan, what it replaced and who's still running the old version.
+- **Questions you never answered.** If it's technical, the agent answers it itself and says what it picked. Taste, money, accounts and going public come back to you.
 
-Keep last month's approvals with last month's invitations. Check what you agreed to for this one.
+## Who does the work
 
-## What the next chat needs
+The orchestrator doesn't grind through everything itself. It hands each stream to the session that already knows the project, or spins up a subagent. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
 
-Keep using the private project notes you already have. Otherwise, one private file that a fresh chat can open will do. If the agent can't save it, it should give you the filled-in note in the chat and say it's unsaved.
+The top priority gets the agents and machines first. If something's blocking it, like a missing key or a hold nobody's touched, that's a bug. Somebody gets assigned to fix it right then, and you hear about the fix, not the hold.
 
-Here's an example. In your own note, include links to the chats and files you used. Leave gaps where you couldn't verify who has the work.
+If a reply goes missing, [trace where it landed](handoffs.md) before sending it again.
 
-| Question | Friday's invitation |
+## The note that survives a reset
+
+After real progress, the orchestrator leaves a short private note per project. A fresh chat should be able to pick up cold from it.
+
+| | Episode 2 |
 | --- | --- |
-| Where do I ask next time? | In the concert planning chat. Bring the checked draft and the answer back here. |
-| Who can edit what? | The invitations chat edits the draft. The calendar chat edits the event file. |
-| What changed? | Friday moved from the auditorium to the gym. Saturday stays put. |
-| What did we check? | Friday's draft says "Gym." The attached event still says "Auditorium." |
-| What happens next? | Check whether an old email is scheduled. Fix Friday's event file and open it from the revised draft. |
-| What's waiting on me? | Nothing yet. I asked to see the corrected invitation before anyone sends it. |
+| Charter | Beat the top video in the niche, blind, both orders. "11 out of 10 versus our competitors' 9 out of 10." |
+| Owner | The episode lead session. One writer on the repo. |
+| Latest correction | Swap to the new narrator voice. Old renders are out. |
+| Checked | Render plays with audio in sync. Thumbnail lost 1 of 4 pairs to the rival. |
+| Next | Fix the thumbnail problem the judges named and retest against the same rival. |
+| Needs you | Nothing yet. Upload waits for your "post". |
 
-Add a few lines for the next chat.
+Keep notes private. Chat logs, keys and personal stuff never go in a public repo.
 
-> Start here. Answer what you can already verify. Look up a request before adding it again. Ask the agent doing the work for the missing part. If I change something, check who got the correction and which scheduled jobs still use the old plan. Check what comes back, update this note and answer me here.
+## Put this in your AGENTS.md
 
-## See if it works
-
-Pick one open request the agent has permission to work on. Check anything about to go wrong first, like an old invitation due to go out. Then fix what keeps you from using the result. A prettier invitation can wait while the directions are wrong.
-
-Find who's already on the job before starting another copy. Give each shared file one editor. Here's what the planning chat could ask the calendar agent.
-
-> Open the event attached to the latest Friday draft. Which building does it list? You may correct the local Friday file using the venue change in the planning chat. Leave Saturday alone. Send nothing. Return the file and tell me what you saw when you reopened it.
-
-The planning chat should confirm the correction arrived, get the revised draft from the invitations chat and open the attachment from that draft. If the reply goes missing, [trace where it went](handoffs.md) before asking again.
-
-A useful answer might read like this.
-
-> I opened the event from the revised Friday invitation. It says "Gym." Saturday still says "Auditorium." Here's the draft for you to check. I couldn't see scheduled emails, so I don't know whether the old one is still set to go out.
-
-Finally, can a fresh chat tell from the private note which concert moved and what it can do next? If there's no open request or correction, say so. If chats can't pass work to each other, rehearse a past correction on a private copy and label what remains untested. Keep real recipients and scheduled jobs out of the rehearsal. A saved note won't keep an agent running after the chat ends.
+```text
+You're the coordinator. Route, decide, verify. Hand independent work to
+project leads or subagents in parallel, one writer per repo.
+Work on my own machines is authorized: build the real thing, fix blockers
+in the same turn, never pass a mock off as done.
+Ask me before spending, posting, contacting anyone, changing accounts or
+exposing anything to the internet.
+A hold blocking my top priority is a bug. Assign a fixer.
+Read full outputs before saying anything is missing. Search my history
+before asking me anything.
+```
