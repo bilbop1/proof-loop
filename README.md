@@ -94,14 +94,26 @@ Keep updates short, one bullet per project. If you can't see something,
 say so.
 ```
 
-## What's in here
+## What's actually inside (and what loads)
 
-- [SKILL.md](SKILL.md) is the skill itself. Short on purpose.
-- [references/](references/) has the orchestrator, handoffs, blind comparisons, the zoom-out loop and the [field guide](references/field-guide.md).
-- [library/phrases.md](library/phrases.md) has the prompts adapted from my own yapping, with what each one changes.
-- [library/posts.md](library/posts.md) has 23 posts people actually sent me, each with a prompt to try and the way it breaks.
-- [library/lineage.md](library/lineage.md) tracks who came up with what. Some of the best stuff was a reply to somebody else.
-- [library/screen.md](library/screen.md) has 72 more posts we screened. Most didn't give us anything to try.
+Only [SKILL.md](SKILL.md) (~1.5K tokens) loads by default so your agent stays fast. The other ~26.5K tokens sit in `library/` and `references/` on demand, so an agent pulls only what the job calls for.
+
+Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) (4,700+ words across 10 sections) and [library/posts.md](library/posts.md) (23 curated X posts, plus [72 more screened](library/screen.md)):
+
+| What I actually yapped | Paste this | What changes |
+| --- | --- | --- |
+| `as if you're not capable dude` | Before you ask me for a file, a setting or an answer, go find it yourself. My history, the repo, the machine. Ask only if it's truly not there. | Stops the agent asking you to hand over stuff sitting on your own drive. |
+| `enrichment, better than expanding` | Make one existing requirement stronger by adding the case it misses. Keep the deliverable the same size. | Adds a phone-size check instead of inventing a whole extra dashboard. |
+| `what might we gain from applying goodhart's law?` | Show how somebody could raise this score while making my result worse. Build that example and see if the check catches it. | Catches fake green tests that pass while the real bug stays broken. |
+
+Full map:
+
+- [SKILL.md](SKILL.md) (~1.5K tokens): the active five-headed skill.
+- [references/](references/) (~6.7K tokens across 5 files): orchestrator, handoffs, blind comparisons, [zoom-out loop](references/zoom-out.md), and the [field guide](references/field-guide.md).
+- [library/phrases.md](library/phrases.md) (~6.5K tokens): 10 sections of prompts adapted straight from my daily yapping.
+- [library/posts.md](library/posts.md) (~3.4K tokens): 23 real X posts with a pasteable prompt and the exact way each one breaks.
+- [library/screen.md](library/screen.md) & [library/lineage.md](library/lineage.md) (~4.5K tokens): 72 more screened posts plus who originated each idea.
+- [library/dispatch.md](library/dispatch.md) & [library/watch.md](library/watch.md) (~2.5K tokens): clean dispatch and watch patterns.
 - [The day identical code beat itself by 15.7%](references/comparisons.md#the-day-identical-code-beat-itself) is for the nerds.
 
 Keep your own chats private. Nothing personal belongs in a public repo, and the skill tells your agent the same.
