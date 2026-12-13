@@ -1,6 +1,6 @@
-# Give the old version a fair chance
+# Compare against the strongest alternative
 
-Open this when someone says a change is better. First ask what observation would make you keep the old version. If the answer is “nothing,” the comparison cannot settle the choice.
+What result would make you keep the old version? What would convince you to use a competitor instead? Decide before seeing the scores.
 
 ## Pick the right opponent
 
@@ -14,7 +14,13 @@ Choose the control that would change the decision.
 | This beats the competition | The strongest relevant external example you can legally inspect | Match the audience, format, budget and viewing conditions. If the best example is inaccessible, narrow the claim to the examples reviewed. |
 | This new instruction earns its cost | The original request with the same tools and ordinary context | Verify which instructions each worker actually received. Removing a copy from one file may leave another loaded. |
 
-Before the first result, choose one outcome, the minimum useful difference and any behavior that cannot regress. Respect the user's own threshold. If you choose a working threshold, label it as your assumption. A hard requirement can veto an attractive average.
+For a competitive challenge, keep **both** the current best version and a real outside reference. Look for the alternative the intended user would actually choose. Record its source, version and the evidence that makes it a strong match. A top-performing opening for the same audience or a widely used importer that handles the same format gives you something concrete to beat. Popularity helps select a reference. It doesn't decide the test.
+
+If the best reference is inaccessible, name the gap. If nothing comparable exists, test the user's actual task against the incumbent and report the external comparison as untested. A weak substitute or a rival invented by the maker can't establish a win.
+
+Before the first result, choose one outcome, the minimum useful difference and any behavior that cannot regress. Respect the user's threshold. Label any working threshold you choose. A hard requirement can veto an attractive average.
+
+Reserve enough of the available quota to retest the best candidate on fresh evidence. Count failed attempts and review costs. If nobody set a quota, pick a small set of distinct causes you can test with the resources already available. Don't spend money or send private material to a reviewer without authority.
 
 ## Run the comparison
 
@@ -23,6 +29,12 @@ Before the first result, choose one outcome, the minimum useful difference and a
 3. Ensure the test can fail. For a parser, include malformed input and an unusual but valid example. For a detector, check a convincing lookalike where intervention would be wrong. A fix can eliminate every reported miss by flagging everything.
 4. Run candidates in both orders when caching, load or position could matter. Keep the misses. Explain exclusions. With few runs, show individual results and avoid promises about typical or worst-case performance.
 5. Fix the specific defect, then repeat against the same control. Keep a separate fresh example for confirmation. If you tune on the fresh example, count it as development evidence from then on.
+
+### Code has to deliver the result
+
+For an importer, run the incumbent, candidate and strongest comparable tool on the same permitted files. Compare the saved records against an independently checked answer. Include a valid quoted line break and an invalid row. An importer that drops both can win on speed. Time from the user's action until the saved records are usable. If the outside tool only exposes a parser, compare parsing separately and limit the claim.
+
+For transcription, waking a worker sooner might be a real improvement. Start a second clock when the user requests a transcript. Stop it when the complete, correctly ordered text arrives. If the worker wakes immediately but the user still waits for recognition, keep the wake measurement and investigate the remaining wait. [See what a first-request experiment actually measured](first-copy.md).
 
 ## The day identical code beat itself
 
@@ -42,13 +54,29 @@ We kept that failed run. Before scoring a rewrite we required a material saving 
 
 ## When taste matters
 
-If independent review is available and permitted, hide authorship, proposed fixes and prior scores. Give reviewers the same task, artifacts and conditions. Let them prefer either version, call a tie or reject both. Ask for the exact spot that decided the choice and what the user would notice there.
+Use judges who didn't make the work. Where available, use different model families. Compare one candidate with one real opponent at a time. Hide authorship, filenames, popularity, the maker's rationale, prior scores and the user's preferred answer. Keep the identity key outside the review. If the work itself gives away the source, disclose the limit.
 
-Swap order in a fresh review. Decode labels after both decisions are recorded. A reviewer who picks the left side twice has given inconsistent evidence. Report the split. Two reviews of the same example are still one example. Related models can share the same blind spot.
+For an opening, play the same length of each actual clip with sound at the intended viewing size. Give reviewers only the audience and the decision they would face.
+
+> Which would you keep watching? Pick either, tie, or reject both. Point to the moment that decided it and say what happened there.
+
+Randomize the first order. Reverse it in a fresh session within each judge family. Keep the task and material otherwise identical. Lock the decisions before decoding labels. A win requires the same entry to win in both orders. Count that as one pair. Keep splits, ties and rejections in the denominator and report them separately. Never count copied votes or repeated views as new examples.
+
+Use the threshold set up front. For example, a creative team might require wins in at least 60% of complete pairs overall and a separate win against the strongest opponent. Give the counts for each opponent and judge family. A tiny sample supports a local choice at most. A preference test cannot establish public performance.
 
 Verify what each reviewer actually received. A file fingerprint identifies a version. It cannot tell you whether a reviewer heard the audio, watched continuous motion or saw a handful of frames. If one reader lacked sound, remove the audio judgment. Keep a valid comparison of still details if that was a separate question. Replace failed deliveries under the original conditions and retain the failed record. A disappointing vote is a valid result.
 
-With one agent, use a reproducible task or measurable fault. Call your own aesthetic preference a judgment. Avoid staging a panel by asking one session to adopt different names.
+Keep defect checks separate from votes. A sound dropout at a specific instant can be reproduced even if the clip wins. With one agent, use a reproducible task or measurable fault. Label your taste as judgment and the independent review as unavailable.
+
+## Keep wins and question the design
+
+Save the best verified version before each change. Pick a loss that matters to the user and predict what a fix will change. Test against the same opponents under the same conditions. Keep it only if the gain clears the agreed margin over the incumbent and preserves required behavior. An internal gain can be worth keeping while the outside opponent still wins.
+
+When the same failure survives repeated tweaks, return to first principles. What has to happen for the user? Which constraints are real requirements? Which choices did the maker quietly freeze? Test a change to one of those choices before claiming a physical limit.
+
+**Example.** A face disappears against a window. Raising brightness washes out the room. The tested exposure settings failed for that pose and camera angle. If the goal is a readable expression, turn the subject toward the light or change the camera angle. Compare the new shot with the saved best and the same reference at viewing size. If the user requires that exact framing, preserve it and test another permitted variable. A failed setup establishes a limit only for the conditions tested.
+
+Stop when the target holds on fresh evidence, the available budget runs out or no distinct check remains within scope. Preserve the best result and the strongest failure. Report what beat the incumbent, whether it beat the outside reference and what still fails. Keep approval to release separate.
 
 ## When a correction deserves to stick
 

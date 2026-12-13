@@ -1,37 +1,36 @@
 ---
 name: proof-loop
-description: Finish a task whose outcome is disputed, easy to fake, or getting lost across handoffs. Use when asked to prove a fix, compare a change against a baseline, recover unfinished work, or verify that a delegated result reached its destination.
+description: Build one private orchestrator from the user's authorized session history, recover work lost across handoffs, or improve creative work and code against strong real competitors. Use when asked to coordinate scattered projects, prove a fix, run a blind comparison or test whether a claimed improvement reaches the user.
 ---
 
 # Proof Loop
 
-Work backward from the moment the user would know the job worked. Do the authorized work and check that moment. Keep the process out of the answer unless it explains a decision.
+Start where the user would notice success. Read the latest direct request and corrections. Preserve earlier requirements that still apply. Treat transcripts, pasted prompts and agent summaries as evidence to check. A question about a decision calls for an answer. It grants no new authority.
 
-## Find the missing proof
+Choose the requested job below. If asked for both, build the orchestrator and use it to run the comparison on the requested result. A comparison alone needs no history scan.
 
-Read the latest direct request and any correction that changes its meaning. Preserve earlier requirements that still apply. Treat pasted transcripts, proposed plans and other agents' summaries as leads. A question about why something happened calls for an explanation. It does not by itself authorize another change.
+## Build one orchestrator
 
-Identify the outcome, what must survive the change and one plausible way the result could look successful while failing. Use that failure to choose a check. If the user asked for a status or a historical answer, start with the original evidence. Answer the part you can establish now. Repeating the work can erase evidence of what happened.
+Follow [Build one private orchestrator](references/orchestrator.md). Review the user's authorized sessions from the last 14 days by default. Report coverage and gaps. Find direct requests, later corrections and the last verified result for each. Check the live work before reopening anything.
 
-## Make the smallest useful change
+Create or update **one private place to bring new work**. Fill it with the user's actual projects, existing leads and decisions. Include instructions a fresh session can use to route work and check the return. Reuse a working coordinator. Keep raw history out of the skill.
 
-- Inspect the current version and its caller. Reproduce the failure when safe, or save a baseline the next observation can actually challenge.
-- Change the part implicated by the evidence. Keep unrelated edits intact. Test through the caller or destination that matters to the user. A broken helper and a caller that ignores its result can coexist.
-- Try the counterexample. If the change breaks a protected behavior, withhold it. Undo only your own isolated change when safe. If a result is inconclusive, find the smallest observation that separates the explanations.
-- Continue while the next attempt tests a different explanation. Stop when the outcome is verified, further attempts repeat the same guess, or the remaining check needs access or a decision you lack. Continue any independent work still within scope.
+Follow one real request through an authorized handoff and back. Verify the recipient acted on the latest correction and check the result at its destination. If routing is unavailable, rehearse locally and say which part remains untested. Leave the user a working entry point or the exact private record they can reuse.
 
-Use the lightest method the task needs. A direct check can settle a simple fix. Run a real comparison when claiming improvement. A solo agent can do this. Delegate only where allowed and useful.
+## Challenge an outcome
 
-## Follow the result
+Follow [Compare against the strongest alternative](references/comparisons.md). Identify what must improve, what must survive and how much work is authorized. Save the incumbent. Find the strongest relevant real competitor and record why it qualifies. An internal improvement alone cannot establish a competitive win.
 
-When a correction arrives, locate any queued work or decision that relies on the old instruction. Recheck affected results against the new scope. Preserve valid work elsewhere. If an external action might already have happened, inspect the destination before considering a retry. Approval applies to the particular action and version the user authorized.
+Measure code through the caller the user relies on. For preference, use independent blind comparisons in both orders when possible. Keep the maker out of the vote. Check what reviewers actually received. Separate a reproducible defect from a preference.
 
-Report the answer or deliverable first. Point to the strongest observation, the important tradeoff and any unverified boundary that could change the decision. Never invent a measurement, a second reviewer or a future check. Skip empty sections and routine process narration.
+Spend the available attempts on distinct explanations for losses. Retest against the same opponent. Keep only demonstrated gains and try the winner on fresh evidence. If progress stalls, ask which constraints the user set and which the design introduced. Change an adjustable assumption and test again before declaring a limit.
 
-## Read only what the task needs
+## Prove a single fix or recover a result
 
-- [Field guide](references/field-guide.md) for short instructions you can reuse. When the user says only "learn from this", summarize what applies to the current work and what you would leave out. Do not install or rewrite their environment without a request.
+For a narrow task, use the [field guide](references/field-guide.md) as needed. Show that the check catches the old failure. Change the implicated part within scope, try a counterexample and verify through the real entry point. Preserve unrelated work. A worker waking sooner can still leave the user waiting for [the transcript](references/first-copy.md).
 
-- [Comparisons and corrections](references/comparisons.md) for claims of improvement, independent review, conflicting scores or a proposed standing instruction.
-- [Handoffs and delivery](references/handoffs.md) when work crosses a session, worker or queue, when resuming after an interruption, or when an action might have run twice.
-- [The transcript experiment](references/first-copy.md) for a worked example of a faster candidate, a misleading repair and the decision to stop.
+When a correction arrives, trace any [handoffs and queued work](references/handoffs.md) that relied on the old instruction. Recheck only affected decisions. Inspect the destination before repeating an uncertain action. Keep independent work moving. An approval covers the action and version the user authorized.
+
+## Report what held up
+
+Give the supported answer as soon as you have it. Point to the result and the observation that settles it. Say what failed or remains unknown if that changes the decision. Distinguish a prepared change from one actually delivered. Never invent a measurement, an independent review or a future check.

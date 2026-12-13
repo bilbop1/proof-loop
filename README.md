@@ -1,39 +1,37 @@
 # Proof Loop
 
-**Give it the task your agent keeps almost finishing.**
+**You told one agent to hold the release. Does the agent shipping it know?**
 
-The bug disappeared in the test. You can still trigger it from the app. The overnight job says it ran. Nobody can find the result. The rewrite got faster by skipping the part you cared about.
+Proof Loop is a skill for Claude and Codex. Use it to coordinate scattered projects from one conversation or to see if your work can beat the strongest real alternative.
 
-Proof Loop is a small skill for Claude and Codex. It asks the agent to find the gap, do the work and bring back evidence you can inspect.
+Give your agent this repo link and one prompt below. If it can't open the repo, share the folder with its references. It can read [SKILL.md](SKILL.md) directly without installing anything.
 
-## Try it
+## Get my projects into one place
 
-In a session that has the skill, add this to your task.
+> Read SKILL.md. Use my authorized sessions from the last two weeks to build one private orchestrator for my projects. Pick up my corrections and show me one handoff that works.
 
-> Use Proof Loop on this task. Show me what changed, what could break it, and the evidence.
+Ask "What's still waiting on me?" The agent traces your requests across sessions, finds who owns each result and checks what actually came back. It leaves a private record a fresh session can use, including any projects it couldn't read or workers it couldn't reach.
 
-Already have the folder open in a coding agent? Ask it to read [SKILL.md](SKILL.md) and apply it to the task in front of you. No other agent or service is required.
+[How it builds your orchestrator](references/orchestrator.md)
 
-If you share the repository link with an agent that has read access, give it one real task. A useful first instruction is **"Read SKILL.md. Find the last thing we called fixed that still fails for me. Prove it, fix it, and show me."** No standing access or permission to publish comes with this skill.
+## Beat the best alternative
 
-For a narrower assignment, use the [field guide](references/field-guide.md). For an agent that cannot open private repositories, supply the folder with its references intact.
+> Read SKILL.md. Put [my work] up against the strongest real competitor. Fix what loses, retest it and keep the best version you can prove.
 
-## What that looks like
+For a video, that might mean two unlabeled openings played in both orders to independent reviewers. For code, it might mean running the same messy import through your app and an established tool, then checking every row before comparing speed.
 
-Suppose you want the last five minutes of a conversation transcribed faster. A repeat request can look spectacular if it reuses four minutes of earlier work. You still sit there waiting the first time.
+If the subject disappears against a bright window, turning up the brightness may never help. Can you move the camera? The agent should try a different shot before it tells you the scene is impossible.
 
-In a local experiment, decoding the two audio tracks in parallel cut first-request processing from **28.40 to 19.69 seconds** on average. The transcripts matched byte for byte, right down to the mistake where an answer appeared before the question.
+[How to run a fair comparison](references/comparisons.md)
 
-A separate fix put the answer back in order. Then it moved a correctly timed word eight seconds late in a different conversation. We kept the speed experiment and dropped the automatic correction.
+## Try both
 
-[See the measurements, the failed control and what remained untested.](references/first-copy.md)
+> Read SKILL.md. Build my orchestrator from the last 14 days of authorized sessions. Use it to challenge [one result] against the strongest alternative and bring back the evidence.
 
-## Where to start
+Use a private workspace where your agent is allowed to read your history. The skill grants no access or permission to publish anything.
 
-| If this keeps happening | Try this |
-| --- | --- |
-| A prettier demo beats a better result | [Give the old version a fair chance](references/comparisons.md) |
-| You have to remind three agents what changed | [Hand off the decision and check the return path](references/handoffs.md) |
-| Every correction becomes another permanent rule | [Test whether the rule earns its place](references/comparisons.md#when-a-correction-deserves-to-stick) |
+## What a useful loss looks like
 
-For a straightforward question, ask it. If one observation settles the matter, stop there.
+We once measured **15.7% faster** with [identical code on both sides](references/comparisons.md#the-day-identical-code-beat-itself). In [a transcription experiment](references/first-copy.md), parallel decoding really did cut first-request processing from **28.40 to 19.69 seconds**. The transcript still put an answer before the question. The five-second target stayed open.
+
+For a smaller job, pick [one check](references/field-guide.md) or [trace a missing delivery](references/handoffs.md).
