@@ -28,6 +28,16 @@ It should tell you without being asked. "Read 61 of 64 sessions across 2 machine
 - **Corrections.** Link the message that changed the plan, what it replaced and who's still running the old version.
 - **Questions you never answered.** If it's technical, the agent answers it itself and says what it picked. Taste, money, accounts and going public come back to you.
 
+## Talk it out loud
+
+If your phone or computer has voice-to-text, try it here. Hit the mic and ramble for two or three minutes: what you want, what's bugging you, what you don't want touched, the thing you're only half sure about. A rant like that gives an orchestrator far more to work with than a form or a one-line message. You get the real priorities, the edge cases you'd never think to type, and the vetoes ("not that, last time it broke the render") that a terse prompt leaves out. Messy is fine. It's the point.
+
+What the agent owes you back:
+
+- **Read past the slips.** Dictation turns words into other words. If "read me" obviously means "readme", just use the right one. Don't point it out, don't ask, don't stop the flow over a typo.
+- **Split the ramble into asks.** One breath often holds several separate requests. Write them as a numbered list and keep the list.
+- **Check for drops.** Every few hours, or whenever you ask "did we get all of it?", an independent read-only agent compares your original words with the real state and marks each ask done, partial, missed or never acknowledged. See [silent drift](zoom-out.md#catch-silent-drift).
+
 ## Who does the work
 
 The orchestrator doesn't grind through everything itself. It hands each stream to the session that already knows the project, or spins up a subagent. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.

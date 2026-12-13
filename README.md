@@ -45,6 +45,11 @@ None of these are hypotheticals. They all happened to me in the last few weeks.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now it's blind, both orders, against the best real rival, with judges who didn't make it.
 - **I kept having to teach it how to be an orchestrator.** That's what the skill is.
 
+## Two habits worth stealing
+
+- **Ramble out loud.** Hit the mic on voice-to-text and talk for two or three minutes instead of typing a one-liner. You'll say the priorities, edge cases and "don't touch that" rules you'd never bother to type. Your agent should read past the dictation slips without nagging you, split the ramble into a numbered list of asks, and run a periodic check so none of them quietly vanish. [Details](references/orchestrator.md#talk-it-out-loud).
+- **Ask for the hard part first.** Agents are trained to agree with you. When you pitch something huge, a good one tells you the likeliest way it fails, what your actual numbers say, and the smallest test that could prove it wrong, then lets you decide. Real shipped results and real people are the only mirror that won't flatter you. [Details](references/zoom-out.md#dont-mirror-the-hype).
+
 ## How it fits with other agent repos
 
 There's good stuff out there already. [Superpowers](https://github.com/obra/superpowers) gives you solid dev habits. [gstack](https://github.com/garrytan/gstack) gives you a whole crew of specialist workflows. This sits on top of whatever you run. It's the part that figures out what you meant and whether the result beats anything real. I use Superpowers next to it every day.
@@ -96,7 +101,7 @@ say so.
 
 ## What's actually inside (and what loads)
 
-Only [SKILL.md](SKILL.md) (~1.5K tokens) loads by default so your agent stays fast. The other ~26.5K tokens sit in `library/` and `references/` on demand, so an agent pulls only what the job calls for.
+Only [SKILL.md](SKILL.md) (~1.7K tokens) loads by default so your agent stays fast. The other ~27K tokens sit in `library/` and `references/` on demand, so an agent pulls only what the job calls for.
 
 Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) (4,700+ words across 10 sections) and [library/posts.md](library/posts.md) (23 curated X posts, plus [72 more screened](library/screen.md)):
 
@@ -108,8 +113,8 @@ Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) (4,70
 
 Full map:
 
-- [SKILL.md](SKILL.md) (~1.5K tokens): the active five-headed skill.
-- [references/](references/) (~6.7K tokens across 5 files): orchestrator, handoffs, blind comparisons, [zoom-out loop](references/zoom-out.md), and the [field guide](references/field-guide.md).
+- [SKILL.md](SKILL.md) (~1.7K tokens): the active five-headed skill.
+- [references/](references/) (~7K tokens across 5 files): orchestrator, handoffs, blind comparisons, [zoom-out loop](references/zoom-out.md), and the [field guide](references/field-guide.md).
 - [library/phrases.md](library/phrases.md) (~6.5K tokens): 10 sections of prompts adapted straight from my daily yapping.
 - [library/posts.md](library/posts.md) (~3.4K tokens): 23 real X posts with a pasteable prompt and the exact way each one breaks.
 - [library/screen.md](library/screen.md) & [library/lineage.md](library/lineage.md) (~4.5K tokens): 72 more screened posts plus who originated each idea.

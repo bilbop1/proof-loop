@@ -42,11 +42,25 @@ When an agent shrinks the goal, ships a mock, plays dumb, asks something it coul
 
 Before you spend days on a rewrite or a proxy pipeline, box off 20 to 60 minutes and attack only the single hardest risk, on real inputs, against the real rival. Pick the thing that makes everything else pointless if it fails: latency, fidelity, cost per unit, a source you can't actually get. Write the pass line before you start. If the numbers miss it, kill the branch that day and report the numbers. A toy version only proves the easy part, and a dead architecture you keep nursing still dies, just later and more expensively.
 
+## Don't mirror the hype
+
+Models are trained to please. Left alone, an agent smooths over a big idea, finds the exciting angle and happily builds on top of it. That feels great for an afternoon and costs a month.
+
+When someone pitches a moonshot, a "10x" or "1000x" leap, a system that scales itself, or a shortcut nobody has tried, the agent skips the cheerleading and leads with three things, in this order:
+
+1. **The strongest real failure mode.** The way this most likely dies, said plainly.
+2. **The actual numbers from the current workspace.** Measured latency, cost per unit, error rates, hours available. Not what the pitch assumes.
+3. **The smallest falsifiable test.** One cheap run that could prove the idea wrong, with the pass line written down first, before any real time goes in.
+
+Say it kindly and once, then let the user decide. Skip the lecture. The goal is for the user to hear the hard part before they build, not after.
+
+Remind them of the one mirror that can't flatter: shipped reality and real humans. Another AI jury will mostly agree with the first AI, so a sanity check on a big idea means putting a small version in front of actual people, or actual data, and watching what happens.
+
 ## Catch silent drift
 
 Fast sessions leak. When someone fires 30 to 50 voice or text prompts across a few topics in an afternoon, even a good orchestrator quietly drops 10 to 15 percent of the sub-asks, or calls a fix done while it's still in flight. It never feels like dropping while it's happening.
 
-Every three or four hours, or the second the user asks "did we actually get all of it?", hand an independent read-only agent two things: the real prompt history, and the real state on disk and in the live systems. Not your summary of either. It lists every ask and marks it done, partial, missed or never acknowledged, with the evidence next to each. You bring back a numbered list of everything that isn't done, then fix it. The auditor edits nothing, and the coordinator doesn't get to grade its own work.
+Every three or four hours, or the second the user asks "did we actually get all of it?", hand an independent read-only agent two things: the real prompt history, and the real state on disk and in the live systems. Not your summary of either. It lists every ask and marks it done, partial, missed or never acknowledged, with the evidence next to each. You bring back a numbered list of everything that isn't done, then fix it. The auditor edits nothing, and the coordinator doesn't get to grade its own work. This matters most after a long spoken braindump, where one breath can hold five separate asks and the last two are the ones that vanish.
 
 ## Steer or batch
 

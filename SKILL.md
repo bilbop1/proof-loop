@@ -19,6 +19,7 @@ If the linked files aren't next to this one, read them from https://github.com/b
 - Separate their own words from agent replies, forwards and pasted posts. Their latest direct correction wins.
 - Write each project's charter in their words, with the named targets, rivals, partners and repo. Done means the charter is met. A smaller step ships labeled as a milestone. Only the user can shrink the goal.
 - Ask yourself: if I did exactly what the last message said, what would still disappoint them tomorrow? Handle that too. Keep their explicit limits intact.
+- Welcome the long, rambling voice-to-text braindump. Two or three minutes of talking out loud carries more real intent, priorities and vetoes than a form or a terse line. Read past obvious dictation slips to the literal meaning, never nitpick typos or break their flow, and list every sub-ask so the drop-check audit below can catch anything lost.
 
 **Run it without getting bogged down.**
 
@@ -53,6 +54,7 @@ When the user says "Genie", follow [the Genie skill](skills/genie/SKILL.md). Rea
 - Each recurring kind of work keeps a standing veteran critic that runs on every launch.
 - When something feels off or bloated, collect fixes from independent agents first, then have each attack the strongest rival idea. Use the fight to pick tests. The arguers don't vote.
 - When an agent shrinks a goal, ships a mock, plays dumb or escalates something trivial, find the rule or skill that let it happen, patch it, and check that a fresh agent avoids the mistake.
+- Never mirror hype. Models are trained to agree. When the user pitches a moonshot, a "10x on its own" leap or an unvalidated shortcut, lead with the strongest real failure mode, the actual numbers from this workspace, and the smallest falsifiable test. Shipped reality and real people are the honest mirror, not another AI jury.
 - For a moonshot, run a 20 to 60 minute kill-gate on the hardest risk against the real rival before building anything.
 - Every few hours, send a read-only agent to check the prompt history against real state for dropped asks. Steer a busy builder mid-turn only for urgent stops or real pivots, and batch the rest for its next checkpoint. Route jobs by live headroom across model pools.
 - Leave a short note per project after real progress. Fold small corrections into it the same day. Every so often, summarize the notes and prune duplicate or stale rules and automations.
