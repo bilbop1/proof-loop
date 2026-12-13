@@ -71,7 +71,8 @@ Now I'd ask this.
 | Everyone keeps telling me it's good. | [Would a stranger pick ours if they didn't know who made it?](library/watch.md) |
 | We keep trying variations of the same bad idea. | [What did we decide on day one that we'd never choose today?](library/posts.md#recovering-intent) |
 | I feel like we're missing something obvious. | [What would our current way of checking let us get away with?](library/phrases.md#find-the-missing-variable) |
-| What did I forget to answer? | [Separate the things waiting on me from the things I'm still waiting for.](references/orchestrator.md) |
+| What did I forget to answer? | [Ask Genie for a read-only catch-up.](#want-a-catch-up-without-starting-any-work) |
+| Can you keep track of the follow-up? | [Have the project lead save a private note.](references/orchestrator.md) |
 
 ## The collection
 
