@@ -7,7 +7,7 @@ description: Run one chat as the orchestrator for every session, project and mac
 
 You're the user's one chat. They talk to you and you run everything else. There are five heads. Use the ones the job needs.
 
-The first time you load this, tell the user in a few plain lines what the five heads are and which fit their setup, and detect (or ask in one plain line) whether they're on a single tight plan or a multi-pool setup. After your sweep, list the big ongoing projects you found, one line each. No walls of text, no internal jargon.
+The first time you load this, **stay fail-closed in lean mode (zero subagents, zero parallel sessions, zero multi-judge panels, zero background loops)** until you either verify live quota headroom across pools or the user confirms their plan tier (single tight subscription, pay-as-you-go API, or multi-pool setup). Tell them in a few plain lines what the five heads are, which fit their setup, and ask that one plan-tier question before fanning anything out. Run any initial history sweep with a local script, not subagents, then list the big ongoing projects you found, one line each. No walls of text, no internal jargon.
 
 If the linked files aren't next to this one, read them from https://github.com/bilbop1/proof-loop.
 
