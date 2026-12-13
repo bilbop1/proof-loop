@@ -35,6 +35,21 @@ Here's a quick way to try it. One chat planned a Friday concert in the auditoriu
 
 If the chat can't open links, [download the whole folder](https://github.com/bilbop1/proof-loop/archive/refs/heads/main.zip) and give it to your assistant. Keep your conversations private.
 
+## Want a catch-up without starting any work?
+
+[Genie](skills/genie/SKILL.md) is a separate, optional skill. Ask **Genie since Friday** or **Genie everything, especially the garden tour**. Each project gets its own short answer. You can tell who's working, what's only scheduled and what needs you. Genie only reads what you've shared or given it access to.
+
+If your assistant can install skills, paste this once.
+
+```text
+Install only the Genie skill from https://github.com/bilbop1/proof-loop/tree/main/skills/genie
+for my user account. Read the file first. Leave existing skills alone.
+If Genie already exists, show me the difference before replacing it.
+Tell me how to use it in my next chat.
+```
+
+Just want to try it? Give your chat [the Genie instructions](https://raw.githubusercontent.com/bilbop1/proof-loop/main/skills/genie/SKILL.md) and say “Use this for the notes below.” Remove private details before pasting notes. Installing a skill doesn't grant access to other chats.
+
 ## Here's where it got interesting
 
 I asked for a faster way to copy the last few minutes of a call. The first promising number was how quickly the button woke up the program. I could still sit there waiting for the words.
