@@ -1,46 +1,62 @@
-# Build one private orchestrator
+# What's waiting on me?
 
-Give the user one conversation where they can change a decision once and see what happened to the work it affected. Keep the project leads who know the details. The orchestrator owns the answer back to the user.
+> Look through the last two weeks of [chats you may read]. What did I forget to answer? What am I still waiting for from you? Check the later replies and the work itself before putting anything on either list. Keep a private note in [workspace] so I can ask here next time.
 
-## Recover the last two weeks
+Say you left this message in a chat about two school concerts.
 
-Use the requested window or the 14 days ending now in the user's time zone. Start with the session list or export the user authorized. Use read-only access for the history pass. Keep private records local to the user's approved workspace. Never put them in this skill, a public repo or a review prompt.
+> Friday's concert moved to the gym. Saturday's still in the auditorium. Fix Friday's invitation and let me see it before you send it.
 
-- Count the sessions you could read in each source. Note missing pages, inaccessible projects, truncated turns and any sampling. If history is unavailable, identify the exact missing source and use any supplied records. Leave unknowns blank. Ask for a scoped export only if needed.
-- Find the user's own requests and corrections. A forwarded brief, pasted quote or worker's guess can look like a second request. Follow the original turn and merge duplicates by intended result. Keep separate versions or destinations distinct.
-- For each request, check later replies and the actual output. Preserve unanswered questions even when a worker finished. Separate what the user owes from what an agent still owes them. Check the live queue or destination before labeling anything abandoned.
-- Keep a short private pointer to each decisive turn or artifact. Record what changed, where it applies and which earlier instruction it replaces. A one-off preference stays local. For a recurring failure, [test a proposed change](comparisons.md#when-a-correction-deserves-to-stick) on another case. Never turn a historical permission into fresh authority.
+The draft says "Gym." Tap **Add to calendar** and it still sends you to the auditorium.
 
-For example, "the preview is fine, hold the release" leaves preview work open and blocks release. A later approval for a different build doesn't lift that hold.
+Whose turn is it? The calendar needs fixing before you have anything worth approving. If a different chat made the calendar file, the chat you asked should follow up there and bring you the corrected invitation. That's the job of the orchestrator.
 
-## Build the place work comes back to
+## How much could your chat see?
 
-Find an existing coordinator first. If one exists, update it in place within scope. Otherwise create one private entry point in the user's available project or task system. A single private Markdown file a new session can open is enough. When writing is unavailable, return that filled record in the conversation and disclose that it hasn't been saved.
+Unless you choose other dates, the agent looks back 14 days in your time zone. It reads the history without changing it. For each source, it should tell you how much it read and point out gaps.
 
-Use the smallest form that fits. Fill it with evidence from this user. Each question below should have an answer someone can act on.
+> I read 18 of 21 chats. Three wouldn't open, and the first half of the concert chat was missing.
 
-| What to keep | What the next session needs |
+If it read a sample, it should say how it picked the chats. If it can't read a source, it can start with what you supplied and ask for just the missing excerpt if a decision depends on it. Keep private notes in your approved workspace. Leave personal details and chat logs out of public files, the skill itself and requests for outside review.
+
+## What belongs on the list?
+
+- **Your own requests.** Three agents quoting the same message can make one task look like four. Trace it back to your words. Keep separate versions and destinations straight, even if Friday and Saturday have identical filenames.
+- **Answers you never got.** Check later replies, scheduled work and the actual files. If the attachment was fixed yesterday, the agent can answer you now and leave the file alone.
+- **Changes of plan.** Link to the message that changed the decision. Say what it replaced and who still has the old instructions. Moving this Friday's concert says nothing about next week's venue. If a mistake keeps happening, [test a proposed rule on a fresh example](comparisons.md#when-a-correction-deserves-to-stick).
+
+Keep last month's approvals with last month's invitations. Check what you agreed to for this one.
+
+## What the next chat needs
+
+Keep using the private project notes you already have. Otherwise, one private file that a fresh chat can open will do. If the agent can't save it, it should give you the filled-in note in the chat and say it's unsaved.
+
+Here's an example. In your own note, include links to the chats and files you used. Leave gaps where you couldn't verify who has the work.
+
+| Question | Friday's invitation |
 | --- | --- |
-| Where new work goes | Which conversation or file is authoritative? How does a fresh session resume it? |
-| Project owners | Who already owns each result? Which authorized thread or tool reaches them? Where does evidence return? |
-| Open work | What did the user ask for? Which version matters? What's proved, what's blocked and who moves next? |
-| Corrections | What changed? Which active or queued tasks still rely on the old decision? What remains allowed? |
-| Answers owed | Has the user received the supported answer? What decision, if any, really needs them? |
+| Where do I ask next time? | In the concert planning chat. Bring the checked draft and the answer back here. |
+| Who can edit what? | The invitations chat edits the draft. The calendar chat edits the event file. |
+| What changed? | Friday moved from the auditorium to the gym. Saturday stays put. |
+| What did we check? | Friday's draft says "Gym." The attached event still says "Auditorium." |
+| What happens next? | Check whether an old email is scheduled. Fix Friday's event file and open it from the revised draft. |
+| What's waiting on me? | Nothing yet. I asked to see the corrected invitation before anyone sends it. |
 
-Unclear ownership is a gap to resolve from current evidence. Leave it unassigned if necessary. Don't invent a team. Give each shared output one writer.
+Add a few lines for the next chat.
 
-Include operating instructions in the entry point. Adapt this example to the actual routes and storage you found.
+> Start here. Answer what you can already verify. Look up a request before adding it again. Ask the agent doing the work for the missing part. If I change something, check who got the correction and which scheduled jobs still use the old plan. Check what comes back, update this note and answer me here.
 
-> On a new request, find the existing result or add it once. Answer what's already known. Send the unresolved part to its lead with the current constraints and the check that would settle it. Verify the return yourself. Update this same record and tell the user what you verified. On a correction, find every affected route and check who received the change.
+## See if it works
 
-## Make one round trip
+Pick one open request the agent has permission to work on. Check anything about to go wrong first, like an old invitation due to go out. Then fix what keeps you from using the result. A prettier invitation can wait while the directions are wrong.
 
-When several projects compete for the same resources, check imminent actions that conflict with a correction first. Then spend the next attempt on the failure that prevents a usable result. For example, recover missing speech before optimizing the speed of an incomplete transcript. Ask for more votes only when they could change a decision.
+Find who's already on the job before starting another copy. Give each shared file one editor. Here's what the planning chat could ask the calendar agent.
 
-Pick an open request with a safe next step, preferably one the user already corrected. Check that another worker isn't doing it. Use the existing lead or an authorized specialist. Separate independent questions when that saves work. Don't contact a person or start a live job merely to demonstrate routing.
+> Open the event attached to the latest Friday draft. Which building does it list? You may correct the local Friday file using the venue change in the planning chat. Leave Saturday alone. Send nothing. Return the file and tell me what you saw when you reopened it.
 
-Give the worker the evidence needed to decide and the permitted action. Withhold your preferred conclusion. Confirm the worker actually received the current scope. Inspect what comes back against the user's acceptance check, then record the result and answer the user. [Trace a lost return or an uncertain retry](handoffs.md) before dispatching again.
+The planning chat should confirm the correction arrived, get the revised draft from the invitations chat and open the attachment from that draft. If the reply goes missing, [trace where it went](handoffs.md) before asking again.
 
-Test continuity by reopening the record without relying on the original conversation. Can the next session identify the release on hold, the preview it can still check and the evidence it must return? If no live handoff is possible, replay a past correction against an isolated copy. Label the rehearsal and any untested route. A file alone doesn't create a service or keep an agent running.
+A useful answer might read like this.
 
-Finish with the entry point, coverage, one correction that changed what happened and a link to the checked result. If the history contains no correction or open request, say so. Keep any rehearsal separate from the user's real work.
+> I opened the event from the revised Friday invitation. It says "Gym." Saturday still says "Auditorium." Here's the draft for you to check. I couldn't see scheduled emails, so I don't know whether the old one is still set to go out.
+
+Finally, can a fresh chat tell from the private note which concert moved and what it can do next? If there's no open request or correction, say so. If chats can't pass work to each other, rehearse a past correction on a private copy and label what remains untested. Keep real recipients and scheduled jobs out of the rehearsal. A saved note won't keep an agent running after the chat ends.

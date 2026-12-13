@@ -1,95 +1,95 @@
-# Pick the check that could change your mind
+# What to ask when an answer feels unfinished
 
-Copy one prompt into the task you already have. Replace anything in brackets. If the check settles the question, skip the rest.
+Pick the question closest to yours. Copy the prompt underneath it into the chat where you're working. Fill in any brackets.
 
-## Get the first useful answer
+## Getting a useful answer
 
-### When the agent keeps investigating
+### Can I use it today?
 
-> Answer the part you can establish right now. Point to the observation that settles it. Then check the one remaining uncertainty most likely to change what I should do.
+The browser lists the extension you want. The switch beside it says "Off."
 
-**Trap.** A package appears in the catalog. The local copy is disabled. Reporting either fact alone leaves the user guessing whether they can use it.
+> Tell me what you can verify right now. Show me where you checked. If there's still something that could change what I should do, check that next.
 
-### When a bug keeps coming back
+### Why does the same problem keep coming back?
 
-> Find the shortest route from my action to the failure. Show that the check catches the original bug. Fix it within scope, then run that same check from the entry point I use.
+Someone fixed how the app reads an empty spreadsheet. The **Import** button still opens the old reader.
 
-**Trap.** The replacement parser handles an empty file. The import button still sends empty files to the old parser.
+> Try the steps I took and show me where it goes wrong. Check that your test catches the original problem. Fix the part you're allowed to change, then try again from the same button I used. Also try a file that worked before.
 
-### When a title promises too much
+### Can I honestly put that in the title?
 
-> Read the finished piece. Find the strongest claim a stranger could verify from it and point to the moment that pays it off. Offer a plain title and a sharper one. Drop either if it promises an outcome the piece never demonstrates.
+"Ready in one second" sounds great until you notice the video skips the entire first setup.
 
-**Trap.** A demo saved time on the second run. A title promising instant setup makes a claim about the first.
+> Read or watch the finished piece. What's the strongest claim a stranger could check for themselves? Point me to the exact part that backs it up. Give me a plain title and a bolder one. Drop either if it promises more than you can show.
 
-## Hand work to someone else
+## Picking work back up
 
-### When the next session has no history
+### How do I start a new chat without explaining everything again?
 
-> Leave the next worker enough to continue from the decision. What did we learn, which earlier assumption did it replace, and where can they verify it? Name the next action they may take and the one they must leave alone.
+The last chat got the guest count down to 86 by removing duplicates. If it only leaves the number, the next chat might add the same guests back.
 
-**Trap.** A handoff says the new count is correct. It omits that duplicate records were merged. The next worker restores the duplicates.
+> Leave a short private note for the next chat. What changed our minds? Which old assumption can we drop? Link to the work that shows why. Say what the next chat can do and what it should leave alone.
 
-### When parallel work might collide
+### Can two agents work on this at once?
 
-> Divide this only where the answers can be checked separately. Give each shared output one writer. Let the other workers return findings against the same starting version. Have the lead resolve conflicts before changing that version.
+One agent fixes the guest list while another saves yesterday's list over it. Both say they're done.
 
-**Trap.** One worker updates a report while another regenerates it from yesterday's data. Both report success.
+> Split this up only if you can check each answer separately. Give everyone the same starting copy. Pick one agent to edit the shared file. Have the others report what they found. Ask the editor to settle any disagreements before saving changes.
 
-### When a scheduled job looks finished
+### The job says cancelled. Should we run it again?
 
-> Trace the exact request from dispatch to the worker that actually received it. Check where its result landed and whether the intended caller can use it. Follow any reassignment before recommending another run.
+A busy agent can inherit the request when the system cancels the extra job. Asking again could get you two copies.
 
-**Trap.** A busy worker inherits the message. Its queued copy is cancelled. Replaying the cancelled entry could do the work twice.
+> Follow my request to the agent that actually got it, even if it changed hands. Find the result and check that I can use it where I asked for it. Check my later corrections before you recommend another run. Don't repeat the job yet.
 
-## Decide which evidence to trust
+## Knowing what to believe
 
-### When two models disagree
+### Why did two reviewers disagree?
 
-> Check what each model actually received. Match the versions, tools and evidence needed for this decision. If a required input was missing, repeat only the affected check when permitted. Keep any valid observations separate.
+One watched the clip with sound. The other saw six pictures and a graph of the audio. Only one heard the laugh cut off halfway through.
 
-**Trap.** One reviewer saw stills and a waveform. Its confident opinion about dialogue timing gets counted alongside a review of the full clip with sound.
+> Show me what each reviewer actually saw or heard. Did they get the same version and the tools they needed? Keep the observations each could make. If an important piece was missing, repeat just that check with matching material, if allowed.
 
-### When a claim is everywhere
+### Are all these stories quoting the same person?
 
-> Follow the strongest claim back through quotes and reposts. Find the earliest source you can verify, then look for a correction by the same author. Separate what they measured from what later writers added. Tell me what remains unverified.
+Five articles claim an app cuts editing time in half. All five quote one demo. The person who made it later said they picked the clips where it worked best.
 
-**Trap.** Five posts describe a speedup. All five cite the same demo, whose author later disclosed the examples were selected.
+> Trace [claim] back through the quotes and reposts. Find the earliest source you can verify. Check whether the author corrected it later. What did they measure? What did other people add? Tell me which parts you couldn't check.
 
-### When an independent reviewer would help
+### Can someone else spot what we missed?
 
-> Give an uninvolved reviewer the task, the artifact and the original constraints. Withhold the proposed verdict. Ask for a reproducible failure and the smallest example that would expose it. Let them report that they found none.
+Ask for three problems and you may get two opinions about the font just to fill the list.
 
-**Trap.** A reviewer told to find three defects can fill the quota by inventing preferences. A failure anyone can reproduce carries more weight.
+> Ask a reviewer who didn't make this to try [task] with [the copy they're allowed to see]. Give them the original requirements. Keep our verdict private. Ask for the smallest example of something going wrong and enough detail to repeat it. It's fine if they find nothing.
 
-### When the winner looks obvious
+### Would I still pick it if I saw it second?
 
-> Hide the labels and compare the strongest available alternatives under the same conditions. Reverse the order in a fresh review if available. Keep ties, inconsistent choices and cases where neither works. Show which specific defect affected the decision.
+Two reviewers both choose the first cover they see. They saw the covers in opposite orders. That's one vote for each cover.
 
-**Trap.** Two reviewers both choose the first option. Once the order flips, their votes support opposite versions.
+> Ask independent reviewers to compare this with the strongest real alternative you can find. Hide the names and give both the same treatment. If possible, have fresh reviewers see them in reverse order too. Show me ties, choices that flipped and cases where neither worked. Tell me which problems affected the vote.
 
-## Keep control of longer work
+## Staying in control
 
-### When you want useful progress while away
+### What can you try while I'm away?
 
-> Within [budget], work on [outcome]. Save the best verified result before trying another change. Only spend the next attempt on a distinct failure you can test. Stop at [acceptance condition], the budget limit or a point where the next attempt would repeat the same guess. Leave a checkable result and the first unresolved issue.
+You kept the first draft. You still paid for the four you threw away.
 
-**Trap.** A worker counts only the final successful attempt. Discarded candidates and repeated reviews still consumed the budget.
+> Work on [result] within [limit]. Count every try and review toward that limit. Save the best version you've checked. Before another attempt, name a different explanation for what went wrong and how you'll test it. Stop when [what counts as done] is true, you reach the limit or you're out of new things to test. Leave the best copy and show me what still needs work.
 
-### When an approval may have gone stale
+### Did I approve this exact email?
 
-> Match the current action, destination and exact version to the latest approval. Check for a later restriction and any action already in flight. If they conflict, hold the affected step and continue independent work. Do not replay an uncertain delivery.
+You said yes to a draft. Someone added a spreadsheet of guest addresses afterward.
 
-**Trap.** The user approved sending a draft. A later edit added a new attachment. The old approval never covered that attachment.
+> Check whether I approved sending this exact email to these recipients, including every attachment. Look for later changes and check whether the email is already on its way. If anything conflicts or you can't tell whether it went out, don't send it. Keep working on anything unrelated.
 
-### When you ask what you missed
+### What did I miss?
 
-> Review [time window] across [authorized sources]. Find direct questions, commitments and decisions still waiting for me. Check later replies, corrections and completed work before listing them. Separate what I owe from what the agent owes. Flag any source you could not inspect. Make no changes.
+A price in an unsent application is what you planned to ask for. A summary might turn it into an offer you're supposed to answer.
 
-**Trap.** A proposed price appears in an unsent application. A summary treats it as a paid offer from someone waiting for an answer. Check who wrote it and which way it traveled.
+> Read [chats or files you may use] for [date range]. Make no changes. Find direct questions, promises and decisions still waiting on me. Check who wrote each one, whether it went out and what happened afterward. Separate what I owe from what you owe me. List anything you couldn't read.
 
-### When the agent wants to add another permanent rule
+### Should we make that a rule every time?
 
-> Try the proposed instruction against the current one on a fresh task. Include a case where doing nothing is right. Verify which instructions each run actually loaded. Compare the delivered work and recommend keeping, narrowing or dropping the change.
+You try a shorter set of instructions. Both chats quietly pick up the old rule from the project folder, so you never find out what happens without it.
 
-**Trap.** The old rule still loads from a parent folder. Both runs use it, even though the experiment calls one version minimal.
+> Try the current instructions and the proposed change on the same fresh task. Include a case where leaving things alone is right. Check which instructions each chat actually used. Compare the results and tell me whether you'd keep the change, use it only in certain cases or drop it.

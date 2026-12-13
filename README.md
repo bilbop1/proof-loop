@@ -1,37 +1,69 @@
 # Proof Loop
 
-**You told one agent to hold the release. Does the agent shipping it know?**
+I got tired of being the only one who remembered what I told the other chat.
 
-Proof Loop is a skill for Claude and Codex. Use it to coordinate scattered projects from one conversation or to see if your work can beat the strongest real alternative.
+I had one chat working on a video, another fixing my recording setup, and a third helping me plan the next thing. Every time I switched tabs, I had to explain what the other two had figured out. Half the time I forgot something.
 
-Give your agent this repo link and one prompt below. If it can't open the repo, share the folder with its references. It can read [SKILL.md](SKILL.md) directly without installing anything.
+So I started asking one chat to go back through the others and figure out what I was actually trying to get done. Then I gave it a second job. **Find the best example of the thing we're making and try to beat it.**
 
-## Get my projects into one place
+This is the collection of prompts I wish I'd had when I started.
 
-> Read SKILL.md. Use my authorized sessions from the last two weeks to build one private orchestrator for my projects. Pick up my corrections and show me one handoff that works.
+## Try this in the chat you use most
 
-Ask "What's still waiting on me?" The agent traces your requests across sessions, finds who owns each result and checks what actually came back. It leaves a private record a fresh session can use, including any projects it couldn't read or workers it couldn't reach.
+Paste the block in the chat where you work. If it can't see your other chats, add the relevant parts underneath. Take out personal details first.
 
-[How it builds your orchestrator](references/orchestrator.md)
+```text
+Read https://github.com/bilbop1/proof-loop/blob/main/SKILL.md and use it.
 
-## Beat the best alternative
+Look back through the last two weeks of work I've shared with you.
+What keeps coming up that we still haven't solved?
+What would still disappoint me if you did exactly what I asked last time?
 
-> Read SKILL.md. Put [my work] up against the strongest real competitor. Fix what loses, retest it and keep the best version you can prove.
+Pick up the work from here. Give separate parts to other agents
+when they can help. Keep track of who owes me what.
 
-For a video, that might mean two unlabeled openings played in both orders to independent reviewers. For code, it might mean running the same messy import through your app and an established tool, then checking every row before comparing speed.
+Take the result that matters most and put it up against the best
+real example you can find. Let someone who didn't make ours
+compare them without knowing which is which. Fix what loses.
+Show me what changed and where the other one is still better.
 
-If the subject disappears against a bright window, turning up the brightness may never help. Can you move the camera? The agent should try a different shot before it tells you the scene is impossible.
+If you can't read something or bring in a second opinion, tell me.
+Use what you have and leave a note I can carry into the next chat.
+```
 
-[How to run a fair comparison](references/comparisons.md)
+Here's a quick way to try it. One chat planned a Friday concert in the auditorium. In another, the concert moved to the gym. Your invitation says Gym, but where does **Add to calendar** send your guests? Ask your assistant to check both.
 
-## Try both
+If the chat can't open links, [download the whole folder](https://github.com/bilbop1/proof-loop/archive/refs/heads/main.zip) and give it to your assistant. Keep your conversations private.
 
-> Read SKILL.md. Build my orchestrator from the last 14 days of authorized sessions. Use it to challenge [one result] against the strongest alternative and bring back the evidence.
+## Here's where it got interesting
 
-Use a private workspace where your agent is allowed to read your history. The skill grants no access or permission to publish anything.
+I asked for a faster way to copy the last few minutes of a call. The first promising number was how quickly the button woke up the program. I could still sit there waiting for the words.
 
-## What a useful loss looks like
+Then we tried two versions side by side. **Both put the first word of a reply before the question.** The faster one showed me the mistake sooner. Imagine pasting that into another chat and asking it to work out what you and your friend agreed to.
 
-We once measured **15.7% faster** with [identical code on both sides](references/comparisons.md#the-day-identical-code-beat-itself). In [a transcription experiment](references/first-copy.md), parallel decoding really did cut first-request processing from **28.40 to 19.69 seconds**. The transcript still put an answer before the question. The five-second target stayed open.
+Now I'd ask this.
 
-For a smaller job, pick [one check](references/field-guide.md) or [trace a missing delivery](references/handoffs.md).
+> Give two friends different opinions on a call. Have one interrupt and change their mind. Can I tell which one agreed to what when I paste the conversation? Time how long it takes until I can actually do that.
+
+[Here's what happened when we tried several versions.](references/first-copy.md)
+
+## Borrow a question
+
+| When you're thinking… | Give this to your chat |
+| --- | --- |
+| I've explained this five times. | [Which part of my request keeps getting lost between conversations?](library/phrases.md#recover-intent) |
+| I have too many things going at once. | [Which parts can you hand off without making me the messenger?](library/dispatch.md) |
+| Everyone keeps telling me it's good. | [Would a stranger pick ours if they didn't know who made it?](library/watch.md) |
+| We keep trying variations of the same bad idea. | [What did we decide on day one that we'd never choose today?](library/posts.md#recovering-intent) |
+| I feel like we're missing something obvious. | [What would our current way of checking let us get away with?](library/phrases.md#find-the-missing-variable) |
+| What did I forget to answer? | [Separate the things waiting on me from the things I'm still waiting for.](references/orchestrator.md) |
+
+## The collection
+
+- [70 ways to ask a better question](library/phrases.md). The words that prompted a change, a version you can copy and an example of what it changes.
+- [23 posts I sent to my chats](library/posts.md). Each link comes with a prompt to try and a reason it might fail.
+- [Where the advice came from](library/lineage.md). Some of the most interesting posts were replies to someone else.
+- [The other 72 posts we looked at](library/screen.md). Most didn't give us enough to try.
+- [The test where identical code looked 15.7% faster](references/comparisons.md#the-day-identical-code-beat-itself). For anyone who likes seeing the numbers.
+
+You can get plenty out of this with one chat. Start with the question that made you think of something you're working on.

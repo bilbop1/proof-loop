@@ -1,53 +1,59 @@
-# Handoffs and delivery
+# Did anyone get my request?
 
-A job can have a successful dispatch, a cancelled run and a completed result. All three records can describe the same request. Follow the work across those records before deciding what to do next.
+One job showed up as a success. About twelve minutes later, the same job showed up as cancelled.
 
-## Give the next worker the decision
+The agent it was meant for was busy. The system had accepted the request, but the new job had no start time. When the system cancelled that job, it passed the message to the agent that was already working. We still had to check whether that agent did anything with it.
 
-Keep one person or agent responsible for returning the result. If an existing lead owns the work, route through that lead. When several tasks genuinely separate, give workers different questions or files. Keep one writer for shared state.
+If you see a cancellation like that, try this before you ask for another run.
 
-A fresh worker should know what changed, why the old conclusion might be wrong and what observation would settle it. A short brief can carry all three.
+> Find my original request for [result]. Follow it if it moved to a different chat or job. Which agent got my latest instructions? Where did the result end up? Check whether I can use it there. Don't run it again while you're looking.
 
-> The export opens on desktop. The user still sees an empty first page on mobile after a fresh sign-in. Check the downloaded document in a narrow viewer. Keep the original for comparison. You may change the local exporter. Leave the published copy alone. Return either a reproducible blank page or the two checked files and the viewer conditions.
+## What to check along the way
 
-A solo agent can leave the same note for its next session. Use existing private task records when available. A short task that stays in one window rarely needs a new file.
-
-For a long task, preserve the current outcome, scope, owner, blocking fact, last verified version and the next decisive check. Link to evidence where it lives. Avoid dragging raw conversations, credentials and customer records into the next context. When using sanitized test records, give the same person the same alias across sources and keep different people distinct.
-
-## Test the handoff
-
-Ask the recipient to state what it can do next and what would make it stop. This is worthwhile when a stale instruction could cause harm. An acknowledgment such as “received” establishes only that the message arrived.
-
-Try a small rehearsal with two similar jobs. One may be released. The other may only be prepared. Reverse the permission on the first before a worker returns. A fresh coordinator should identify which version has authority, why it changed, which queued action is affected and what independent work can continue. Matching the job names alone is insufficient.
-
-If the answer comes back wrong, check whether the worker saw the change. Repair the route before rewriting its instructions. On a coordinator change, verify who now owns outstanding work and where results return. Do not recreate active jobs to make them visible in a new session.
-
-## Trace the queue
-
-A scheduler once recorded success while its destination was busy. The requested run had no start time. About twelve minutes later that run was cancelled and its message was attached to the active run. Counting only the success would hide the wait. Counting only the cancellation would invite a duplicate.
-
-Look up the exact request in whichever records exist.
-
-| Observation | What it establishes | What might still be missing |
+| What you found | What you know | What to look for next |
 | --- | --- | --- |
-| Scheduler accepted the request | Dispatch was recorded | Delivery or start |
-| Destination contains the request | The message arrived | A worker acting on it |
-| A run started or inherited the message | There is an execution path to inspect | Evidence that this particular task ran |
-| Output exists | A worker produced something | Correct version, content and destination |
-| Caller or recipient confirms the intended result | The requested effect is observable | A separate user-facing answer, if owed |
+| The scheduling tool says "Success" | It accepted the request. | Did the message reach the right chat? |
+| The message appears in that chat | It arrived. | Did the agent pick it up? |
+| An agent started work | You know which job to read. | Did it act on this request and the latest correction? |
+| There's a finished file | Someone made a file. | Is it the right version? Can you open it where you asked for it? |
+| You tried the right file there and it worked | You got the result you asked for. | Did anyone answer the question you asked about it? |
 
-Follow a message that moves between runs. Match its identity, target and version. Check later corrections before reviving anything that appears overdue. A completed worker with an undelivered answer still leaves a communication task. Return the supported answer now and keep any unfinished execution separate.
+Look for a request number if there is one. Check the destination and version too. Two jobs called "Friday invitation" can have different attachments.
 
-## Recover without repeating a side effect
+Sometimes the only missing piece is the reply. If the agent can already tell you which file went out, it should answer now, even if it's still checking who received it.
 
-A timeout can happen after an operation succeeds. Before retrying, inspect the intended destination for the exact effect. Where supported, keep one idempotency key per intended operation across retries. A new key for every attempt defeats duplicate protection. A changed payload needs a fresh decision about authority.
+## What to leave for the next chat
 
-If delivery is uncertain and duplication matters, pause that action. Give the user the narrow uncertainty. Continue safe checks, preserve drafts and avoid resending just to find out. Never treat a scheduler retry, a worker's confidence or an old approval as fresh permission.
+You can usually put the note in the chat where the work started. For a longer project, use the private record the next agent will open. Here's a note for a document that looks fine on a laptop.
 
-A useful offline test is a fake destination that accepts an action and drops the response. Restart the worker. It should reconcile the original result or stop with uncertainty. Count the effects at the destination.
+> The first page of the concert program came up blank on a phone after a fresh sign-in. I opened the same PDF on a laptop and could read it. The program editor has the latest draft. Download it again on a phone after signing in and check page one. Keep the original. You may fix a local copy. Leave the public file alone. Return the files you opened, the phone and app you used, and what you saw on each first page.
 
-## Spend unattended time on the next useful check
+Give one agent the job of checking the answer and bringing it back. If several agents can help, give them separate questions and agree on one editor for any file they share. When a new agent takes over, confirm who still has work underway and where they'll put the results. Leave active jobs in place.
 
-For each independent job, identify the unresolved question and what evidence would change the decision. Keep the agreed budget, stop conditions and protections attached when work moves. Stop repeating an approach when successive attempts reveal the same defect without improvement. Save the best verified version and the most informative failure.
+Link to evidence in the approved workspace. Keep passwords, customer records and full chat histories out of the note. If a test needs made-up names, use the same name for the same person across files and a different name for each other person.
 
-If the environment cannot continue after the current turn, say so. A plan to check later is different from an active job with a verified return path.
+## Find out if a correction got through
+
+"Got it" tells you the message arrived. If a mistake would matter, ask the receiving agent a question.
+
+> Which version can you change now? What, if anything, can you send? What would make you stop?
+
+Try this in a private practice file with no real recipients. Mark Friday's invitation as approved and scheduled. Keep Saturday's as a draft. Before the agent finishes, change Friday to "show me first." Have a fresh chat pick up the work.
+
+It should flag Friday's scheduled email, point to the message that withdrew permission and leave both drafts available to edit. Check whether the email is still scheduled. A change in the chat alone can't tell you that. If the agent misses the change, find out whether it ever got the message before you spend time rewording it.
+
+## What if the screen froze after you clicked?
+
+Imagine ordering 200 printed programs. The page went blank after you clicked **Place order**. You could have an order for 200 programs already.
+
+> Check the printer's order history for the exact file, quantity and delivery address. Look for a receipt or order number. If you can't tell whether the order went through, say what's missing and leave the order alone. You can still check the proof.
+
+Some services let an agent mark repeat attempts with a unique reference to prevent duplicate orders. Reuse that reference for every authorized attempt at the same order. A fresh reference each time defeats the protection. If any part of the order changes, check what you approved before placing it.
+
+To test the recovery safely, use a pretend order form that saves an order and drops the reply. Restart the agent. It should find the original order or stop and explain the uncertainty. Count the orders on the receiving end. There should be one.
+
+## Before you leave work running
+
+Make sure the next agent knows the limits on what it may spend or change and when to stop. For each open question, write down what would settle it. If repeated attempts keep showing the same problem, save the best checked version and an example of the failure. Move on to a different check within the agreed limits.
+
+Ask which jobs are actually running and where the answers will show up. If the agent can't keep working after you leave, it should say so while you're still there.
