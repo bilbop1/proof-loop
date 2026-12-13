@@ -17,7 +17,7 @@ So I built a **modular, four-headed setup** you can run all together or split ap
 
 **Modular all the way down:** you don't need to install the whole system to get value. Grab one question from the library, install only [Genie](skills/genie/SKILL.md), run only the blind comparison loop, or wire all four heads together across your machines.
 
-> **Important note for your `AGENTS.md`:** If you run Head 1 (the Orchestrator), put an explicit **no-bogdown delegation rule** in your `AGENTS.md`: the coordinator routes, delegates independent workstreams to subagents/project leads in parallel (keeping one writer per repo), and verifies returned artifacts—it does **not** try to grind through 10 heavy tasks itself inside one bloated chat.
+> **Important note for your `AGENTS.md`:** If you run Head 1 (the Orchestrator), put an explicit **no-bogdown delegation rule** in your `AGENTS.md`: the coordinator routes, delegates independent workstreams to subagents/project leads in parallel (keeping one writer per repo), and verifies returned artifacts—it does **not** try to grind through 10 heavy tasks itself inside one bloated chat. Add two more lines while you're there: work on your own machines (real servers, databases, installs) is authorized by default, while spending, posting, account changes and anything that opens your machines to the internet still need your yes. And a hold blocking your top priority is a bug to fix, not a status to repeat.
 
 ## Try the full setup in your main agent
 
@@ -39,6 +39,9 @@ Pick up the work from here, and do NOT bog yourself down doing every
 independent stream yourself—delegate separate workstreams to other agents
 or project leads in parallel (one writer per shared repo), track who owes
 me what, and verify the actual results when they come back.
+Build real working things on my machines instead of mocks, and treat
+anything blocking my top priority as the first bug to fix. Never spend,
+post, contact anyone or open my machines to the internet without asking.
 
 Take the result that matters most and put it up against the best
 real example you can find. Let someone who didn't make ours
