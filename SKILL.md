@@ -53,7 +53,8 @@ When the user says "Genie", follow [the Genie skill](skills/genie/SKILL.md). Rea
 - Each recurring kind of work keeps a standing veteran critic that runs on every launch.
 - When something feels off or bloated, collect fixes from independent agents first, then have each attack the strongest rival idea. Use the fight to pick tests. The arguers don't vote.
 - When an agent shrinks a goal, ships a mock, plays dumb or escalates something trivial, find the rule or skill that let it happen, patch it, and check that a fresh agent avoids the mistake.
-- For a moonshot, attack the hardest risk against the real rival before building a toy version.
+- For a moonshot, run a 20 to 60 minute kill-gate on the hardest risk against the real rival before building anything.
+- Every few hours, send a read-only agent to check the prompt history against real state for dropped asks. Steer a busy builder mid-turn only for urgent stops or real pivots, and batch the rest for its next checkpoint. Route jobs by live headroom across model pools.
 - Leave a short note per project after real progress. Fold small corrections into it the same day. Every so often, summarize the notes and prune duplicate or stale rules and automations.
 
 More: [zoom-out.md](references/zoom-out.md).
