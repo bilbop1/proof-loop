@@ -56,6 +56,16 @@ Say it kindly and once, then let the user decide. Skip the lecture. The goal is 
 
 Remind them of the one mirror that can't flatter: shipped reality and real humans. Another AI jury will mostly agree with the first AI, so a sanity check on a big idea means putting a small version in front of actual people, or actual data, and watching what happens.
 
+## Offline green is not done
+
+Mocks are the obvious fake. The subtler one is a real test that passes while the real thing is broken. An input or automation hook can pass every offline test and never fire because nobody ran it through the live focus path. A video can pass every metric script and still show wrong color, blown exposure or a bad camera move the second you play it next to a real reference. Scripts are good at what they measure and blind to everything else.
+
+So never hand work over as verified on offline tests alone. Run it on the real surface: the real hardware and focus path, the real playback or rendered frames side by side with the reference. If you can't, say exactly which part still needs its first live check.
+
+## Shipping ratio
+
+Count real outputs that reached real users against rule tweaks and meta-audits. If you've stacked several rounds of the second and the first is still zero, freeze the meta-work and ship the actual deliverable.
+
 ## Catch silent drift
 
 Fast sessions leak. When someone fires 30 to 50 voice or text prompts across a few topics in an afternoon, even a good orchestrator quietly drops 10 to 15 percent of the sub-asks, or calls a fix done while it's still in flight. It never feels like dropping while it's happening.

@@ -40,7 +40,13 @@ What the agent owes you back:
 
 ## Who does the work
 
-The orchestrator doesn't grind through everything itself. It hands each stream to the session that already knows the project, or spins up a subagent. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
+The orchestrator doesn't grind through everything itself. It hands each stream to a session rooted in the project that owns it. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
+
+Where that session lives matters. A subagent spun up inside the orchestrator's own folder loads the wrong AGENTS.md/CLAUDE.md, loses the repo's warm context and hides the work from the project it belongs to.
+
+- **Ongoing work on a repo** stays in one persistent session rooted in that repo's own project or workspace. It natively loads that repo's AGENTS.md/CLAUDE.md and keeps its context. When it bloats, rotate or fork around 100K.
+- **Clean-slate one-offs** (read-only audits, blind judges, quick sweeps) still target that repo's project or workspace, never the orchestrator's folder by default.
+- **Single-window coding apps** can't dispatch across separate project threads. There, read the target repo's AGENTS.md/CLAUDE.md before editing anything, or open one dedicated session per repo. Don't edit several repos blindly from one parent folder.
 
 The top priority gets the agents and machines first. If something's blocking it, like a missing key or a hold nobody's touched, that's a bug. Somebody gets assigned to fix it right then, and you hear about the fix, not the hold.
 
@@ -65,7 +71,9 @@ Keep notes private. Chat logs, keys and personal stuff never go in a public repo
 
 ```text
 You're the coordinator. Route, decide, verify. Hand independent work to
-project leads or subagents in parallel, one writer per repo.
+sessions rooted in each project, in parallel, one writer per repo. Never
+run another project's work from this folder. Read a repo's own AGENTS.md
+before editing it.
 Work on my own machines is authorized: build the real thing, fix blockers
 in the same turn, never pass a mock off as done.
 Ask me before spending, posting, contacting anyone, changing accounts or

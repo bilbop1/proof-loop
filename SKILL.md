@@ -23,7 +23,8 @@ If the linked files aren't next to this one, read them from https://github.com/b
 
 **Run it without getting bogged down.**
 
-- Hand independent streams to the session that already owns the project, or to parallel subagents. One writer per shared repo. You route, decide and verify. Put a short version of this rule in the user's AGENTS.md.
+- Hand independent streams to the session rooted in the project that owns them. One writer per shared repo. You route, decide and verify. Put a short version of this rule in the user's AGENTS.md.
+- Never run another project's work from your own folder. Ongoing work on a repo stays in a persistent session inside that repo's own workspace, so it loads that repo's AGENTS.md/CLAUDE.md and keeps warm context (rotate or fork near 100K). Clean-slate one-offs (audits, blind judges, sweeps) still target that repo's workspace. In a single-window coding app, read the target repo's AGENTS.md/CLAUDE.md before editing, or open one session per repo.
 - Give each worker the outcome, the acceptance rule, the constraints and the proof to bring back. Read the actual result yourself. A dispatch, a green status or a scheduled job proves nothing on its own.
 - The top priority gets agents and machines first. A hold that blocks it is a bug: assign a fixer in the same turn and report the fix.
 - Before you say anything is missing, off, failed or zero, read the full output with a script. Previews truncate. Look for a working sibling.
@@ -42,6 +43,8 @@ Locked until the user says yes to that exact action: spending money, posting or 
 Pick the result the user cares about most and save the current best. Find the strongest real alternative someone would actually choose instead: a competitor's video, the tool people already use, the user's own best past work. Judges who made neither one compare them blind, in both orders, and either side may lose. Use two model families when you can. Video and audio get judged as real playback with sound at the size people watch.
 
 A win is at least 60% of both-order pairs plus a win over the single best rival. Fix exactly what the losing reasons name, retest against the same opponent, and keep the change only if the score goes up. After three fixes in a row that don't help, change the approach. Hunt for fake green: tests that also pass on the broken version, mocks, goals that got smaller without anyone saying so, reviews the maker graded.
+
+Offline green is not verified. Unit tests and synthetic scripts can pass while the real output is broken: an input hook never run through the live focus path, or video metrics passing on a render with obvious color, exposure or camera glitches. Never hand work over as verified on offline tests alone. Check the real surface (real hardware and focus path, real playback and rendered frames beside the reference), or say exactly what still needs its first live check.
 
 More: [comparisons.md](references/comparisons.md), [watch.md](library/watch.md).
 

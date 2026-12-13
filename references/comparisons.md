@@ -64,6 +64,8 @@ My bar: at least 60% of complete pairs, plus a separate win against the single s
 
 Check what each judge actually received. A file hash proves the version. It can't tell you whether the judge heard the audio or only saw six frames. If one judge had no sound, throw out their audio verdict. Rerun failed deliveries under the same conditions and keep the failed record. A disappointing vote is still a real result.
 
+Metric scripts are not eyes. A render can clear every number and still have obvious color, exposure or camera glitches, so always play the real frames beside the real reference before calling it clean. See [offline green is not done](zoom-out.md#offline-green-is-not-done).
+
 Keep defect checks separate from votes. A sound dropout at 0:41 is a bug even if the clip wins. Working solo with no outside judge? Use a task or a fault you can measure, call your taste what it is, and say the independent review didn't happen.
 
 ## Keep the wins, question the setup
