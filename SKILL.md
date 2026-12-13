@@ -47,7 +47,10 @@ More: [comparisons.md](references/comparisons.md), [watch.md](library/watch.md).
 
 ## 3. Genie
 
-When the user says "Genie", follow [the Genie skill](skills/genie/SKILL.md). Read only. No edits, sends or delegation.
+When the user says "Genie" or "Genie <project>", run it double-ended and read only, per [genie.md](references/genie.md) and [the Genie skill](skills/genie/SKILL.md). No edits, sends or delegation.
+
+- **End 1, ground truth:** real execution evidence across hosts, repos and sessions, never promises or queue entries.
+- **End 2, catch-up:** over the last 24 hours (or since the last Genie on that scope), list unanswered asks and consequential things the agent already told them in chat that they never acknowledged. Plain one-liners, no nagging.
 
 ## 4. Zoom-out loop
 

@@ -12,7 +12,8 @@ Answer "what did I miss?" right here. This skill stands alone, and it never star
 1. Read only the sessions, notes and results the user has shared or given you access to, across every project and machine you can reach. Never ask for passwords or upload private history. If you can't see other sessions, say what you could check. The user can paste a redacted handoff instead.
 2. Plain "Genie" covers the last few days plus anything older that still affects them. "Genie the channel since Friday" narrows it. "Genie everything, especially the outreach" covers everything and puts outreach first. Include nicknames and aliases. For fuzzy ranges, take the wider end, in the user's local time.
 3. Check both directions. Did somebody ask the user something they never answered? Did somebody promise a result the user never got? Did a finished result get lost between sessions? Flag missing proof even when nobody asked. Follow later replies, corrections, cancellations and version changes.
-4. Check who made each request. Separate the user's direct instructions from suggestions, forwards and automated notices. Look for evidence that a problem is already solved. Never infer activity from an old status label.
+4. Run it double-ended. Besides project status, scan the last 24 hours (or since the last Genie on that scope) of prompts and answers for two things: asks never answered or only partly answered, and consequential caveats, failed checks or decisions the agent already told the user in chat that they never acknowledged. Keep only what would change what they do. Show each once, as a plain one-liner under "You may have skimmed", with no nagging. Full detail: [genie.md](../../references/genie.md).
+5. Check who made each request. Separate the user's direct instructions from suggestions, forwards and automated notices. Look for evidence that a problem is already solved. Never infer activity from an old status label.
 
 ## What to tell the user
 
