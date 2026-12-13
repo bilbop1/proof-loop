@@ -42,11 +42,12 @@ What the agent owes you back:
 
 The orchestrator doesn't grind through everything itself. It hands each stream to a session rooted in the project that owns it. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
 
-Where that session lives matters. A subagent spun up inside the orchestrator's own folder loads the wrong AGENTS.md/CLAUDE.md, loses the repo's warm context and hides the work from the project it belongs to.
+Where that session lives matters. A subagent spun up inside the orchestrator's own folder loads the wrong AGENTS.md/CLAUDE.md, loses the repo's warm context and hides the work from the project it belongs to. Inspect your own tools on setup and pick the strongest routing primitive the user's harness supports instead of making them choose plumbing:
 
-- **Ongoing work on a repo** stays in one persistent session rooted in that repo's own project or workspace. It natively loads that repo's AGENTS.md/CLAUDE.md and keeps its context. When it bloats, rotate or fork around 100K.
+- **Cross-project child delegation with auto-alerts (strongest):** If your harness can spawn a child worker inside another project's workspace, reuse it across turns and wake you automatically on completion or crash, keep one persistent repo-targeted child per ongoing repo and rotate or fork it around 100K. That beats an unmonitored peer thread that can crash silently without waking you.
+- **Peer sessions without crash alerts:** If your harness only launches independent threads per project, keep one persistent session in each repo, require an explicit callback when a turn finishes or blocks, and check for silent stalls.
 - **Clean-slate one-offs** (read-only audits, blind judges, quick sweeps) still target that repo's project or workspace, never the orchestrator's folder by default.
-- **Single-window coding apps** can't dispatch across separate project threads. There, read the target repo's AGENTS.md/CLAUDE.md before editing anything, or open one dedicated session per repo. Don't edit several repos blindly from one parent folder.
+- **Single-window coding apps or CLIs** can't dispatch across separate project threads. There, read the target repo's AGENTS.md/CLAUDE.md before editing anything, or open one dedicated session per repo. Don't edit several repos blindly from one parent folder.
 
 The top priority gets the agents and machines first. If something's blocking it, like a missing key or a hold nobody's touched, that's a bug. Somebody gets assigned to fix it right then, and you hear about the fix, not the hold.
 
