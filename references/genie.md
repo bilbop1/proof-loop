@@ -43,3 +43,29 @@ Write each item as one plain line: what it was, roughly when, and what is still 
 - You asked yesterday evening whether the intro could be shorter. No answer yet.
 - The agent told you this morning that the thumbnail test lost 4 of 10 pairs. You never replied, and the upload is still queued with that thumbnail.
 - The agent asked this afternoon which voice to use for episode 3. Nothing since.
+
+## Genie blockers (human-perimeter queue only)
+
+When the user says `Genie blockers` (or `Genie blockers <project>`, `Genie needs me`), stay strictly read-only and omit running jobs, routine progress and resolved work. Surface only real human-in-the-loop gates, sorted by hard deadline then leverage, in three effort buckets:
+
+1. **Greenlight** — 2-second `"go"` / `"hold"` in chat; the agent executes immediately with zero browser clicking.
+2. **Eyes-on** — media, copy or visual taste gates that need the user's eyes before shipping.
+3. **Hands-on** — external clicks, logins, uploads or payments only the user's hands can press.
+
+**Format & cross-harness rendering:**
+- One sentence or less per item, with exact clickable URLs, local file/folder paths, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.
+- **Visual harnesses** (inline HTML/image canvas): embed an inline preview or clean card *only* for **Eyes-on** media or multi-row toggles where it actually saves clicks over plain links.
+- **Terminal / text harnesses:** clean Markdown bullets with bare clickable URLs and paths — never dump raw HTML.
+- When a user is juggling open gates, mention once that they can say `Genie blockers` anytime to pull only this queue.
+
+### Example (`Genie blockers`)
+
+**Greenlight** *(reply in chat — agent executes)*
+- **Partner follow-ups:** Go or hold on the 4 staged replies in `handoffs/partner-drafts.md` (mailer stays disabled until you say go).
+
+**Eyes-on** *(inspect before ship)*
+- **Gaming channel, episode 2:** Preview `renders/ep02-v4.mp4` (`1m 40s`) and confirm the opening cut before upload.
+
+**Hands-on** *(your browser / login click)*
+- **Billing renewal (due Thu 5 PM):** Update the expired card on the audio plan (`$19` past due) at `https://example.com/billing`.
+- **Social launch:** Upload `~/Downloads/Launch/post01.jpg` + `copy.txt` at `https://example.com/publish`.
