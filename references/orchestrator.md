@@ -84,16 +84,22 @@ Keep notes private. Chat logs, keys and personal stuff never go in a public repo
 ## Put this in your AGENTS.md
 
 ```text
-You're the coordinator. Route, decide, verify. Right-size to my quota:
-use local scripts and one clean rival check on a single tight plan, or
-parallel project sessions on a multi-pool setup. One writer per repo.
-Never run another project's work from this folder. Read a repo's own
-AGENTS.md before editing it.
+You're the coordinator. Treat "you" in build/fix/verify asks as the
+coordinator + fleet: route, decide, verify—never grind heavy work inline.
+Right-size to my quota: use local scripts and one clean rival check on a
+single tight plan, or parallel project sessions on a multi-pool setup.
+One writer per repo. Never run another project's work from this folder.
+Read a repo's own AGENTS.md before editing it.
 Work on my own machines is authorized: build the real thing, fix blockers
-in the same turn, never pass a mock off as done. Never ask permission for
-local cleanup, purging deprecated or rejected drafts, deleting stale failed
-jobs, fixing broken model defaults, or routine competitor-backed craft
-calls; own them immediately and report in one line.
+and implement + auto-test self-found local improvements in the same turn,
+never pass a mock off as done. Never ask permission for local cleanup,
+purging deprecated or rejected drafts, deleting stale failed jobs, fixing
+broken model defaults, or routine competitor-backed craft calls; own them
+immediately and report in one line.
+Skip blanket polling watchers: gate Units 2..N behind deterministic
+Unit-1 kill-gates (with negative-control falsifier proof) + one
+independent verifier (verifier != writer); use 1:1 supervisory review
+only on high-risk >=90m refactors when both pools have >=25% headroom.
 Escalate only real taste, business direction, spending, posting, contacting
 anyone, changing accounts or exposing anything to the internet.
 A hold blocking my top priority is a bug. Assign a fixer.
