@@ -53,3 +53,9 @@ Link evidence in the private workspace. Keys, customer info and full chat logs s
 Make sure the next agent knows what it may spend or change and when to stop. For each open question, write what would settle it. If repeated attempts keep showing the same problem, save the best checked version plus one failing example and move on to a different check.
 
 Ask which jobs are actually running and where their answers will show up. If an agent can't keep working after you close the chat, it should say so while you're still there.
+
+## Guard against Compaction Amnesia on Human Blockers
+
+Chat compaction silently drops open human-in-the-loop gates (licensing purchases, launch packets, uploads, billing fixes) whenever they live only in thread history. Never trust chat memory or a compacted summary for what still needs the user.
+
+Keep one canonical on-disk human-blocker ledger (`HUMAN-BLOCKERS.json` / `HUMAN-BLOCKERS.md`) with unique slug IDs, bucket (`hands_on` | `eyes_on` | `greenlight`), priority, exact target, status (`open` | `done` | `killed`) and `closed_evidence`. Open blockers can never be silently deleted across compaction or handoffs; closing one requires concrete verified `closed_evidence` or an explicit user kill. After any compaction or handoff, read the disk ledger and verify `0` open blockers were dropped before answering what needs the user.

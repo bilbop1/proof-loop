@@ -52,6 +52,12 @@ When the user says `Genie blockers` (or `Genie blockers <project>`, `Genie needs
 2. **Eyes-on** — media, copy or visual taste gates that need the user's eyes before shipping.
 3. **Hands-on** — external clicks, logins, uploads or payments only the user's hands can press.
 
+**Prevent Compaction Amnesia on Human Blockers:**
+- Never build `Genie blockers` from chat memory or compacted summaries alone — long chats routinely compress away open licenses, launch packets, uploads and billing gates.
+- Maintain a single canonical on-disk human-blocker ledger (`HUMAN-BLOCKERS.json` / `HUMAN-BLOCKERS.md`) with stable slug IDs, bucket, priority, target, status (`open` | `done` | `killed`) and `closed_evidence`.
+- Open blockers may never be silently dropped across compaction or edits; closing an item requires verified concrete `closed_evidence` (or an explicit user kill).
+- Before emitting `Genie blockers`, read the disk ledger alongside live state and validate `0` dropped open blockers.
+
 **Format & cross-harness rendering:**
 - One sentence or less per item, with exact clickable URLs, local file/folder paths, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.
 - **Visual harnesses** (inline HTML/image canvas): embed an inline preview or clean card *only* for **Eyes-on** media or multi-row toggles where it actually saves clicks over plain links.
