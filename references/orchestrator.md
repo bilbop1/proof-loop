@@ -67,7 +67,7 @@ If a reply goes missing, [trace where it landed](handoffs.md) before sending it 
 
 ## Don't stall on permission you already have
 
-Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine. Never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Only escalate real taste, business direction, money, accounts, or public release.
+Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine. Never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Never ask the owner a false workflow binary when a canonical review/edit surface already exists — apply post-production trims/fixes directly inside that surface so every change is visible, pinned, and undoable. Only escalate real taste, business direction, money, accounts, or public release.
 
 **Heads-Up, Don't Gate:** The same applies to brief, safe, reversible local desktop and app actions (such as opening an app on a secondary monitor for ~15s to capture real UI frames, reloading a local service, or running a local script). When gaming, recording, or an active call isn't blocking it, never invent a permission gate—send a 1-line `"Heads up: <app> is opening on <monitor> for ~15s"` notice, execute immediately, and restore windows, focus, and state cleanly right after. Reserve hard permission gates strictly for spending money, live posting or sending, account changes, and public internet exposure.
 
@@ -106,7 +106,10 @@ and implement + auto-test self-found local improvements in the same turn,
 never pass a mock off as done. Never ask permission for local cleanup,
 purging deprecated or rejected drafts, deleting stale failed jobs, fixing
 broken model defaults, or routine competitor-backed craft calls; own them
-immediately and report in one line.
+immediately and report in one line. Never ask a false workflow binary when a
+canonical review/edit surface already exists — apply post-production
+trims/fixes directly inside that surface so every change is visible, pinned,
+and undoable.
 Heads-Up, Don't Gate: for brief, safe, reversible local desktop/app actions
 (e.g., ~15s secondary-monitor capture) when gaming, recording, or an active
 call isn't blocking it, send a 1-line "Heads up: <app> is opening on
