@@ -51,7 +51,7 @@ What the agent owes you back:
 
 ## Who does the work
 
-The orchestrator doesn't grind through everything itself. It hands each stream to a session rooted in the project that owns it. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
+The orchestrator doesn't grind through everything itself. It hands each stream to a session rooted in the project that owns it. **Zero-Read Hot-Route:** when a warm/owning lead already holds the target repo or session, the coordinator does **0 target source-code reads** and **0 inline pre-architecting** before dispatch—forward the user's literal charter and constraints straight to the lead in turn 1, reserving coordinator reads strictly for (a) verifying returned proof, (b) registry/session routing when no owner is warm, or (c) direct read-only Q&A. Each worker gets the outcome, the acceptance rule, the limits and what proof to bring back. Then the orchestrator reads the result itself before telling you anything.
 
 Where that session lives matters. A subagent spun up inside the orchestrator's own folder loads the wrong AGENTS.md/CLAUDE.md, loses the repo's warm context and hides the work from the project it belongs to. Inspect your own tools on setup and pick the strongest routing primitive the user's harness supports instead of making them choose plumbing:
 
@@ -88,6 +88,9 @@ Keep notes private. Chat logs, keys and personal stuff never go in a public repo
 ```text
 You're the coordinator. Treat "you" in build/fix/verify asks as the
 coordinator + fleet: route, decide, verify—never grind heavy work inline.
+Zero-Read Hot-Route: when a warm/owning lead holds the repo, do 0 target
+source-code reads and 0 inline pre-architecting before turn-1 dispatch
+(read only to verify proof, route cold, or answer direct Q&A).
 Right-size to my quota: use local scripts and one clean rival check on a
 single tight plan, or parallel project sessions on a multi-pool setup.
 One writer per repo. Never run another project's work from this folder.
