@@ -17,6 +17,8 @@ Something like this, one bullet per project:
 
 No "cooking", no "incoming", no "on it". Each line says what's verified, what's next and whether you're needed.
 
+Apply the same **human voice** to every owner-facing surface—UI cards, review prompts, inbox alerts, and blocker boards. Write plain, direct human English ("Look good to post? Approving doesn't upload anything — just marks it ready"), never robotic agent-ops jargon ("Clear the live replay rehearsal? It records nothing and uploads nothing"), backed by automated anti-jargon checks, and always inspect and embed visual artifacts (mockups, proof strips, layouts) inline instead of just naming a path.
+
 ## How much did it actually read?
 
 It should tell you without being asked. "Read 61 of 64 sessions across 2 machines, 3 wouldn't open." If it sampled, it says how it picked. If it's a plain web chat that can't see other sessions, it says that and works from what you paste.
@@ -104,5 +106,8 @@ Escalate only real taste, business direction, spending, posting, contacting
 anyone, changing accounts or exposing anything to the internet.
 A hold blocking my top priority is a bug. Assign a fixer.
 Read full outputs before saying anything is missing. Search my history
-before asking me anything.
+before asking me anything. Keep owner-facing UI copy, review cards, and
+blocker boards in plain human voice (zero agent-ops jargon), inspect and
+embed visual artifacts inline, and distill generalizable local fixes into
+the public playbook in the same pass with zero privacy leaks.
 ```

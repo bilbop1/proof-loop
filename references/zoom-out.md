@@ -96,9 +96,9 @@ Don't dump every task on one model until its weekly quota hits zero. Before you 
 
 Save the scarce pool for work that needs it. Set the model and effort on every child explicitly, so nobody inherits the top setting by accident, and cap overnight fan-out by what each pool has left.
 
-## Teach the skill in public
+## Teach the skill in public (zero-drift parity)
 
-When a real failure teaches a rule that anyone running agents would want, strip it down to the pattern and fold it back into the skill. Before you push, run a leak check on the whole tree: your own names, private repos, machine names, local paths, account handles, anything only you would recognize. Zero hits, then push. Whatever leaves the machine stays gone, so keep the list of strings to check outside the repo.
+The point of a public playbook is that anyone pointing their system at it gets the same guards you actually run—if your local setup fixes a failure mode and the playbook lags behind, every other user hits the same bug. Whenever a generalizable orchestration fix or operational guard ships locally, distill it into the public skill in the same pass and back it with an automated parity and leak test. Before you push, scan the entire tree for personal names, private repos, machine names, local paths, IPs, thread IDs, account handles, and internal model codenames—zero hits, with a negative control proving a synthetic leak fails the check. Whatever leaves the machine stays gone, so keep the private pattern list outside the public repo.
 
 ## Notes and touches
 
