@@ -60,7 +60,7 @@ When the user says `Genie blockers` (or `Genie blockers <project>`, `Genie needs
 
 **Format & cross-harness rendering:**
 - One sentence or less per item, with exact clickable URLs, local file/folder paths, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.
-- **Visual harnesses** (inline HTML/image canvas): embed an inline preview or clean card *only* for **Eyes-on** media or multi-row toggles where it actually saves clicks over plain links.
+- **Visual harnesses** (inline HTML/image canvas): default `Genie` and `Genie blockers` to a clean, high-craft inline visual board — verified in both dark and light modes, using theme CSS variables (`0` hardcoded colors), plain human copy (`0` agent-ops jargon), and compressed real proof thumbnails where helpful — while staying 100% read-only on project state and ledgers. Never fall back to a wall of plain Markdown bullets when inline graphics are available unless the user explicitly asks for plain text.
 - **Terminal / text harnesses:** clean Markdown bullets with bare clickable URLs and paths — never dump raw HTML.
 - When a user is juggling open gates, mention once that they can say `Genie blockers` anytime to pull only this queue.
 
