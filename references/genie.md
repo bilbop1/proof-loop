@@ -59,9 +59,9 @@ When the user says `Genie blockers` (or `Genie blockers <project>`, `Genie needs
 - Before emitting `Genie blockers`, read the disk ledger alongside live state and validate `0` dropped open blockers.
 
 **Format & cross-harness rendering:**
-- One sentence or less per item, with exact clickable URLs, local file/folder paths, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.
-- **Visual harnesses** (inline HTML/image canvas): default `Genie` and `Genie blockers` to a clean, high-craft inline visual board — verified in both dark and light modes, using theme CSS variables (`0` hardcoded colors), plain human copy (`0` agent-ops jargon), and compressed real proof thumbnails where helpful — while staying 100% read-only on project state and ledgers. Never fall back to a wall of plain Markdown bullets when inline graphics are available unless the user explicitly asks for plain text.
-- **Terminal / text harnesses:** clean Markdown bullets with bare clickable URLs and paths — never dump raw HTML.
+- One sentence or less per item, with exact clickable URLs, clickable `file:///` local file/folder hyperlinks, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.
+- **Visual harnesses** (inline HTML/image canvas): default `Genie` and `Genie blockers` to a clean, high-craft inline visual board — verified in both dark and light modes, using theme CSS variables (`0` hardcoded colors), plain human copy (`0` agent-ops jargon), and compressed real proof thumbnails where helpful — while staying 100% read-only on project state and ledgers. Hyperlink-spam every referenced local file, folder, and URL inside inline graphics using clickable `file:///` hyperlinks (`<a href="file:///...">`) alongside web URLs — never leave local file or folder paths as unclickable plain text or code (`0` unclickable local path strings). Never fall back to a wall of plain Markdown bullets when inline graphics are available unless the user explicitly asks for plain text.
+- **Terminal / text harnesses:** clean Markdown bullets with clickable `file:///` links and URLs — never dump raw HTML.
 - When a user is juggling open gates, mention once that they can say `Genie blockers` anytime to pull only this queue.
 
 ### Example (`Genie blockers`)
