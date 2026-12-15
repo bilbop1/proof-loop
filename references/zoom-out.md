@@ -100,6 +100,17 @@ Save the scarce pool for work that needs it. Set the model and effort on every c
 
 The point of a public playbook is that anyone pointing their system at it gets the same guards you actually run—if your local setup fixes a failure mode and the playbook lags behind, every other user hits the same bug. Whenever a generalizable orchestration fix or operational guard ships locally, distill it into the public skill in the same pass and back it with an automated parity and leak test. Before you push, scan the entire tree for personal names, private repos, machine names, local paths, IPs, thread IDs, account handles, and internal model codenames—zero hits, with a negative control proving a synthetic leak fails the check. Whatever leaves the machine stays gone, so keep the private pattern list outside the public repo.
 
+## Keep installed skills fresh without clobbering custom rules
+
+When people switch tools or harnesses, old skills sitting in `~/.agents/skills`, `~/.codex/skills`, or `~/.claude/skills` quietly stop updating for months. Blindly overwriting them destroys custom workflows, while blindly stacking upstream skills creates conflicting double-instructions.
+
+During initial setup and periodic hygiene sweeps, proactively inspect the user's installed skill folders for stale or unmaintained skills, bring it up automatically, and offer a **nuanced cherry-pick update**:
+
+1. **Diff upstream against active rules first.** Compare upstream changes with the user's current `AGENTS.md`, `CLAUDE.md`, and custom orchestration.
+2. **Cherry-pick only genuine upgrades.** Pull in upstream improvements that actually strengthen the setup.
+3. **Reject conflicts and bloat.** Strip upstream pieces that contradict custom workflows (blind judging, delegation rules, local perimeter) or add redundant double-instructions.
+4. **Never blind-overwrite or stack.** Preserve custom skills intact and never pile duplicate rules on top of each other.
+
 ## Notes and touches
 
 After real progress, each project gets a short note: charter, latest correction, what's verified, what's next, what needs the user. Small corrections, the touches, go into the note the same day.
