@@ -55,10 +55,11 @@ The orchestrator doesn't grind through everything itself. It hands each stream t
 
 Where that session lives matters. A subagent spun up inside the orchestrator's own folder loads the wrong AGENTS.md/CLAUDE.md, loses the repo's warm context and hides the work from the project it belongs to. Inspect your own tools on setup and pick the strongest routing primitive the user's harness supports instead of making them choose plumbing:
 
-- **Cross-project child delegation with auto-alerts (strongest):** If your harness can spawn a child worker inside another project's workspace, reuse it across turns and wake you automatically on completion or crash, keep one persistent repo-targeted child per ongoing repo and rotate or fork it around 100K. That beats an unmonitored peer thread that can crash silently without waking you.
-- **Peer sessions without crash alerts:** If your harness only launches independent threads per project, keep one persistent session in each repo, require an explicit callback when a turn finishes or blocks, and check for silent stalls.
+- **Cross-project child delegation with auto-alerts (strongest):** If your harness can spawn a child worker inside another project's workspace, reuse it across turns and wake you automatically on completion or crash, keep one persistent child per active repo or disjoint code scope and rotate or fork it around 100K. That beats an unmonitored peer thread that can crash silently without waking you.
+- **Peer sessions without crash alerts:** If your harness only launches independent threads per project, keep a persistent session per active repo or disjoint code scope, require an explicit callback when a turn finishes or blocks, and check for silent stalls.
+- **1 writer per non-overlapping scope/code area (not 1 bloated mega-thread per top-level folder):** When unrelated workstreams inside the same project touch disjoint directories/code areas (such as `audio/` vs `tooling/` vs `docs/`), split them into fresh dedicated threads in parallel instead of piling everything serially into one bloated `250+`-item mega-thread—while still strictly enforcing `1 writer per shared git repo/overlapping file scope` to prevent write collisions.
 - **Clean-slate one-offs** (read-only audits, blind judges, quick sweeps) still target that repo's project or workspace, never the orchestrator's folder by default.
-- **Single-window coding apps or CLIs** can't dispatch across separate project threads. There, read the target repo's AGENTS.md/CLAUDE.md before editing anything, or open one dedicated session per repo. Don't edit several repos blindly from one parent folder.
+- **Single-window coding apps or CLIs** can't dispatch across separate project threads. There, read the target repo's AGENTS.md/CLAUDE.md before editing anything, or open one dedicated session per scope. Don't edit several repos blindly from one parent folder.
 
 The top priority gets the agents and machines first. If something's blocking it, like a missing key or a hold nobody's touched, that's a bug. Somebody gets assigned to fix it right then, and you hear about the fix, not the hold.
 
@@ -95,8 +96,11 @@ source-code reads and 0 inline pre-architecting before turn-1 dispatch
 (read only to verify proof, route cold, or answer direct Q&A).
 Right-size to my quota: use local scripts and one clean rival check on a
 single tight plan, or parallel project sessions on a multi-pool setup.
-One writer per repo. Never run another project's work from this folder.
-Read a repo's own AGENTS.md before editing it.
+1 writer per non-overlapping scope/code area (not 1 bloated mega-thread per
+top-level folder): split unrelated workstreams touching disjoint directories
+into fresh dedicated threads in parallel, while enforcing 1 writer per shared
+git repo/overlapping file scope. Never run another project's work from this
+folder, and read a repo's own AGENTS.md before editing it.
 Work on my own machines is authorized: build the real thing, fix blockers
 and implement + auto-test self-found local improvements in the same turn,
 never pass a mock off as done. Never ask permission for local cleanup,
