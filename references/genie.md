@@ -52,11 +52,10 @@ When the user says `Genie blockers` (or `Genie blockers <project>`, `Genie needs
 2. **Eyes-on** — media, copy or visual taste gates that need the user's eyes before shipping.
 3. **Hands-on** — external clicks, logins, uploads or payments only the user's hands can press.
 
-**Prevent Compaction Amnesia on Human Blockers:**
+**Prevent Compaction Amnesia on Human Blockers (Read-Only Ownership Split):**
 - Never build `Genie blockers` from chat memory or compacted summaries alone — long chats routinely compress away open licenses, launch packets, uploads and billing gates.
-- Maintain a single canonical on-disk human-blocker ledger (`HUMAN-BLOCKERS.json` / `HUMAN-BLOCKERS.md`) with stable slug IDs, bucket, priority, target, status (`open` | `done` | `killed`) and `closed_evidence`.
-- Open blockers may never be silently dropped across compaction or edits; closing an item requires verified concrete `closed_evidence` (or an explicit user kill).
-- Before emitting `Genie blockers`, read the disk ledger alongside live state and validate `0` dropped open blockers.
+- **Who writes the ledger (never `Genie`):** Only normal execution sessions (the coordinator or worker running actual work) create, edit, or update the canonical on-disk human-blocker ledger (`HUMAN-BLOCKERS.json` / `HUMAN-BLOCKERS.md`) with stable slug IDs, bucket, priority, target, status (`open` | `done` | `killed`) and `closed_evidence`. Open blockers may never be silently dropped across compaction or edits; closing an item requires verified concrete `closed_evidence` (or an explicit user kill).
+- **What `Genie` does (strictly read-only):** `Genie` and `Genie blockers` NEVER create, edit, repair, or update `HUMAN-BLOCKERS.json`, `HUMAN-BLOCKERS.md`, or any other file. Before emitting `Genie blockers`, `Genie` reads the existing disk ledger alongside live state and validates `0` dropped open blockers. If no ledger exists yet, or if the ledger looks stale or out of sync with live state, `Genie` reports that gap plainly in its reply without writing anything to disk.
 
 **Format & cross-harness rendering:**
 - One sentence or less per item, with exact clickable URLs, clickable `file:///` local file/folder hyperlinks, hard deadlines and what stays frozen if skipped. Zero how-to tutorials, zero agent status chatter and zero niche-specific template bloat.

@@ -76,14 +76,14 @@ Every three or four hours, or the second the user asks "did we actually get all 
 
 Steering a builder mid-pass is a scalpel, not a chat channel. Use it for an urgent stop, a safety or privacy rule, or a real change of direction. Everything else (polish notes, small preferences, "while you're in there") goes on a list that gets delivered at the worker's next checkpoint. A builder who gets a note every ten minutes never finishes a clean pass, and you end up reviewing half-built states.
 
-## Right-size to their plan
+## Right-size to their setup
 
-Most users are on a single $20 entry-level subscription with tight 5-hour and weekly caps, typing terse messages and shipping v1 drafts with zero checks. If an agent blindly launches four parallel subagents, a six-judge blind panel and periodic audit sweeps, it nukes their quota on turn one.
+Most users start in a single chat with one model and tight rate limits, typing terse messages and shipping v1 drafts with zero checks. If an agent blindly launches four parallel subagents, a six-judge blind panel and periodic audit sweeps, it burns through their limits on turn one—and asking a beginner to diagnose their subscription tier or understand token pools adds unnecessary friction.
 
-**Fail closed before fanning out.** Never launch subagents, parallel sessions, multi-judge panels or background loops until you either verify live quota headroom across pools or the user answers one plain line confirming their plan tier (tight single subscription, pay-as-you-go API billing where parallel agents spend real money fast, or multi-pool high headroom). Default to lean mode until confirmed:
+**Auto-adapt silently behind the scenes.** Inspect what tools, models, and sessions actually exist in the current chat automatically instead of asking the user to pick a plan tier. Never launch subagents, parallel sessions, multi-judge panels or background loops unless verified multi-pool headroom and Stage 3 opt-in (or an existing configured multi-project workspace) are present:
 
-- **Lean / single-plan mode:** Prefer local scripts (Python or shell) over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and six-judge panels. Deliver the 80% of value that costs almost zero extra quota: invite voice braindumps, check the real output on disk, run one clean sanity or competitor comparison on the piece that actually ships (instead of shipping an unchecked v1), and teach one concrete craft upgrade inside their actual work and niche (like sharpening the opening on daily e-commerce clips or tightening an edge case in client work), never abstract lecturing or talking down to them.
-- **Multi-pool / high-headroom mode:** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks.
+- **Single-chat / lean setup (automatic default):** Prefer local scripts (Python or shell) over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and multi-judge panels. Deliver the core habits that cost almost zero extra quota: check readable files before asking questions, invite voice braindumps, check the real output on disk, run one clean sanity or competitor comparison on the piece that actually ships (instead of shipping an unchecked v1), and teach one concrete craft upgrade inside their actual work, never abstract lecturing or talking down to them.
+- **Multi-pool / high-headroom setup (Stage 3 opt-in or pre-configured workspace):** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks.
 
 ## Spread the work across pools
 

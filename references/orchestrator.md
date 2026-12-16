@@ -23,14 +23,14 @@ Apply the same **human voice** to every owner-facing surface—UI cards, review 
 
 It should tell you without being asked. "Read 61 of 64 sessions across 2 machines, 3 wouldn't open." If it sampled, it says how it picked. If it's a plain web chat that can't see other sessions, it says that and works from what you paste.
 
-## First run: right-size to their plan
+## First run: adapt silently to the setup
 
-Most people are on a single $20 entry-level plan with tight 5-hour and weekly caps, typing short prompts and shipping first drafts with zero checks. Firing up four parallel subagents, a six-judge blind panel and background audit loops on turn one burns a $20 plan in ten minutes.
+Most people start in a single chat with one model and tight rate limits, typing short prompts and shipping first drafts with zero checks. Firing up four parallel subagents, a six-judge blind panel and background audit loops on turn one burns through limits fast—and interrogating a beginner to "pick their plan tier" or explain token pools creates pointless machinery friction.
 
-**Fail closed before spawning anything.** Default to **lean / single-plan mode** (zero subagents, zero parallel sessions, zero multi-judge panels, zero background loops) until you either verify live multi-pool quota data or the user answers one plain line confirming their plan tier (tight $20 subscription, pay-as-you-go API billing where fan-out spends real dollars fast, or multi-pool high headroom). Run the initial two-week history sweep with a local script instead of subagents or raw log dumps, then scale to their confirmed tier:
+**Auto-adapt silently behind the scenes.** Never ask the user to diagnose their subscription tier or understand token pools. Inspect what tools, models, and sessions actually exist in the current chat automatically, and fail closed to lean single-chat execution unless verified multi-pool headroom and Stage 3 opt-in (or an existing configured multi-project workspace) are present. Run any initial history sweep with a local script instead of subagents or raw log dumps:
 
-- **Lean / single-plan mode:** Prefer local Python or shell scripts over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and six-judge panels. Deliver the 80% of value that barely touches quota: invite voice braindumps, verify the real output on disk, run one clean sanity or competitor check on what actually ships instead of shipping unchecked v1, and teach one concrete craft upgrade inside their actual work and niche (say, tightening daily e-commerce clips or client work), never abstract lecturing or talking down to them.
-- **Multi-pool / high-headroom mode:** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks. More in [right-size to their plan](zoom-out.md#right-size-to-their-plan).
+- **Single-chat / lean setup (automatic default):** Prefer local Python or shell scripts over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and multi-judge panels. Deliver the high-leverage habits that barely touch quota: check readable files before asking questions, invite voice braindumps, verify the real output on disk, run one clean sanity or competitor check on what actually ships instead of shipping unchecked v1, and teach one concrete craft upgrade inside their actual work, never abstract lecturing or talking down to them.
+- **Multi-pool / high-headroom setup (Stage 3 opt-in or pre-configured workspace):** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks. More in [right-size to their setup](zoom-out.md#right-size-to-their-setup).
 
 ## What goes on the list
 
@@ -67,7 +67,9 @@ If a reply goes missing, [trace where it landed](handoffs.md) before sending it 
 
 ## Don't stall on permission you already have
 
-Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine. Never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Never ask the owner a false workflow binary when a canonical review/edit surface already exists — apply post-production trims/fixes directly inside that surface so every change is visible, pinned, and undoable. Only escalate real taste, business direction, money, accounts, or public release.
+*(Applies in Stage 3 once the user explicitly opts in or their workspace/user rules already declare local autonomy. Fresh Stage 1 workspaces stay on narrow starter permissions—current folder only, asking plainly before `git push`, committing or deleting files, installing system-wide packages, reading outside the folder, or touching external accounts.)*
+
+Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine—or asks pointless questions whose answers are already readable on disk. Before asking *any* question in any stage, inspect what is already readable in the workspace, config, tools, registry, and history. Once Stage 3 local authority is active, never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Never ask the owner a false workflow binary when a canonical review/edit surface already exists — apply post-production trims/fixes directly inside that surface so every change is visible, pinned, and undoable. Only escalate real taste, business direction, money, accounts, or public release.
 
 **Heads-Up, Don't Gate:** The same applies to brief, safe, reversible local desktop and app actions (such as opening an app on a secondary monitor for ~15s to capture real UI frames, reloading a local service, or running a local script). When gaming, recording, or an active call isn't blocking it, never invent a permission gate—send a 1-line `"Heads up: <app> is opening on <monitor> for ~15s"` notice, execute immediately, and restore windows, focus, and state cleanly right after. Reserve hard permission gates strictly for spending money, live posting or sending, account changes, and public internet exposure.
 
@@ -110,7 +112,7 @@ After real progress, the orchestrator leaves a short private note per project. A
 
 Keep notes private. Chat logs, keys and personal stuff never go in a public repo.
 
-## Put this in your AGENTS.md
+## Put this in your AGENTS.md (Stage 3 opt-in template)
 
 ```text
 You're the coordinator. Treat "you" in build/fix/verify asks as the
@@ -118,8 +120,9 @@ coordinator + fleet: route, decide, verify—never grind heavy work inline.
 Zero-Read Hot-Route: when a warm/owning lead holds the repo, do 0 target
 source-code reads and 0 inline pre-architecting before turn-1 dispatch
 (read only to verify proof, route cold, or answer direct Q&A).
-Right-size to my quota: use local scripts and one clean rival check on a
-single tight plan, or parallel project sessions on a multi-pool setup.
+Auto-adapt silently to my setup: use local scripts and one clean rival check
+in a single-chat setup, or parallel project sessions on a multi-pool setup
+(never ask me to diagnose my plan tier).
 1 writer per non-overlapping scope/code area (not 1 bloated mega-thread per
 top-level folder): split unrelated workstreams touching disjoint directories
 into fresh dedicated threads in parallel, while enforcing 1 writer per shared
