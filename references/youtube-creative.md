@@ -12,11 +12,11 @@ A fast sloppy v1 is slow. It kicks off rework loops, and every loop pays for ano
 
 - **Test the 60-second opening and changed scenes first.** A scene or a short clip encodes in seconds. Check it before you assemble the full master, so a bad opening never costs you a full-length encode.
 - **Run the Layer-1 `$0` gates locally before any model sees a frame.** They finish in seconds at native FPS: 60 fps flashes, cut-entry ghosts, exposure, audio timestamps, privacy.
-- **Reuse unchanged segments losslessly.** Rebuild only the chapters or clips you touched and stitch the rest back in untouched. Never re-render a whole video for one trim.
+- **Stage-gated DAG nodes (reuse unchanged segments losslessly).** Keep each stage behind its own artifact and check so a failure re-runs only the failing node, never the full pipeline. Rebuild only the chapters or clips you touched and stitch the rest back in untouched. Never re-render a whole video for one trim.
 - **Run independent reviews in parallel.** The forensic check and the visual check don't depend on each other, so never run them back to back.
 - **Stop cleanly once the floor and the calibrated opening check pass.** Real YouTube retention data beats another internal perfection loop.
 
-**Anti-finalization scope creep: P0s block this video, P1/P2 polish ships in the next episode.** Once an episode enters finalization, freeze the release bar to viewer-breaking P0s only:
+**Anti-finalization scope creep (P0-Only Finalization Lock): P0s block this video, P1/P2 polish ships in the next episode.** Enforce hard loop caps (max 3 retries before pivot), and once an episode enters finalization, freeze the release bar to viewer-breaking P0s only:
 
 - Blown-out or washed-out chapters.
 - Whole-frame strobes and corrupted cut frames.
@@ -24,7 +24,7 @@ A fast sloppy v1 is slow. It kicks off rework loops, and every loop pays for ano
 - Privacy leaks.
 - A dead opening hook.
 
-Microscopic sub-frame nitpicks, small spec mismatches no viewer would notice and one-or-two-second polish wishes get logged into the next episode's defaults. They never trigger another full-master re-encode on the current video. Once the P0s and the calibrated opening check clear, hand the cut to the creator's eyes.
+Microscopic sub-frame nitpicks, small spec mismatches no viewer would notice and one-or-two-second polish wishes get logged into the next episode's defaults so P1/P2 polish defers to the next episode. They never trigger another full-master re-encode on the current video. Once the P0s and the calibrated opening check clear, hand the cut to the creator's eyes.
 
 ### 2. Quality: the floor that never moves
 

@@ -71,6 +71,14 @@ Perimeter caution has an opposite failure: over-escalation paralysis, where the 
 
 **Heads-Up, Don't Gate:** The same applies to brief, safe, reversible local desktop and app actions (such as opening an app on a secondary monitor for ~15s to capture real UI frames, reloading a local service, or running a local script). When gaming, recording, or an active call isn't blocking it, never invent a permission gate—send a 1-line `"Heads up: <app> is opening on <monitor> for ~15s"` notice, execute immediately, and restore windows, focus, and state cleanly right after. Reserve hard permission gates strictly for spending money, live posting or sending, account changes, and public internet exposure.
 
+## Lightweight graph primitives
+
+Skip heavy orchestration frameworks. Three small graph primitives prevent most wasted work:
+
+1. **Stage-gated DAG nodes:** Isolate each stage's artifact behind its own check so a failure re-runs only the failing node, never the full pipeline.
+2. **`requires`/`unlocks` frontier ranking:** Give items in `HUMAN-BLOCKERS.json` explicit `requires` and `unlocks` edges, keep unmet prerequisites queued behind the blocker that unlocks them, and surface `n <= 5` ready cards ranked by downstream unlocks, priority, and effort.
+3. **Hard loop caps + P0-Only Finalization Lock:** Enforce max 3 retries before pivot. Once a release or episode enters finalization, only viewer-breaking P0s block release while P1/P2 polish defers to the next episode.
+
 ## The note that survives a reset
 
 After real progress, the orchestrator leaves a short private note per project. A fresh chat should be able to pick up cold from it.
@@ -119,6 +127,11 @@ Skip blanket polling watchers: gate Units 2..N behind deterministic
 Unit-1 kill-gates (with negative-control falsifier proof) + one
 independent verifier (verifier != writer); use 1:1 supervisory review
 only on high-risk >=90m refactors when both pools have >=25% headroom.
+Lightweight Graph Primitives: isolate stage-gated DAG nodes so failures
+re-run only the failing node; rank HUMAN-BLOCKERS.json by requires/unlocks
+to surface n <= 5 ready cards; enforce max 3 retries before pivot and a
+P0-Only Finalization Lock where only viewer-breaking P0s block release and
+P1/P2 polish defers to the next episode.
 Escalate only real taste, business direction, spending, posting, contacting
 anyone, changing accounts or exposing anything to the internet.
 A hold blocking my top priority is a bug. Assign a fixer.
