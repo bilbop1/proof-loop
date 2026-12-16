@@ -83,6 +83,18 @@ Skip heavy orchestration frameworks. Three small graph primitives prevent most w
 2. **`requires`/`unlocks` frontier ranking:** Give items in `HUMAN-BLOCKERS.json` explicit `requires` and `unlocks` edges, keep unmet prerequisites queued behind the blocker that unlocks them, and surface `n <= 5` ready cards ranked by downstream unlocks, priority, and effort.
 3. **Hard loop caps + P0-Only Finalization Lock:** Enforce max 3 retries before pivot. Once a release or episode enters finalization, only viewer-breaking P0s block release while P1/P2 polish defers to the next episode.
 
+## Symmetrical live state sync ("Say It Once Anywhere -> Live Everywhere")
+
+Whenever the owner reports a rejection, completion, partial update, or correction in any surface (chat, review/edit UI, project thread, or blocker board)—or when an agent starts rebuilding or falsifies an artifact—propagate that verified state symmetrically across all surfaces (review UI card shading/hash-pinned rejection, blocker ledger/frontier, and owning lead thread) in the same pass so no stale-green "Ready" ghost ever lingers until explicitly changed by the owner or verified system evidence (such as a new artifact SHA-256 passing QA). Keep hash-pinned rejected cuts shaded/locked forever so old bad cuts can never re-enter "Ready" or upload accidentally.
+
+## Multimodal QA & deterministic verdict parsing (`verifier != writer`)
+
+Two failure modes slip past naive video and audio blind tests: a multimodal judge can hallucinate "punchy" sound from exciting frames even when the audio track buried the impact below surrounding program RMS, and a producing agent can average its way past a failed dimension, a `1-1` order-biased split, or a silently downgraded judging proxy (`1080p60 -> 720p30` or `loudnorm` crushing a peak).
+
+- **Event-anchored `$0` gates across every major beat (not just scene 1):** Global file averages (`-14 LUFS`, silence floors, whole-clip retention scores) hide weak individual scenes, drops, or hooks. Run `$0` event-anchored physics checks at the opening payoff and across every major beat (action impact, music drop, tutorial hook or voice-to-music ratio) for rising pre-payoff buildup, prominence above surrounding program RMS, spectral transient punch (calibrated with positive real hits plus negative muted/shifted controls), and continuous on-screen visual payoff framing.
+- **Same-picture acoustic discrimination calibration:** Whole-video hit-vs-flop calibration alone never proves a multimodal judge actually hears audio. Run a paired same-picture perturbation control—identical video paired with intact original audio versus muted-payoff, ambient-only, or delayed-payoff audio in both orders—and disqualify any judge that fails to pick the intact audio in both orders.
+- **Deterministic verdict parsing & judged-copy receipts (`verifier != writer`):** Never let the producing/writing agent self-certify or average a blind showdown verdict in prose. Archive exact file hashes, `ffprobe` resolution/fps/bitrate, delivered audio measurements, model identity, and raw structured ballots of the *actual* encoded files fed to judges, re-run Layer-1 checks on that judged copy, and require a deterministic script to parse ballots and fail closed on any `1-1` order split, any failed veto dimension (buildup, payoff visibility, payoff audio), any missing same-picture perturbation calibration, or any encoded-copy drift (`ffprobe` mismatch vs master). Full ladder: [youtube-creative.md](youtube-creative.md).
+
 ## The note that survives a reset
 
 After real progress, the orchestrator leaves a short private note per project. A fresh chat should be able to pick up cold from it.
@@ -148,6 +160,22 @@ re-run only the failing node; rank HUMAN-BLOCKERS.json by requires/unlocks
 to surface n <= 5 ready cards; enforce max 3 retries before pivot and a
 P0-Only Finalization Lock where only viewer-breaking P0s block release and
 P1/P2 polish defers to the next episode.
+Multimodal QA & Deterministic Verdict Parsing (verifier != writer): run $0
+event-anchored physics gates across the opening and every major beat (never
+relying on global -14 LUFS averages alone), calibrate judges on paired
+same-picture audio perturbations in both orders, re-verify ffprobe and Layer-1
+gates on the exact encoded judging copy, and parse raw structured ballots with
+a deterministic script that fails closed on 1-1 splits, vetoed dimensions
+(buildup, payoff visibility, payoff audio), missing audio calibration, or
+encoded-copy drift — never let the writer self-certify in prose.
+Symmetrical Live State Sync ("Say It Once Anywhere -> Live Everywhere"):
+whenever I report a rejection, completion, partial update, or correction in any
+surface (chat, review/edit UI, project thread, or blocker board) — or when an
+agent starts rebuilding or falsifies an artifact — propagate that verified
+state symmetrically across all surfaces (review UI card shading/hash-pinned
+rejection, blocker ledger/frontier, and owning lead thread) in the same pass so
+no stale-green "Ready" ghost lingers until changed by me or a new QA-passing
+artifact SHA-256, and keep hash-pinned rejected cuts shaded/locked forever.
 Escalate only real taste, business direction, spending, posting, contacting
 anyone, changing accounts or exposing anything to the internet.
 A hold blocking my top priority is a bug. Assign a fixer.

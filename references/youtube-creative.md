@@ -34,6 +34,7 @@ Speed never buys its way past these. Each one is something a viewer sees or hear
 - Tight pacing from 0:30 to 1:00 with no replay drag (rule 3).
 - Zero cut-entry ghost smears, strobes or single-frame flashes.
 - Clean audio sync with no gaps or seams.
+- Verified acoustic punch and continuous on-screen framing at the first payoff and every major beat -- never buried below surrounding program RMS, never cut off-screen.
 - Bespoke cards only. Zero code-drawn boxes.
 - Zero privacy leaks on screen.
 - A ground-truth calibrated blind opening check against your own best upload and the strongest real rival.
@@ -82,6 +83,7 @@ Scripts check all of this before any model reviews a single frame:
 - Single-frame flashes and localized glitches at native FPS. Never subsample a 60 fps master down to 20 fps for the check. A one-frame flash hides in the frames you skipped.
 - **Cut-entry ghost frames.** At every cut and seam, compare frame `c` against `c+1`. This catches a temporal upscaler bleeding the previous shot into the new one, and the smear from a splice that didn't start on a keyframe (non-IDR).
 - Audio by timestamp: PTS gaps, seams and loudness.
+- **P0 first-payoff and event-anchored beat gates (acoustic + visual continuity).** Integrated loudness (`-14 LUFS`), silence floors and whole-clip retention averages never certify an opening payoff or individual scenes. Run `$0` event-anchored physics checks at the opening payoff timestamp and across every major beat in the timeline (action impact, music drop, tutorial hook or voice-to-music ratio) to verify: (a) rising pre-payoff buildup, (b) clear acoustic prominence above surrounding program RMS (not just above a quiet local lead-in), (c) spectral transient punch matching real reference hits (calibrated with positive real hits plus negative muted or shifted controls), and (d) continuous visual payoff framing (readable buildup plus visible contact or payoff on screen -- reject cuts that skip the closing action or push the payoff off-screen).
 - Privacy crops.
 
 Every gate must fail loudly on an archived broken clip. That clip is its negative control. A gate that has never failed on a known-bad sample hasn't proven it can see anything, so keep the broken clips forever.
@@ -93,6 +95,10 @@ Let a fast, high-headroom model build and iterate. Then, only on release candida
 ### Layer 3: ground-truth calibrated multi-family blind showdown
 
 Never call two ballots from the same model family a blind win. Calibrate your judges first, using [your own hit and flop](#calibrate-judges-on-your-own-hit-and-flop). Then blind-test the unreleased opening, 0:00 to 1:00, against both your own best upload and the strongest real rival in your niche, across independent model families. The blind rules and the win bar live in [comparisons.md](comparisons.md#when-its-about-taste).
+
+- **Separate dimension scores + hard P0 veto + no-split promotion.** Score anticipation/buildup, payoff visibility, payoff audio and sustained retention independently. Any failed critical dimension vetoes clearance -- overall score averages never override a P0 payoff defect. Enforce the cross-family win bar strictly: a single-family `1-1` order-dependent split never clears a stage and remains inconclusive.
+- **Judged-copy provenance and post-encode receipt logging.** Archive exact file hashes, `ffprobe` resolution/fps/bitrate, delivered audio measurements, model identity and raw ballots of the *actual* encoded files fed to judges, and re-run deterministic Layer-1 checks on that encoded judging copy itself. That catches silent proxy downgrades (`1080p60 -> 720p30`) or loudness normalization (`loudnorm` burying an impact peak) that a master-only check misses.
+- **Deterministic verdict parsing (`verifier != writer`).** Never let the producing or writing agent self-certify or average a blind showdown verdict in prose. A deterministic script must parse raw structured ballots and fail closed on any `1-1` order split, any failed veto dimension (buildup, payoff visibility, payoff audio), any missing same-picture perturbation calibration, or any encoded-copy drift (`ffprobe` mismatch vs master).
 
 ### Layer 4: close the loop against settled Studio retention
 
@@ -106,9 +112,10 @@ A cheap judge is only worth using if it can tell good from bad on videos where y
 2. Cut the same opening length from each.
 3. Show the pair blind to each candidate judge tier (cheap, mid, frontier): `A/B`, then `B/A` in a fresh session, sound on, real phone size, with `both fail` allowed.
 4. Disqualify any tier that can't separate the known hit from the known flop in both orders.
-5. Use the cheapest tier that passed on your unreleased cuts. Re-run the calibration whenever a judge model changes or Layer 4 shows a miss.
+5. **Run an independent acoustic discrimination calibration (same-picture control).** Whole-video hit-vs-flop calibration alone does not prove a multimodal judge actually hears audio instead of hallucinating sound from exciting visuals. Before trusting any AI judge's audio scores, run a paired same-picture perturbation control -- identical video paired with intact original audio versus muted-payoff, ambient-only or delayed-payoff audio in both orders (`A/B`, then `B/A`) -- and disqualify any judge that fails to identify the intact audio in both orders.
+6. Use the cheapest tier that passed both calibrations on your unreleased cuts. Re-run calibration whenever a judge model changes or Layer 4 shows a miss.
 
-No hit-and-flop pair yet? Then you have no calibrated judge, and you should say so. Lean on Layer 1 and Layer 2, ship, and let Studio build your ground truth.
+No hit-and-flop pair yet? Still run the same-picture audio control before trusting any audio ballot, say clearly that whole-video retention calibration hasn't happened yet, lean on Layer 1 and Layer 2, ship, and let Studio build your ground truth.
 
 One honest limit: a blind win is a local call. It tells you the opening beat the rival for these judges. Only Layer 4 tells you what the public did.
 
@@ -119,10 +126,15 @@ Read references/youtube-creative.md from https://github.com/bilbop1/proof-loop
 and run it on my next upload. Priority is Speed > Quality (hard floor) > Cost.
 
 Check the 60-second opening and any changed scenes first, before the full
-master. Run the free local gates before any model review, and prove each
-gate fails on a broken clip. Calibrate your judges on my own best and worst
-retention uploads before you trust them. Then blind-test my opening against
-my best upload and the strongest rival in my niche, and show me the score.
+master. Run free local event-anchored gates across the opening and every major
+beat before any model review, and prove each gate fails on a broken clip.
+Calibrate judges on my best and worst retention uploads plus a same-picture
+muted-payoff audio control before trusting any audio vote. Blind-test my
+opening against my best upload and the strongest rival in my niche with
+separate buildup, payoff visibility, payoff audio and retention scores, re-check
+the exact encoded judging copy with ffprobe and Layer-1 gates, and parse raw
+ballots with a deterministic script that fails closed on 1-1 splits, vetoed
+dimensions or proxy drift.
 
 Don't re-render what didn't change. Once we're finalizing, only
 viewer-breaking problems block this video, and smaller polish goes on the

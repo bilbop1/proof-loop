@@ -62,7 +62,7 @@ Randomize the first order, then reverse it in a fresh session for each judge fam
 
 My bar: at least 60% of complete pairs, plus a separate win against the single strongest opponent. Show the counts per opponent and per judge family. A tiny sample supports a local call, nothing more. A preference test can't tell you how it'll do in public.
 
-Check what each judge actually received. A file hash proves the version. It can't tell you whether the judge heard the audio or only saw six frames. If one judge had no sound, throw out their audio verdict. Rerun failed deliveries under the same conditions and keep the failed record. A disappointing vote is still a real result.
+Check what each judge actually received. A file hash proves the version, and `ffprobe` plus Layer-1 checks on the exact encoded judging copy catch silent proxy downgrades (`1080p60 -> 720p30`) or loudness normalization burying an impact. Neither one proves a multimodal judge heard the audio instead of hallucinating sound from visuals, so calibrate judges on a paired same-picture audio perturbation control (intact vs muted-payoff, ambient-only, or delayed-payoff audio in both orders) before counting any audio vote, and parse raw structured ballots with a deterministic script (`verifier != writer`) that fails closed on `1-1` order splits or any vetoed critical dimension. Rerun failed deliveries under the same conditions and keep the failed record. A disappointing vote is still a real result.
 
 Metric scripts are not eyes. A render can clear every number and still have obvious color, exposure or camera glitches, so always play the real frames beside the real reference before calling it clean. See [offline green is not done](zoom-out.md#offline-green-is-not-done).
 
