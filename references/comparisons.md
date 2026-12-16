@@ -68,6 +68,8 @@ Metric scripts are not eyes. A render can clear every number and still have obvi
 
 Keep defect checks separate from votes. A sound dropout at 0:41 is a bug even if the clip wins. Working solo with no outside judge? Use a task or a fault you can measure, call your taste what it is, and say the independent review didn't happen.
 
+Running a YouTube channel? [youtube-creative.md](youtube-creative.md) shows how to calibrate cheap judges on your own known hit and flop before you trust them on an unreleased cut.
+
 ## Keep the wins, question the setup
 
 Save the best checked version before every change. Pick a loss the user would actually notice and predict what your fix will change. Test against the same opponents under the same conditions. Keep the change only if it clears the agreed margin and nothing required got worse. You can beat your own old version and still lose to the outside rival. Say both.

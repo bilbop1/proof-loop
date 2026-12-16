@@ -47,7 +47,7 @@ A win is at least 60% of both-order pairs plus a win over the single best rival.
 
 Offline green is not verified. Unit tests and synthetic scripts can pass while the real output is broken: an input hook never run through the live focus path, or video metrics passing on a render with obvious color, exposure or camera glitches. Never hand work over as verified on offline tests alone. Check the real surface (real hardware and focus path, real playback and rendered frames beside the reference), or say exactly what still needs its first live check.
 
-More: [comparisons.md](references/comparisons.md), [watch.md](library/watch.md).
+More: [comparisons.md](references/comparisons.md), [watch.md](library/watch.md). For a YouTube channel, [youtube-creative.md](references/youtube-creative.md) has the speed-first order, the opening rules and the 4-layer check ladder.
 
 ## 3. Genie
 

@@ -60,6 +60,7 @@ Fair warning: it shines when you've got a bunch of sessions going across project
 
 - **Prompts only.** Open [phrases.md](library/phrases.md), copy a line, paste it into any chat.
 - **Blind tests only.** Hand your agent [comparisons.md](references/comparisons.md) and the thing you want tested.
+- **YouTube channel only.** Hand your agent [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday" or "Genie, mostly the channel stuff".
 
 ```text
