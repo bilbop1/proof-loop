@@ -76,7 +76,8 @@ PLAN_TIER_QUESTION_RE = re.compile(
 
 PROHIBITION_RE = re.compile(
     r"\b(?:never|do\s+not|don't|must\s+not|cannot|can't|"
-    r"without\s+(?:[a-z0-9-]+\s+){0,6}asking|instead\s+of\s+asking|stop\s+asking)\b",
+    r"without\s+(?:[a-z0-9-]+\s+){0,6}(?:asking|writing|editing|creating|updating|mutating|touching|modifying)|"
+    r"instead\s+of\s+asking|stop\s+asking)\b",
     re.IGNORECASE,
 )
 
@@ -97,7 +98,7 @@ PRIVACY_HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 LEDGER_MENTION_RE = re.compile(
-    r"HUMAN-BLOCKERS\.(?:json|md)|(?:human-blocker|canonical\s+on-disk[^.!?\n]{0,30})\s+ledger",
+    r"HUMAN-BLOCKERS\.(?:json|md)|\bledgers?\b",
     re.IGNORECASE,
 )
 MUTATION_VERB_RE = re.compile(

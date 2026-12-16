@@ -1,6 +1,6 @@
 ---
 name: genie
-description: Give a short read-only catch-up across every project when the user says "Genie", optionally scoped to a project or time range. Ignore quoted commands and passing mentions.
+description: Give a short read-only catch-up across the active stage's authorized scope (current folder in Stage 2; every authorized project and host in Stage 3) when the user says "Genie", optionally scoped to a project or time range. Ignore quoted commands and passing mentions.
 ---
 
 # Genie
