@@ -17,9 +17,9 @@ English what you can and cannot access here, help me pick one small real thing
 to improve, make one reversible change, show me the real result and how you
 checked it, and teach me one useful habit along the way.
 
-Ask me plainly before running git push, committing or deleting files,
-installing system-wide packages, reading outside this folder, or touching any
-external account, service, or purchase.
+Ask me plainly before uploading changes (git push), saving a snapshot
+(committing) or deleting files, installing system-wide packages, reading
+outside this folder, or touching any external account, service, or purchase.
 ```
 
 ## What happens next (the 5-step First Win)
@@ -35,21 +35,21 @@ external account, service, or purchase.
 When you start here, permissions stay narrow:
 
 - **Current project folder only.** The assistant stays in this folder and works with whatever chat or model you already have open.
-- **Always asks first before anything risky or outside the folder:** `git push`, committing or deleting files, installing system-wide packages, reading outside this folder or on other computers, or touching any external account, service, or purchase.
-- **No silent upgrades.** Broader automation across multiple folders or computers is strictly an explicit opt-in upgrade later — never turned on behind your back.
+- **Always asks first before anything risky or outside the folder:** uploading changes (`git push`), saving a snapshot (committing) or deleting files, installing system-wide packages, reading outside this folder or on other computers, or touching any external account, service, or purchase.
+- **No silent upgrades.** Broader automation across multiple folders or computers is strictly an explicit opt-in upgrade later — never turned on behind your back, and pasting this starter prompt keeps Stage 1 active even inside an already-configured folder.
 - **No pointless questions.** Before asking you anything, the assistant should check what is already readable in this folder and its own tools first, instead of making you look up answers it can see itself.
 
 ## Grow only when you want to
 
-You don't need to learn the whole repo today. Proof Loop grows in three stages:
+You don't need to learn this whole project folder (repo) today. Proof Loop grows in three stages:
 
 | Stage | When it fits | What changes |
 | --- | --- | --- |
 | **Stage 1 — First Win (Default)** | Your first project or a single folder in one chat. | Current folder only, narrow safe permissions, real proof, plain English. |
-| **Stage 2 — Daily Rhythm (Optional)** | You're coming back to the same work every day and want quick catch-ups. | Adds read-only `Genie` catch-ups ("what did I miss?"), a simple checklist of things waiting on you, and talking out loud instead of typing terse prompts. |
+| **Stage 2 — Daily Rhythm (Optional)** | You're coming back to the same work every day and want quick catch-ups. | Adds read-only `Genie` catch-ups ("what did I miss?" inside your authorized folder), a simple checklist of things waiting on you, and talking out loud instead of typing terse prompts. |
 | **Stage 3 — Full Setup (Explicit Opt-In)** | You're juggling multiple projects, sessions, or machines and want one chat running them. | Opt in explicitly to multi-project coordination, blind comparisons against real alternatives, and wider local permissions inside your own machines. See [SKILL.md](SKILL.md) and [references/orchestrator.md](references/orchestrator.md). |
 
-Already have a configured multi-project setup? You don't need a separate version — [SKILL.md](SKILL.md) detects configured workspaces automatically and enters Stage 3 silently on turn 1 without showing a beginner walkthrough.
+Already have a workspace whose rules explicitly grant multi-project or local autonomy? You don't need a separate copy — [SKILL.md](SKILL.md) detects those explicit rules automatically and enters Stage 3 silently on turn 1 without showing a beginner walkthrough.
 
 ## Checking whether this worked
 

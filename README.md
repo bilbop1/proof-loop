@@ -2,7 +2,7 @@
 
 Built to help a first-timer go from a rough ask to one real, checked result inside their own folder — and then grow, only as fast as you want, all the way up to running dozens of projects from a single chat.
 
-If you've never built anything with AI before, start with the 2-minute [Start Here](START-HERE.md) guide or paste the starter prompt below. If you already run a configured multi-project setup, [SKILL.md](SKILL.md) detects it automatically and runs at full speed on turn 1 with zero beginner walkthrough.
+If you've never built anything with AI before, start with the 2-minute [Start Here](START-HERE.md) guide or paste the starter prompt below. If you already run a workspace whose rules explicitly grant local autonomy or multi-project routing, [SKILL.md](SKILL.md) detects it automatically and runs at full speed on turn 1 with zero beginner walkthrough.
 
 ## Start here (safe First Win in one chat)
 
@@ -17,9 +17,9 @@ English what you can and cannot access here, help me pick one small real thing
 to improve, make one reversible change, show me the real result and how you
 checked it, and teach me one useful habit along the way.
 
-Ask me plainly before running git push, committing or deleting files,
-installing system-wide packages, reading outside this folder, or touching any
-external account, service, or purchase.
+Ask me plainly before uploading changes (git push), saving a snapshot
+(committing) or deleting files, installing system-wide packages, reading
+outside this folder, or touching any external account, service, or purchase.
 ```
 
 Here is the 5-step First Win path it runs behind the scenes:
@@ -30,15 +30,15 @@ Here is the 5-step First Win path it runs behind the scenes:
 4. **Show the real result and how it was checked** — actual proof, not just "done!"
 5. **Teach one useful habit in plain English** during the real task (one short sentence, no lecture).
 
-**Narrow permissions by default:** Starting out stays inside your current folder, works with whatever single chat and model you already have open, and asks plainly before `git push`, committing or deleting files, installing system-wide packages, reading outside the current folder or other machines, or touching any external account, service, or purchase. Broader local automation is strictly an explicit opt-in upgrade later.
+**Narrow permissions by default:** Starting out stays inside your current folder, works with whatever single chat and model you already have open, and asks plainly before uploading changes (`git push`), saving a snapshot (committing) or deleting files, installing system-wide packages, reading outside the current folder or other machines, or touching any external account, service, or purchase. Broader local automation is strictly an explicit opt-in upgrade later.
 
-## Grow in 3 stages (one repo, zero forks)
+## Grow in 3 stages (one setup, no separate copy needed)
 
 | Stage | Who it's for | What turns on | Where to look |
 | --- | --- | --- | --- |
 | **Stage 1 — First Win (Default)** | Brand-new users or a single folder in one chat. | Current folder only, narrow safe permissions, plain English, real proof, automatic fit to whatever chat you're using. | [START-HERE.md](START-HERE.md) |
-| **Stage 2 — Daily Rhythm (Optional)** | Coming back to the same work daily and wanting quick catch-ups. | Read-only `Genie` catch-ups ("what did I miss?"), a simple checklist of things waiting on you, and speaking out loud instead of typing short fragments. | [skills/genie](skills/genie/SKILL.md), [references/genie.md](references/genie.md) |
-| **Stage 3 — Full Setup (Explicit Opt-In)** | Running many sessions, projects, or machines from one chat. | Multi-project orchestration, parallel workers, blind comparisons against real alternatives, and optional local autonomy on your own machines. Already configured? Enters Stage 3 silently on turn 1. | [SKILL.md](SKILL.md), [orchestrator](references/orchestrator.md), [comparisons](references/comparisons.md), [zoom-out](references/zoom-out.md) |
+| **Stage 2 — Daily Rhythm (Optional)** | Coming back to the same work daily and wanting quick catch-ups. | Read-only `Genie` catch-ups ("what did I miss?" inside your authorized folder), a simple checklist of things waiting on you, and speaking out loud instead of typing short fragments. | [skills/genie](skills/genie/SKILL.md), [references/genie.md](references/genie.md) |
+| **Stage 3 — Full Setup (Explicit Opt-In)** | Running many sessions, projects, or machines from one chat. | Multi-project orchestration, parallel workers, blind comparisons against real alternatives, and optional local autonomy on your own machines. Already configured with explicit local/multi-project rules? Enters Stage 3 silently on turn 1. | [SKILL.md](SKILL.md), [orchestrator](references/orchestrator.md), [comparisons](references/comparisons.md), [zoom-out](references/zoom-out.md) |
 
 ## Why this exists
 
@@ -46,7 +46,7 @@ I run pretty much everything through one chat now. Videos, renders split across 
 
 Getting there took weeks of yelling at agents. They'd shrink what I asked for into something easier and call it done. Build a fake mock and pass it off as the real thing. Ask me stupid questions about files sitting right in front of them. Tell me a job was "running" when it had been sitting in a queue for twelve minutes. Grade their own homework and hand themselves an A.
 
-Every time one of those happened I wrote down the fix. This repo is those fixes, packaged so a beginner gets a safe first win right away and an experienced setup gets the full orchestrator without changing repos.
+Every time one of those happened I wrote down the fix. This project folder (repo) is those fixes, packaged so a beginner gets a safe first win right away and an experienced setup gets the full orchestrator without switching to a separate copy.
 
 ## The five heads (under the hood)
 
@@ -56,8 +56,8 @@ When you grow into Stages 2 and 3, Proof Loop brings five pieces together. Use a
 | --- | --- | --- |
 | **1. Orchestrator** | One chat coordinates ongoing projects once you opt in. Sweeps recent prompt history across the sessions you give it access to, pins down what you actually meant, hands separate streams to dedicated project sessions, checks real proof on disk, and kills pointless questions by checking readable files first. | [SKILL.md](SKILL.md), [orchestrator](references/orchestrator.md), [dispatch](library/dispatch.md), [handoffs](references/handoffs.md) |
 | **2. Blind proof loop** | Puts your best work next to the strongest real alternative — a competitor's result or your own best past work. Blind, both orders, judges who didn't make it, either side allowed to lose. Catches fake green tests and quietly shrunk goals. Fix what loses, retest against the same rival. | [comparisons](references/comparisons.md), [watch](library/watch.md) |
-| **3. Genie** | Strictly read-only "what did I miss?" across your projects. Changes nothing — never edits files, never sends messages, and never touches the blocker checklist on disk. Tells you what's really running versus scheduled or stopped, and what needs you. Say **`Genie blockers`** to pull only your human action queue (**Greenlight** / **Eyes-on** / **Hands-on**). | [skills/genie](skills/genie/SKILL.md), [genie](references/genie.md) |
-| **4. Zoom-out loop** | Keeps the setup getting sharper instead of piling up stale rules. A standing expert critic for each kind of work, independent disagreement when something feels off, every screwup traced back to the rule that allowed it, a short kill-gate on the hardest risk before big builds, and old rules pruned regularly. | [zoom-out](references/zoom-out.md) |
+| **3. Genie** | Strictly read-only "what did I miss?" across your authorized scope (current folder in Stage 2; every authorized project and machine in Stage 3). Changes nothing — never edits files, never sends messages, and never touches the blocker checklist on disk. Tells you what's really running versus scheduled or stopped, and what needs you. Say **`Genie blockers`** to pull only your human action queue (**Greenlight** / **Eyes-on** / **Hands-on**). | [skills/genie](skills/genie/SKILL.md), [genie](references/genie.md) |
+| **4. Zoom-out loop** | Keeps the setup getting sharper instead of piling up stale rules. A standing expert critic for each kind of work, independent disagreement when something feels off, every screwup traced back to the rule that allowed it, a short early stop check on the hardest risk before big builds, and old rules pruned regularly. | [zoom-out](references/zoom-out.md) |
 | **5. Prompt library** | Real prompts from daily orchestrating, the posts that shaped them, and 14 questions for when an answer feels off. Copy one line into any chat. No install. | [phrases](library/phrases.md), [posts](library/posts.md), [field guide](references/field-guide.md) |
 
 ## Every rule in here came from an agent screwing up
@@ -67,7 +67,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **An agent burned about 12 hours because it assumed I was at my desk.** One check of whether I'd touched my keyboard in the last 10 hours would've shown I was asleep. So now: check, don't assume. Full reads before claiming anything is missing or done.
 - **A test I asked for showed up a day late.** So now the top priority gets attention and machines first, and side quests get the leftovers.
 - **It kept asking me to approve routine local fixes I'd already approved.** So in Stage 3 (only after you explicitly opt in), work inside your own machines can be pre-authorized while money, posting, contacting people, accounts, and exposing anything to the internet stay locked. Beginners stay on narrow permissions until they ask to widen them.
-- **It asked me to send it files it could've found itself.** "As if you're not capable, dude." So across every stage, it checks what is already readable before asking you anything.
+- **It asked me to send it files it could've found itself.** "As if you're not capable, dude." So across every stage, it checks what is already readable inside its allowed scope before asking you anything.
 - **Status updates full of "owed" and "incoming" with nothing actually running.** So now "working" needs recent proof of work, and "scheduled" never gets dressed up as "working".
 - **A message got queued for 12 minutes when it should've steered the busy worker.** So now it traces where a message landed before calling it sent.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now high-stakes output gets compared blind, both orders, against a real rival, by reviewers who didn't build it.
@@ -77,7 +77,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **Ramble out loud.** Hit the mic on voice-to-text and talk for two or three minutes instead of typing a one-liner. You'll say the priorities, edge cases, and "don't touch that" rules you'd never bother to type. Your assistant should read past dictation slips without nagging you, split the ramble into a numbered list of asks, and verify nothing quietly vanished. [Details](references/orchestrator.md#talk-it-out-loud).
 - **Ask for the hard part first.** AI assistants are trained to agree with you. When you pitch something huge, a good one tells you the likeliest way it fails, what your actual numbers say, and the smallest test that could prove it wrong, then lets you decide. Real shipped results and real people are the only mirror that won't flatter you. [Details](references/zoom-out.md#dont-mirror-the-hype).
 
-## How it fits with other agent repos
+## How it fits with other agent setups
 
 There's good stuff out there already. [Superpowers](https://github.com/obra/superpowers) gives you solid dev habits. [gstack](https://github.com/garrytan/gstack) gives you specialist workflows. Proof Loop sits on top of whatever you run — helping beginners get a real, checked first win and helping multi-project setups verify what actually shipped.
 
@@ -114,7 +114,7 @@ would still bug me?
 
 Pick the work up from here. Don't grind through it all yourself. Hand
 separate streams to project leads or workers in parallel, one writer
-per repo, and check what actually comes back.
+per project folder (repo), and check what actually comes back.
 
 Build real working stuff on my own machines. No mocks passed off as done.
 If something blocks my top priority, that's the first bug to fix. Ask me
@@ -137,7 +137,7 @@ Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) and [
 
 | What I actually yapped | Paste this | What changes |
 | --- | --- | --- |
-| `as if you're not capable dude` | Before you ask me for a file, a setting or an answer, go find it yourself. My history, the repo, the machine. Ask only if it's truly not there. | Stops the assistant asking you to hand over stuff sitting on your own drive. |
+| `as if you're not capable dude` | Before you ask me for a file, a setting or an answer, go find it yourself. My history, the project folder, the machine. Ask only if it's truly not there. | Stops the assistant asking you to hand over stuff sitting on your own drive. |
 | `enrichment, better than expanding` | Make one existing requirement stronger by adding the case it misses. Keep the deliverable the same size. | Adds a phone-size check instead of inventing a whole extra dashboard. |
 | `what might we gain from applying goodhart's law?` | Show how somebody could raise this score while making my result worse. Build that example and see if the check catches it. | Catches fake green tests that pass while the real bug stays broken. |
 
@@ -155,6 +155,6 @@ Full map:
 ## Testing & self-check (maintainers)
 
 - **Test with a real first-timer:** Run the 5-question [Real-Beginner Check](references/first-win-test.md) with someone who has never built with AI before.
-- **Run the zero-dependency repo self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
+- **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
 
-Keep your own chats private. Nothing personal belongs in a public repo, and the skill tells your assistant the same.
+Keep your own chats private. Nothing personal belongs in a public project folder, and the skill tells your assistant the same.
