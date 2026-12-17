@@ -1,0 +1,156 @@
+"""Instruction budget, link integrity, and privacy self-check tests for proof-loop."""
+from __future__ import annotations
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+VERIFY_SCRIPT = REPO_ROOT / "scripts" / "verify_proof_loop.py"
+
+
+def _copy_repo(dst: Path) -> Path:
+    shutil.copytree(
+        REPO_ROOT,
+        dst,
+        ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
+    )
+    return dst
+
+
+def _run_verify(root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-B", str(VERIFY_SCRIPT), "--root", str(root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def _pad_skill_to_exact_bytes(skill_path: Path, target_bytes: int) -> None:
+    current = skill_path.read_bytes()
+    if not current.endswith(b"\n"):
+        current += b"\n"
+    remaining = target_bytes - len(current)
+    assert remaining > 2, f"Expected positive padding headroom, got {remaining}"
+    lines: list[bytes] = []
+    while remaining > 501:
+        lines.append((b"a" * 500) + b"\n")
+        remaining -= 501
+    lines.append((b"b" * (remaining - 1)) + b"\n")
+    padded = current + b"".join(lines)
+    assert len(padded) == target_bytes, (len(padded), target_bytes)
+    skill_path.write_bytes(padded)
+
+
+class InstructionBudgetTests(unittest.TestCase):
+    def test_live_repo_passes_all_checks(self) -> None:
+        proc = _run_verify(REPO_ROOT)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("PASS: proof-loop self-check passed with 0 issues.", proc.stdout)
+
+    def test_skill_byte_budget_boundary_11999_passes_and_12000_exits_one(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ok_root = _copy_repo(Path(tmp) / "ok_11999")
+            _pad_skill_to_exact_bytes(ok_root / "SKILL.md", 11_999)
+            ok_proc = _run_verify(ok_root)
+            self.assertEqual(ok_proc.returncode, 0, ok_proc.stdout + ok_proc.stderr)
+
+            bad_root = _copy_repo(Path(tmp) / "bad_12000")
+            _pad_skill_to_exact_bytes(bad_root / "SKILL.md", 12_000)
+            bad_proc = _run_verify(bad_root)
+            self.assertEqual(bad_proc.returncode, 1, bad_proc.stdout + bad_proc.stderr)
+            self.assertIn("SKILL_OVERSIZE:SKILL.md:12000_bytes", bad_proc.stdout)
+
+    def test_physical_line_length_600_passes_and_601_exits_one(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ok_root = _copy_repo(Path(tmp) / "line_600")
+            ref_ok = ok_root / "references" / "orchestrator.md"
+            ref_ok.write_text(
+                ref_ok.read_text(encoding="utf-8") + "\n" + ("x" * 600) + "\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(_run_verify(ok_root).returncode, 0)
+
+            bad_root = _copy_repo(Path(tmp) / "line_601")
+            ref_bad = bad_root / "references" / "orchestrator.md"
+            ref_bad.write_text(
+                ref_bad.read_text(encoding="utf-8") + "\n" + ("y" * 601) + "\n",
+                encoding="utf-8",
+            )
+            bad_proc = _run_verify(bad_root)
+            self.assertEqual(bad_proc.returncode, 1, bad_proc.stdout + bad_proc.stderr)
+            self.assertIn("LINE_TOO_LONG:references/orchestrator.md:", bad_proc.stdout)
+
+    def test_broken_link_and_broken_anchor_exit_one(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            missing_file_root = _copy_repo(Path(tmp) / "broken_file")
+            skill_a = missing_file_root / "SKILL.md"
+            skill_a.write_text(
+                skill_a.read_text(encoding="utf-8") + "\nSee [missing](references/not-there.md).\n",
+                encoding="utf-8",
+            )
+            proc_a = _run_verify(missing_file_root)
+            self.assertEqual(proc_a.returncode, 1, proc_a.stdout)
+            self.assertIn("BROKEN_LINK:SKILL.md", proc_a.stdout)
+
+            bad_anchor_root = _copy_repo(Path(tmp) / "broken_anchor")
+            yt_doc = bad_anchor_root / "references" / "youtube-creative.md"
+            yt_doc.write_text(
+                yt_doc.read_text(encoding="utf-8") + "\nSee [missing anchor](orchestrator.md#absent-section).\n",
+                encoding="utf-8",
+            )
+            proc_b = _run_verify(bad_anchor_root)
+            self.assertEqual(proc_b.returncode, 1, proc_b.stdout)
+            self.assertIn("BROKEN_ANCHOR:references/youtube-creative.md", proc_b.stdout)
+
+    def test_synthetic_private_identifiers_exit_one(self) -> None:
+        synthetic_cases = {
+            "posix_home": "/".join(("", "home", "alex", "private", "notes.md")),
+            "private_lan": ".".join(("172", "20", "14", "9")),
+            "personal_mail": "alex.dev" + "@" + "internal-studio.io",
+            "ssh_target": "ssh://" + "runner" + "@" + "buildbox.local",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, token in synthetic_cases.items():
+                with self.subTest(case=label):
+                    bad_root = _copy_repo(Path(tmp) / label)
+                    doc = bad_root / "references" / "zoom-out.md"
+                    doc.write_text(
+                        doc.read_text(encoding="utf-8") + f"\nCheck {token} before release.\n",
+                        encoding="utf-8",
+                    )
+                    proc = _run_verify(bad_root)
+                    self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                    self.assertIn("PRIVACY_LEAK:references/zoom-out.md:", proc.stdout)
+
+    def test_harmless_rephrasing_preserving_linked_behavior_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            rephrased_root = _copy_repo(Path(tmp) / "rephrased")
+            orch_doc = rephrased_root / "references" / "orchestrator.md"
+            original = orch_doc.read_text(encoding="utf-8")
+            updated = original.replace(
+                "Verify the exact cut and its packaging separately before approval.",
+                "Check the rendered cut and its publish metadata as two distinct proofs prior to approval.",
+            )
+            self.assertNotEqual(original, updated)
+            orch_doc.write_text(updated, encoding="utf-8")
+
+            yt_doc = rephrased_root / "references" / "youtube-creative.md"
+            yt_orig = yt_doc.read_text(encoding="utf-8")
+            yt_updated = yt_orig.replace(
+                "Verify the exact cut and its packaging separately before approval",
+                "Require independent evidence for the video cut and the publish metadata before approval",
+            )
+            self.assertNotEqual(yt_orig, yt_updated)
+            yt_doc.write_text(yt_updated, encoding="utf-8")
+
+            proc = _run_verify(rephrased_root)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

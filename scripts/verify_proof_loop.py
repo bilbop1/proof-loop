@@ -95,7 +95,12 @@ PRIVACY_HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
     "personal_email": re.compile(
         r"\b[A-Za-z0-9._%+-]+@(?!example\.(?:com|org|net)\b|localhost\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
     ),
+    "ssh_user_uri": re.compile(r"\bssh://[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\b", re.IGNORECASE),
+    "credential_token": re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})\b"),
 }
+
+SKILL_MAX_UTF8_BYTES = 12_000
+MAX_PHYSICAL_LINE_CHARS = 600
 
 LEDGER_MENTION_RE = re.compile(
     r"HUMAN-BLOCKERS\.(?:json|md)|\bledgers?\b",
@@ -120,8 +125,10 @@ NON_GENIE_OWNER_RE = re.compile(
 def iter_repo_files(root: Path) -> list[Path]:
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d != ".git")
+        dirnames[:] = sorted(d for d in dirnames if d not in (".git", "__pycache__"))
         for name in sorted(filenames):
+            if name.endswith(".pyc"):
+                continue
             files.append(Path(dirpath) / name)
     return files
 
@@ -379,10 +386,33 @@ def check_privacy_hygiene(root: Path) -> list[str]:
     return errors
 
 
+def check_instruction_budget(root: Path) -> list[str]:
+    """Enforce SKILL.md < 12,000 UTF-8 pure-ASCII bytes and <= 600 Unicode chars per physical Markdown line."""
+    errors: list[str] = []
+    skill_path = root / "SKILL.md"
+    if skill_path.is_file():
+        skill_bytes = skill_path.read_bytes()
+        if len(skill_bytes) >= SKILL_MAX_UTF8_BYTES:
+            errors.append(f"SKILL_OVERSIZE:SKILL.md:{len(skill_bytes)}_bytes")
+        if any(b > 127 for b in skill_bytes):
+            errors.append("SKILL_NON_ASCII:SKILL.md")
+
+    for doc in iter_repo_files(root):
+        if doc.suffix.lower() != ".md":
+            continue
+        rel = doc.relative_to(root).as_posix()
+        text = doc.read_text(encoding="utf-8")
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            if len(line) > MAX_PHYSICAL_LINE_CHARS:
+                errors.append(f"LINE_TOO_LONG:{rel}:{line_no}:{len(line)}_chars")
+    return errors
+
+
 def run_all_checks(root: Path) -> dict[str, list[str]]:
     return {
         "relative_links": check_relative_links(root),
         "skill_frontmatter": check_skill_frontmatter(root),
+        "instruction_budget": check_instruction_budget(root),
         "beginner_and_routing": check_beginner_and_routing_invariants(root),
         "honest_claims": check_repo_wide_honest_claims(root),
         "genie_readonly_ledger": check_genie_readonly_ledger_contract(root),

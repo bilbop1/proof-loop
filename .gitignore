@@ -9,6 +9,8 @@
 !/library/*.md
 !/scripts/
 !/scripts/*.py
+!/tests/
+!/tests/*.py
 !/skills/
 !/skills/genie/
 !/skills/genie/SKILL.md

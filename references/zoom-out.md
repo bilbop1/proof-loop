@@ -70,7 +70,8 @@ Count real outputs that reached real users against rule tweaks and meta-audits. 
 
 Fast sessions leak. When someone fires 30 to 50 voice or text prompts across a few topics in an afternoon, even a good orchestrator quietly drops 10 to 15 percent of the sub-asks, or calls a fix done while it's still in flight. It never feels like dropping while it's happening.
 
-Every three or four hours, or the second the user asks "did we actually get all of it?", hand an independent read-only agent two things: the real prompt history, and the real state on disk and in the live systems. Not your summary of either. It lists every ask and marks it done, partial, missed or never acknowledged, with the evidence next to each. You bring back a numbered list of everything that isn't done, then fix it. The auditor edits nothing, and the coordinator doesn't get to grade its own work. This matters most after a long spoken braindump, where one breath can hold five separate asks and the last two are the ones that vanish.
+Every three or four hours, or the second the user asks "did we actually get all of it?", hand an independent read-only agent two things: the real prompt history, and the real state on disk and in the live systems. Not your summary of either. It lists every ask and marks it done, partial, missed or never acknowledged, with the evidence next to each.
+You bring back a numbered list of everything that isn't done, then fix it. The auditor edits nothing, and the coordinator doesn't get to grade its own work. This matters most after a long spoken braindump, where one breath can hold five separate asks and the last two are the ones that vanish.
 
 ## Steer or batch
 
@@ -82,7 +83,8 @@ Most users start in a single chat with one model and tight rate limits, typing t
 
 **Auto-adapt silently behind the scenes.** Inspect what tools, models, and sessions actually exist in the current chat automatically instead of asking the user to pick a plan tier. Never launch subagents, parallel sessions, multi-judge panels or background loops unless verified multi-pool headroom and Stage 3 opt-in (or an existing configured multi-project workspace) are present:
 
-- **Single-chat / lean setup (automatic default):** Prefer local scripts (Python or shell) over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and multi-judge panels. Deliver the core habits that cost almost zero extra quota: check readable files before asking questions, invite voice braindumps, check the real output on disk, run one clean sanity or competitor comparison on the piece that actually ships (instead of shipping an unchecked v1), and teach one concrete craft upgrade inside their actual work, never abstract lecturing or talking down to them.
+- **Single-chat / lean setup (automatic default):** Prefer local scripts (Python or shell) over model tokens for searching, counting and checking files. Skip multi-agent swarms, periodic drop-check loops and multi-judge panels.
+  - Deliver the core habits that cost almost zero extra quota: check readable files before asking questions, invite voice braindumps, check the real output on disk, run one clean sanity or competitor comparison on the piece that actually ships (instead of shipping an unchecked v1), and teach one concrete craft upgrade inside their actual work, never abstract lecturing or talking down to them.
 - **Multi-pool / high-headroom setup (Stage 3 opt-in or pre-configured workspace):** Run full parallel project sessions, multi-model both-order blind panels, live headroom routing across pools, and periodic drift checks.
 
 ## Spread the work across pools
@@ -98,7 +100,8 @@ Save the scarce pool for work that needs it. Set the model and effort on every c
 
 ## Teach the skill in public (zero-drift parity)
 
-The point of a public playbook is that anyone pointing their system at it gets the same guards you actually run—if your local setup fixes a failure mode and the playbook lags behind, every other user hits the same bug. Whenever a generalizable orchestration fix or operational guard ships locally, distill it into the public skill in the same pass and back it with an automated parity and leak test. Before you push, scan the entire tree for personal names, private repos, machine names, local paths, IPs, thread IDs, account handles, and internal model codenames—zero hits, with a negative control proving a synthetic leak fails the check. Whatever leaves the machine stays gone, so keep the private pattern list outside the public repo.
+The point of a public playbook is that anyone pointing their system at it gets the same guards you actually run—if your local setup fixes a failure mode and the playbook lags behind, every other user hits the same bug. Whenever a generalizable orchestration fix or operational guard ships locally, distill it into the public skill in the same pass and back it with an automated parity and leak test.
+Reject oversized instructions and private details at the source. Before you push, scan the entire tree for personal names, private repos, machine names, local paths, IPs, thread IDs, account handles, and internal model codenames—zero hits, with a negative control proving a synthetic leak fails the check. Whatever leaves the machine stays gone, so keep the private pattern list outside the public repo.
 
 ## Keep installed skills fresh without clobbering custom rules
 
