@@ -89,13 +89,19 @@ Skip heavy orchestration frameworks. Three small graph primitives prevent most w
 
 Whenever the owner reports a rejection, completion, partial update, or correction in any surface (chat, review/edit UI, project thread, or blocker board)—or when an agent starts rebuilding or falsifies an artifact—propagate that verified state symmetrically across all surfaces (review UI card shading/hash-pinned rejection, blocker ledger/frontier, and owning lead thread) in the same pass so no stale-green "Ready" ghost ever lingers until explicitly changed by the owner or verified system evidence (such as a new artifact SHA-256 passing QA). Keep hash-pinned rejected cuts shaded/locked forever so old bad cuts can never re-enter "Ready" or upload accidentally.
 
+## Upload-ready-only desk gate (zero half-baked drops) & approve = auto-draft (non-public)
+
+Never surface an episode, Short, or post into the owner's approval queue until **100%** of its required upload package is complete, verified, and **competition-led + blind-council-argued** (`verifier != writer`): final media (no placeholder/guide voice), title, full description/chapters, tags, bespoke high-craft thumbnail (`0` code-drawn vibeslop), category/audience flags, clear music/rights license, exact caption + required first comment (for social posts), and recorded blind-council verdict. Anything missing even one item stays hidden in a quiet `Still cooking` zone with the exact missing checklist -- and the publisher refuses it.
+
+Once an item passes the upload-ready gate and the owner clicks Approve (after any brief undo window), automatically draft it to its connected platform (`Private` / `DRAFT` / inbox) with the full API-supported payload (media, title, description, tags, custom thumbnail, metadata); never auto-publish `Public` live without explicit owner approval / arming.
+
 ## Multimodal QA & deterministic verdict parsing (`verifier != writer`)
 
 Two failure modes slip past naive video and audio blind tests: a multimodal judge can hallucinate "punchy" sound from exciting frames even when the audio track buried the impact below surrounding program RMS, and a producing agent can average its way past a failed dimension, a `1-1` order-biased split, or a silently downgraded judging proxy (`1080p60 -> 720p30` or `loudnorm` crushing a peak).
 
-- **Event-anchored `$0` gates across every major beat (not just scene 1):** Global file averages (`-14 LUFS`, silence floors, whole-clip retention scores) hide weak individual scenes, drops, or hooks. Run `$0` event-anchored physics checks at the opening payoff and across every major beat (action impact, music drop, tutorial hook or voice-to-music ratio) for rising pre-payoff buildup, prominence above surrounding program RMS, spectral transient punch (calibrated with positive real hits plus negative muted/shifted controls), and continuous on-screen visual payoff framing.
+- **Event-anchored `$0` gates across every major beat (not just scene 1):** Global file averages (`-14 LUFS`, silence floors, whole-clip retention scores) hide weak individual scenes, drops, or hooks. Run `$0` event-anchored physics checks at the opening payoff and across every major beat (action impact, music drop, tutorial hook or voice-to-music ratio) for rising pre-payoff buildup, prominence above surrounding program RMS, spectral transient punch (calibrated with positive real hits plus negative muted/shifted controls), and continuous on-screen visual payoff framing. Auto-run a real-media muted-contact + `+/-500 ms` shift falsifier on every event-anchored audio gate (zeroing `[contact - 100 ms, contact + 250 ms]` MUST flip `PASS -> FAIL`) and mark visual contact frames blind to the writer's predicted timestamp.
 - **Same-picture acoustic discrimination calibration:** Whole-video hit-vs-flop calibration alone never proves a multimodal judge actually hears audio. Run a paired same-picture perturbation control—identical video paired with intact original audio versus muted-payoff, ambient-only, or delayed-payoff audio in both orders—and disqualify any judge that fails to pick the intact audio in both orders.
-- **Deterministic verdict parsing & judged-copy receipts (`verifier != writer`):** Never let the producing/writing agent self-certify or average a blind showdown verdict in prose. Archive exact file hashes, `ffprobe` resolution/fps/bitrate, delivered audio measurements, model identity, and raw structured ballots of the *actual* encoded files fed to judges, re-run Layer-1 checks on that judged copy, and require a deterministic script to parse ballots and fail closed on any `1-1` order split, any failed veto dimension (buildup, payoff visibility, payoff audio), any missing same-picture perturbation calibration, or any encoded-copy drift (`ffprobe` mismatch vs master). Full ladder: [youtube-creative.md](youtube-creative.md).
+- **Deterministic verdict parsing & judged-copy receipts (`verifier != writer`):** Never let the producing/writing agent self-certify or average a blind showdown verdict in prose. Archive exact file hashes, `ffprobe` resolution/fps/bitrate, delivered audio measurements, model identity, and raw structured ballots of the *actual* encoded files fed to judges, re-run Layer-1 checks on that judged copy, and require a deterministic script to parse ballots and fail closed on any `1-1` order split, any failed veto dimension (buildup, payoff visibility, payoff audio), any missing same-picture perturbation calibration, or any encoded-copy drift (`ffprobe` mismatch vs master). Verdict parsers must fail closed on missing/empty/malformed packets, enforce strict `bool` (reject `"false"`), reject `NaN`/`Inf`, reject identical media as both entrants, verify non-empty distinct canonical writer/verifier IDs, and have a live production caller (never dead code); keep a tiny append-only golden-baseline regression checkpoint file across commits/cuts (never rely solely on locked-file hashes; never silently lower runtime/quality thresholds). Full ladder: [youtube-creative.md](youtube-creative.md).
 
 ## The note that survives a reset
 
@@ -165,12 +171,32 @@ P0-Only Finalization Lock where only viewer-breaking P0s block release and
 P1/P2 polish defers to the next episode.
 Multimodal QA & Deterministic Verdict Parsing (verifier != writer): run $0
 event-anchored physics gates across the opening and every major beat (never
-relying on global -14 LUFS averages alone), calibrate judges on paired
-same-picture audio perturbations in both orders, re-verify ffprobe and Layer-1
-gates on the exact encoded judging copy, and parse raw structured ballots with
-a deterministic script that fails closed on 1-1 splits, vetoed dimensions
-(buildup, payoff visibility, payoff audio), missing audio calibration, or
-encoded-copy drift — never let the writer self-certify in prose.
+relying on global -14 LUFS averages alone), auto-run a real-media
+muted-contact + +/-500 ms shift falsifier on every event-anchored audio gate
+(zeroing [contact - 100 ms, contact + 250 ms] MUST flip PASS -> FAIL), mark
+visual contact frames blind to the writer's predicted timestamp, calibrate
+judges on paired same-picture audio perturbations in both orders, re-verify
+ffprobe and Layer-1 gates on the exact encoded judging copy, keep a tiny
+append-only golden-baseline regression checkpoint file across commits/cuts
+(never relying solely on locked-file hashes or silently lowering thresholds),
+and parse raw structured ballots with a live-called deterministic script that
+fails closed on 1-1 splits, vetoed dimensions (buildup, payoff visibility,
+payoff audio), missing audio calibration, encoded-copy drift,
+missing/empty/malformed packets, non-strict bool ("false"), NaN/Inf, identical
+media entrants, or non-distinct writer/verifier IDs -- never let the writer
+self-certify in prose.
+Upload-Ready-Only Desk Gate & Approve = Auto-Draft (Non-Public): never surface
+an episode, Short, or post into my approval queue until 100% of its required
+upload package is complete, verified, and competition-led +
+blind-council-argued (verifier != writer: final media without placeholder/guide
+voice, title, description/chapters, tags, bespoke high-craft thumbnail with 0
+code-drawn vibeslop, category/audience flags, clear music/rights license, exact
+caption + required first comment for social posts, and recorded blind-council
+verdict); keep incomplete items in Still cooking with the exact missing
+checklist (publisher refuses them), and on Approve (after any brief undo
+window) auto-draft non-publicly (Private / DRAFT / inbox) with the full
+API-supported payload -- never auto-publish Public live without explicit
+approval / arming.
 Symmetrical Live State Sync ("Say It Once Anywhere -> Live Everywhere"):
 whenever I report a rejection, completion, partial update, or correction in any
 surface (chat, review/edit UI, project thread, or blocker board) — or when an
