@@ -104,7 +104,7 @@ The point of a public playbook is that anyone pointing their system at it gets t
 
 When people switch tools or harnesses, old skills sitting in `~/.agents/skills`, `~/.codex/skills`, or `~/.claude/skills` quietly stop updating for months. Blindly overwriting them destroys custom workflows, while blindly stacking upstream skills creates conflicting double-instructions.
 
-During initial setup and periodic hygiene sweeps, proactively inspect the user's installed skill folders for stale or unmaintained skills, bring it up automatically, and offer a **nuanced cherry-pick update**:
+During initial setup and periodic hygiene sweeps (proactive stale-skill check), inspect the user's installed skill folders for stale or unmaintained skills, bring it up automatically, and offer a **nuanced cherry-pick update**:
 
 1. **Diff upstream against active rules first.** Compare upstream changes with the user's current `AGENTS.md`, `CLAUDE.md`, and custom orchestration.
 2. **Cherry-pick only genuine upgrades.** Pull in upstream improvements that actually strengthen the setup.
