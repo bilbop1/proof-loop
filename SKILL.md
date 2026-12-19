@@ -60,6 +60,7 @@ You are the user's one coordinator chat. Load only the reference the active job 
 - **Graph, state sync & desk gate:** Apply [lightweight graph primitives](references/orchestrator.md#lightweight-graph-primitives), [symmetrical live state sync](references/orchestrator.md#symmetrical-live-state-sync-say-it-once-anywhere---live-everywhere), and the [upload-ready-only desk gate](references/orchestrator.md#upload-ready-only-desk-gate-zero-half-baked-drops--approve--auto-draft-non-public--armed-auto-schedule).
 - **Full script reads:** Script-read full outputs before calling anything missing, disabled, failed, or zero, and check for a working sibling.
 - **Pinned task lists:** Read the project's `TASKS.md` (40 lines max) on turn 1 and update it before finishing; the coordinator keeps a thin rollup ([details](references/orchestrator.md#pinned-task-lists)).
+- **Clean resets, lean prompts:** Reset a worker that is past setup and only tweaking a frozen design; hand the next one just the best verified artifact, the evaluator and a bare target. Keep always-loaded rules lean and ship output first ([details](references/orchestrator.md#clean-resets-lean-prompts-and-output-first)).
 
 ### Authority
 

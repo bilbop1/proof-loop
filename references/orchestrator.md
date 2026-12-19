@@ -124,6 +124,24 @@ Skip heavy orchestration frameworks. Three small graph primitives prevent most w
 2. **`requires`/`unlocks` frontier ranking:** Give items in `HUMAN-BLOCKERS.json` explicit `requires` and `unlocks` edges, keep unmet prerequisites queued behind the blocker that unlocks them, and surface `n <= 5` ready cards ranked by downstream unlocks, priority, and effort.
 3. **Hard loop caps + P0-Only Finalization Lock:** Restart from clean inputs after one failed retry and flag unexplained growth. Enforce max 3 retries before pivot, and once a release or episode enters finalization, only viewer-breaking P0s block release while P1/P2 polish defers to the next episode.
 
+## Clean resets, lean prompts and output first
+
+Long single sessions lock in early. A worker finds most of its real gains near the start, then spends the rest of the thread polishing a dead end. A timer does not catch that, and a longer chat makes it worse.
+
+- **Two-gate plateau referee.** At each milestone ask two questions. Is the worker past orientation and setup? Is it repeating local tweaks on a frozen architecture, meaning no structural change and either two or more stalled rounds or a plateau score of 80 or more out of 100? Reset only when both are true.
+  - Leave a worker alone while it is still setting up, and never cut off a real architectural rewrite. Bad or missing input decides nothing: it must not wave a stuck loop on, and it must not stop live work.
+- **Clean-artifact relay.** After a reset the fresh worker inherits only the best verified artifact (a reference plus its hash), the objective evaluator command, a bare numeric or pass/fail stretch target, and an isolated clean workspace. No prose summaries, failed-attempt logs or scratch scripts cross the reset, and no chat history.
+  - The old worker's account of why it got stuck is what gets the next one stuck. Check the handoff with a script that allows those four fields and fails closed on anything else, and hash the artifact again so a later tweak cannot ride along.
+- **Prove the check bites.** Feed it a handoff with a summary attached, a log passed off as the artifact, and a flag sent as the text `"true"`. Each one must fail.
+- **Prompt-cache hygiene.** The root `AGENTS.md` / `CLAUDE.md` is sent again on every turn. Keep it lean and stable: about 4 KB for the root file and about 6 KB for a job prompt. Constants, the hard perimeter and pointers go first. Workflows live in skills and reference files.
+  - Dates, counts and live status go last or in files read on demand, so the cached start of the prompt survives between turns. Measure the file in your health check: warn above the target, and fail only when it grows past a ceiling set above today's size.
+- **80/20 output first.** When finished work is waiting to ship, about 80% of effort goes to output the audience or customer sees and 20% to the harness. Freeze new dashboards, tooling and harness upgrades while a live revenue lane waits, unless a live shipping bug blocks it.
+  - Cap the active lanes (three is plenty) and mark the rest parked, so a parked project cannot quietly take a working slot.
+- **Closed-loop real-world telemetry.** A blind win is a prediction, not a result. After each release, feed the real-world numbers back into the next eval cycle: retention, click-through, reach, shares, sales. Rank the rival and your own previous best again by what was measured.
+  - When a blind winner underperforms live, treat the judges as miscalibrated and fix that before the next batch.
+
+The reset pattern follows [nanoclimb](https://github.com/paradigmxyz/nanoclimb), an open-source runner from Paradigm. Its README reports the trial results behind it. Those are that project's numbers and were not re-run here.
+
 ## Symmetrical live state sync ("Say It Once Anywhere -> Live Everywhere")
 
 Whenever the owner reports a rejection, completion, partial update, or correction in any surface (chat, review/edit UI, project thread, or blocker board) -- or when an agent starts rebuilding or falsifies an artifact -- propagate that verified state symmetrically across all surfaces (review UI card shading/hash-pinned rejection, blocker ledger/frontier, and owning lead thread) in the same pass.
