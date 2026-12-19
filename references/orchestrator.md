@@ -85,6 +85,17 @@ Immediately dispatch a read-only portal reader on the machine holding the signed
 
 **Primary Signed-In Browser for Authenticated Work (Never Preview Sandboxes):** Always use the owner's primary signed-in desktop browser rather than an isolated/signed-out preview sandbox for authenticated account or portal tasks (channel dashboards, licensing portals, social pages, payouts, or portal read-throughs), working in background tabs without stealing focus, restarting the browser, or touching existing tabs; reserve preview sandboxes for local dev UI checks (`localhost` / `127.0.0.1`) when no signed-in browser session is needed.
 
+## Overnight: keep going until the owner wakes
+
+*(Stage 3 only, when the owner signs off for sleep with work still open.)*
+
+- **Never stall on routine local work.** Run every authorized local improvement, build, audit, verification and owned-repo push in bounded waves until the owner wakes and interrupts. Silence means keep going. Make routine local calls yourself and log each one for the morning. Never park a wave on a permission the owner would obviously grant.
+  - The hard perimeter stays locked all night: spending, unapproved public publishing or sending, account changes, third-party repos and external PRs, public internet exposure. Queue a real perimeter ask for the morning and keep everything else moving.
+- **Session-window reset continuation.** When a healthy pool hits its short rolling session window (often a few hours) while weekly headroom is still healthy, read the exact reset timestamp, leave in-progress artifacts intact on disk and shift what can move to other healthy pools.
+  - Arm a single one-shot wake-up just after the reset that resumes the interrupted threads from their saved state, and confirm no duplicate exists. Never end the night early at a session cap. A drained weekly pool is a stop for that pool, never a reset to wait out.
+- **Out-of-tree service restarts and honest status.** Launch or restart long-lived local web servers and supervisors detached from every worker process tree (the OS scheduler or service manager, Normal priority, no window) so a finished child worker never kills the live app.
+  - After each restart verify live HTTP 200 on the real URL. Report the app as down until that check passes. A process ID, a log line or a launch command is not proof.
+
 ## Lightweight graph primitives
 
 Skip heavy orchestration frameworks. Three small graph primitives prevent most wasted work:
