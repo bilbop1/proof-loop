@@ -3,7 +3,12 @@
 
 Validates:
 1. All internal relative Markdown links and heading anchors resolve.
-2. SKILL.md (and bundled skills) have valid YAML frontmatter (name, description).
+2. SKILL.md and every bundled skills/*/SKILL.md have valid YAML frontmatter (name,
+   description). Bundled skills are also pure ASCII, small, named after their folder,
+   led by a quoted trigger phrase, never slash-locked (no disable-model-invocation),
+   and keep their workflow contracts. README.md teaches every stackable command in
+   one "one window" table, SKILL.md routes each one, and no public surface tells the
+   user to skip Genie or hop between threads by hand.
 3. Beginner front door (START-HERE.md, README.md, SKILL.md) enforces narrow starter
    authority (rejecting unprompted push/commit/delete wording), explicit opt-in
    widening, zero agent-ops jargon, explicit Stage 1 precedence over configured
@@ -100,7 +105,123 @@ PRIVACY_HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 SKILL_MAX_UTF8_BYTES = 12_000
+BUNDLED_SKILL_MAX_UTF8_BYTES = 8_000
 MAX_PHYSICAL_LINE_CHARS = 600
+
+REQUIRED_BUNDLED_SKILLS: tuple[str, ...] = ("catch-up", "full-stop", "genie")
+STACKABLE_COMMANDS: tuple[str, ...] = (
+    "catch up",
+    "full stop",
+    "blind test",
+    "coldwater",
+    "Genie",
+    "Genie blockers",
+    "good night",
+)
+QUOTED_TRIGGER_RE = re.compile(r"\"[^\"\n]{2,}\"")
+
+ONE_WINDOW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "one_window_heading": re.compile(r"^###\s+One\s+window,\s+zero\s+thread-dancing\s*$", re.IGNORECASE | re.MULTILINE),
+    "user_stays_in_one_chat": re.compile(r"The\s+user\s+stays\s+in\s+one\s+chat", re.IGNORECASE),
+    "every_command_from_one_chat": re.compile(r"Every\s+command\s+works\s+from\s+the\s+one\s+chat", re.IGNORECASE),
+    "route_check_answer_here": re.compile(r"Route,\s+check,\s+answer\s+here", re.IGNORECASE),
+    "settle_and_cancel_schedules": re.compile(r"Settle\s+dead\s+threads\s+and\s+cancel\s+their\s+schedules", re.IGNORECASE),
+    "genie_stays_read_only": re.compile(r"`Genie`\s+stays\s+read-only", re.IGNORECASE),
+    "thin_rules_file": re.compile(r"Keep\s+`AGENTS\.md`\s*/\s*`CLAUDE\.md`\s+thin", re.IGNORECASE),
+}
+ONE_WINDOW_SKILL_ROUTE_RE = re.compile(
+    r"\*\*One\s+window:\*\*\s+the\s+user\s+stays\s+in\s+one\s+chat\s+and\s+never\s+hops\s+threads", re.IGNORECASE
+)
+
+README_COMMAND_GUIDE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "one_window_heading": re.compile(
+        r"^##\s+One\s+window,\s+zero\s+thread-dancing\s+\(how\s+to\s+rub\s+the\s+Genie\)\s*$",
+        re.IGNORECASE | re.MULTILINE,
+    ),
+    "cheat_sheet_columns": re.compile(r"^\|\s*Say\s*\|\s*What\s+happens\s*\|\s*Best\s+for\s*\|", re.IGNORECASE | re.MULTILINE),
+    "stacking_example": re.compile(r"catch\s+up,\s+then\s+full\s+stop", re.IGNORECASE),
+    "one_chat_promise": re.compile(r"You\s+stay\s+in\s+one\s+chat", re.IGNORECASE),
+    "single_project_runs_here": re.compile(r"\*\*One\s+project\s+\(Stage\s+1\s+or\s+2\)\.\*\*", re.IGNORECASE),
+    "many_projects_one_genie_chat": re.compile(r"\*\*Many\s+projects\s+\(Stage\s+3\)\.\*\*\s+Say\s+it\s+in\s+your\s+one\s+Genie\s+chat", re.IGNORECASE),
+    "project_scoped_command_example": re.compile(r"`catch\s+up\s+the\s+\w+`", re.IGNORECASE),
+    "never_open_another_tab": re.compile(r"You\s+never\s+open\s+another\s+tab", re.IGNORECASE),
+    "genie_is_read_only": re.compile(r"`Genie`\s+and\s+`Genie\s+blockers`\s+only\s+look", re.IGNORECASE),
+    "tstack_credit": re.compile(r"\]\(https://github\.com/t3dotgg/tstack\)"),
+    "one_step_past_thread_hopping": re.compile(r"Proof\s+Loop\s+goes\s+one\s+step\s+further", re.IGNORECASE),
+    "blind_checks_run_by_default": re.compile(r"\*\*Quality\s+checks\s+run\s+by\s+default\.\*\*\s+You\s+never\s+have\s+to\s+remember\s+to\s+ask", re.IGNORECASE),
+    "blind_test_is_optional_override": re.compile(r"`blind\s+test`\s+is\s+only\s+there\s+for\s+when\s+you\s+want\s+to\s+pit\s+two\s+specific\s+options", re.IGNORECASE),
+    "pinned_task_lists": re.compile(r"pins\s+a\s+tiny\s+`TASKS\.md`", re.IGNORECASE),
+}
+
+SKILL_DEFAULT_BEHAVIOR_PATTERNS: dict[str, re.Pattern[str]] = {
+    "blind_proof_runs_automatically": re.compile(r"\*\*Runs\s+automatically\s+by\s+default:\*\*\s+before\s+any\s+creative\s+or\s+shippable\s+result", re.IGNORECASE),
+    "blind_test_is_override_only": re.compile(r"`\"blind\s+test\"`\s+is\s+only\s+an\s+on-demand\s+override", re.IGNORECASE),
+    "previous_best_included": re.compile(r"previous\s+best", re.IGNORECASE),
+    "pinned_task_lists": re.compile(r"Read\s+the\s+project's\s+`TASKS\.md`\s+\(40\s+lines\s+max\)\s+on\s+turn\s+1", re.IGNORECASE),
+}
+
+PINNED_TASK_LIST_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "heading": re.compile(r"^##\s+Pinned\s+task\s+lists\s*$", re.IGNORECASE | re.MULTILINE),
+    "project_list_40_lines": re.compile(r"Every\s+active\s+project\s+pins\s+a\s+`TASKS\.md`\s+of\s+40\s+lines\s+or\s+fewer", re.IGNORECASE),
+    "four_sections": re.compile(r"`Now`,\s+`Next`,\s+`Waiting\s+on\s+Owner`,\s+`Recently\s+Done`"),
+    "read_turn_1_update_before_finishing": re.compile(r"reads\s+it\s+on\s+turn\s+1\s+and\s+updates\s+it\s+before\s+finishing", re.IGNORECASE),
+    "coordinator_rollup": re.compile(r"The\s+coordinator\s+keeps\s+a\s+thin\s+rollup\s+`TASKS\.md`", re.IGNORECASE),
+    "freshness_check_48h": re.compile(r"more\s+than\s+48\s+hours", re.IGNORECASE),
+    "dead_thread_pointer": re.compile(r"thread\s+that\s+was\s+settled\s+or\s+archived", re.IGNORECASE),
+}
+
+# One window: no public surface may tell the user to skip Genie or hop between threads by hand.
+ONE_WINDOW_SURFACES: tuple[str, ...] = ("README.md", "START-HERE.md", "SKILL.md", "references/orchestrator.md")
+THREAD_HOPPING_ADVICE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "skip_genie": re.compile(r"\bskip(?:ping)?\s+(?:the\s+)?Genie\b", re.IGNORECASE),
+    "skip_it_table_cell": re.compile(r"\|\s*Skip\s+it\s*\|", re.IGNORECASE),
+    "direct_thread_versus": re.compile(r"\bDirect\s+thread\s+vs\b", re.IGNORECASE),
+    "open_that_thread": re.compile(r"\bopen\s+(?:that|the|each)\s+(?:project's\s+|old\s+|owning\s+)?thread\s+and\s+(?:say|type)\b", re.IGNORECASE),
+    "work_in_the_project_thread": re.compile(
+        r"\b(?:work|talk)\s+(?:directly\s+)?(?:in|inside)\s+(?:that|the)\s+project's\s+(?:own\s+)?thread\b", re.IGNORECASE
+    ),
+    "go_do_it_in_that_thread": re.compile(r"\bgo\s+do\s+the\s+work\s+in\s+that\s+thread\b", re.IGNORECASE),
+}
+ONE_WINDOW_SKILL_CONTRACT = re.compile(r"Never\s+send\s+the\s+user\s+to\s+another\s+thread", re.IGNORECASE)
+
+BUNDLED_SKILL_CONTRACTS: dict[str, dict[str, re.Pattern[str]]] = {
+    "catch-up": {
+        "runs_from_one_coordinator_chat": re.compile(r"From\s+one\s+coordinator\s+chat", re.IGNORECASE),
+        "project_scoped_trigger": re.compile(r"\"catch\s+up\s+<project>\"", re.IGNORECASE),
+        "sweeps_quiet_threads": re.compile(r"sweep\s+every\s+thread\s+gone\s+quiet", re.IGNORECASE),
+        "never_sends_user_away": ONE_WINDOW_SKILL_CONTRACT,
+        "drop_path": re.compile(r"^##\s+2A\.\s+DROP\b", re.MULTILINE),
+        "continue_path": re.compile(r"^##\s+2B\.\s+CONTINUE\b", re.MULTILINE),
+        "live_state_first": re.compile(r"Never\s+answer\s+from\s+chat\s+memory", re.IGNORECASE),
+        "non_code_work": re.compile(r"non-code\s+work", re.IGNORECASE),
+        "cancel_stale_schedules": re.compile(r"Cancel\s+stale\s+schedules", re.IGNORECASE),
+        "cleanup_by_handle_only": re.compile(r"by\s+recorded\s+handle", re.IGNORECASE),
+        "drift_in_meaning": re.compile(r"drift\s+in\s+meaning", re.IGNORECASE),
+        "force_with_lease": re.compile(r"--force-with-lease"),
+        "range_diff": re.compile(r"git\s+range-diff"),
+        "starter_asks_first": re.compile(r"Ask\s+plainly\s+before", re.IGNORECASE),
+        "never_touch_others_pr": re.compile(r"never\s+close\s+someone\s+else's\s+PR", re.IGNORECASE),
+        "bullet_what_this_is": re.compile(r"\*\*What\s+this\s+is:\*\*"),
+        "bullet_where_its_at": re.compile(r"\*\*Where\s+it's\s+at:\*\*"),
+        "bullet_whats_left": re.compile(r"\*\*What's\s+left:\*\*"),
+        "bullet_next_step": re.compile(r"\*\*Next\s+step:\*\*"),
+    },
+    "full-stop": {
+        "runs_from_one_coordinator_chat": re.compile(r"From\s+one\s+coordinator\s+chat", re.IGNORECASE),
+        "project_scoped_trigger": re.compile(r"\"full\s+stop\s+<project>\"", re.IGNORECASE),
+        "never_sends_user_away": ONE_WINDOW_SKILL_CONTRACT,
+        "never_merge": re.compile(r"Never\s+merge", re.IGNORECASE),
+        "never_publish_or_spend": re.compile(r"Never\s+publish\s+publicly,\s+send,\s+post,\s+spend\s+money", re.IGNORECASE),
+        "starter_asks_first": re.compile(r"ask\s+plainly\s+before", re.IGNORECASE),
+        "negative_control": re.compile(r"negative\s+control", re.IGNORECASE),
+        "independent_review": re.compile(r"did\s+not\s+build\s+it", re.IGNORECASE),
+        "blind_test_without_being_asked": re.compile(r"`blind\s+test`\s+without\s+being\s+asked", re.IGNORECASE),
+        "anti_scope_creep": re.compile(r"Prefer\s+deleting\s+or\s+narrowing\s+code\s+over\s+adding\s+helpers", re.IGNORECASE),
+        "round_limit_is_not_approval": re.compile(r"round\s+limit\s+is\s+not\s+approval", re.IGNORECASE),
+        "wip_lock_on_pushback": re.compile(r"`WIP:`"),
+        "non_public_draft": re.compile(r"non-public\s+draft|private\s+draft", re.IGNORECASE),
+    },
+}
 
 LEDGER_MENTION_RE = re.compile(
     r"HUMAN-BLOCKERS\.(?:json|md)|\bledgers?\b",
@@ -190,12 +311,22 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     return None
 
 
+def bundled_skill_dirs(root: Path) -> list[Path]:
+    """Every directory directly under skills/ is one bundled on-demand skill."""
+    skills_root = root / "skills"
+    if not skills_root.is_dir():
+        return []
+    return sorted(p for p in skills_root.iterdir() if p.is_dir() and p.name != "__pycache__")
+
+
+def _is_truthy_flag(value: str) -> bool:
+    return value.strip().strip("\"'").lower() in {"true", "yes", "on", "1"}
+
+
 def check_skill_frontmatter(root: Path) -> list[str]:
     errors: list[str] = []
     skill_paths = [root / "SKILL.md"]
-    genie_skill = root / "skills" / "genie" / "SKILL.md"
-    if genie_skill.is_file():
-        skill_paths.append(genie_skill)
+    skill_paths.extend(skill_dir / "SKILL.md" for skill_dir in bundled_skill_dirs(root))
 
     for skill_path in skill_paths:
         rel = skill_path.relative_to(root).as_posix()
@@ -209,6 +340,100 @@ def check_skill_frontmatter(root: Path) -> list[str]:
         for key in ("name", "description"):
             if not fm.get(key):
                 errors.append(f"MISSING_FRONTMATTER_FIELD:{rel}:{key}")
+    return errors
+
+
+def check_bundled_skills(root: Path) -> list[str]:
+    """Bundled skills stay small, pure ASCII, trigger-led, and stackable (never slash-locked)."""
+    errors: list[str] = []
+    for required in REQUIRED_BUNDLED_SKILLS:
+        if not (root / "skills" / required / "SKILL.md").is_file():
+            errors.append(f"MISSING_BUNDLED_SKILL:skills/{required}/SKILL.md")
+
+    for skill_dir in bundled_skill_dirs(root):
+        skill_path = skill_dir / "SKILL.md"
+        rel = skill_path.relative_to(root).as_posix()
+        if not skill_path.is_file():
+            continue  # reported by check_skill_frontmatter
+        raw = skill_path.read_bytes()
+        if any(b > 127 for b in raw):
+            errors.append(f"BUNDLED_SKILL_NON_ASCII:{rel}")
+        if len(raw) >= BUNDLED_SKILL_MAX_UTF8_BYTES:
+            errors.append(f"BUNDLED_SKILL_OVERSIZE:{rel}:{len(raw)}_bytes")
+        text = raw.decode("utf-8", errors="replace")
+        fm = parse_frontmatter(text)
+        if fm is None:
+            continue  # reported by check_skill_frontmatter
+        if fm.get("name") and fm["name"] != skill_dir.name:
+            errors.append(f"SKILL_NAME_MISMATCH:{rel}:{fm['name']}")
+        if _is_truthy_flag(fm.get("disable-model-invocation", "")):
+            errors.append(f"SLASH_LOCKED_SKILL:{rel}")
+        if fm.get("description") and not QUOTED_TRIGGER_RE.search(fm["description"]):
+            errors.append(f"MISSING_TRIGGER_PHRASE:{rel}")
+        for contract_name, pattern in BUNDLED_SKILL_CONTRACTS.get(skill_dir.name, {}).items():
+            if not pattern.search(text):
+                errors.append(f"MISSING_SKILL_CONTRACT:{rel}:{contract_name}")
+    return errors
+
+
+def check_command_guide(root: Path) -> list[str]:
+    """README teaches every stackable command fast, and SKILL.md routes each one."""
+    errors: list[str] = []
+    readme = root / "README.md"
+    skill = root / "SKILL.md"
+    if not readme.is_file() or not skill.is_file():
+        return errors  # reported by check_beginner_and_routing_invariants
+    readme_text = readme.read_text(encoding="utf-8")
+    skill_text = skill.read_text(encoding="utf-8")
+
+    for name, pattern in README_COMMAND_GUIDE_PATTERNS.items():
+        if not pattern.search(readme_text):
+            errors.append(f"MISSING_COMMAND_GUIDE:README.md:{name}")
+    for command in STACKABLE_COMMANDS:
+        row = re.compile(rf"^\|\s*`{re.escape(command)}`\s*\|", re.MULTILINE)
+        if not row.search(readme_text):
+            errors.append(f"MISSING_COMMAND_GUIDE:README.md:row:{command}")
+        if f'"{command}"' not in skill_text:
+            errors.append(f"MISSING_COMMAND_ROUTE:SKILL.md:{command}")
+    for required in REQUIRED_BUNDLED_SKILLS:
+        link = f"](skills/{required}/SKILL.md)"
+        for label, text in (("README.md", readme_text), ("SKILL.md", skill_text)):
+            if link not in text:
+                errors.append(f"MISSING_BUNDLED_SKILL_LINK:{label}:{required}")
+    for name, pattern in SKILL_DEFAULT_BEHAVIOR_PATTERNS.items():
+        if not pattern.search(skill_text):
+            errors.append(f"MISSING_DEFAULT_BEHAVIOR:SKILL.md:{name}")
+    orch_ref = root / "references" / "orchestrator.md"
+    if orch_ref.is_file():
+        ref_text = orch_ref.read_text(encoding="utf-8")
+        for name, pattern in PINNED_TASK_LIST_REFERENCE_PATTERNS.items():
+            if not pattern.search(ref_text):
+                errors.append(f"MISSING_PINNED_TASK_LIST_RULE:references/orchestrator.md:{name}")
+    return errors
+
+
+def check_one_window(root: Path) -> list[str]:
+    """Every command works from one chat: reject advice to skip Genie or hop between threads by hand."""
+    errors: list[str] = []
+    surfaces = [root / rel for rel in ONE_WINDOW_SURFACES]
+    surfaces.extend(skill_dir / "SKILL.md" for skill_dir in bundled_skill_dirs(root))
+    for path in surfaces:
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        for name, pattern in THREAD_HOPPING_ADVICE_PATTERNS.items():
+            for match in pattern.finditer(text):
+                errors.append(f"THREAD_HOPPING_ADVICE:{rel}:{name}:{match.group(0)}")
+    orch_ref = root / "references" / "orchestrator.md"
+    if orch_ref.is_file():
+        ref_text = orch_ref.read_text(encoding="utf-8")
+        for name, pattern in ONE_WINDOW_REFERENCE_PATTERNS.items():
+            if not pattern.search(ref_text):
+                errors.append(f"MISSING_ONE_WINDOW_RULE:references/orchestrator.md:{name}")
+    skill = root / "SKILL.md"
+    if skill.is_file() and not ONE_WINDOW_SKILL_ROUTE_RE.search(skill.read_text(encoding="utf-8")):
+        errors.append("MISSING_ONE_WINDOW_RULE:SKILL.md:one_window_route")
     return errors
 
 
@@ -412,6 +637,9 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
     return {
         "relative_links": check_relative_links(root),
         "skill_frontmatter": check_skill_frontmatter(root),
+        "bundled_skills": check_bundled_skills(root),
+        "command_guide": check_command_guide(root),
+        "one_window": check_one_window(root),
         "instruction_budget": check_instruction_budget(root),
         "beginner_and_routing": check_beginner_and_routing_invariants(root),
         "honest_claims": check_repo_wide_honest_claims(root),
@@ -441,6 +669,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{status}] {check_name} ({len(errors)} issues)")
         for err in errors:
             print(f"  - {err}")
+    print(f"BUNDLED_SKILLS: {len(bundled_skill_dirs(root))}")
+    print(f"PRIVACY_HITS: {len(results['privacy_hygiene'])}")
 
     if total_errors == 0:
         print("PASS: proof-loop self-check passed with 0 issues.")

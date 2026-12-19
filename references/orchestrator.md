@@ -70,6 +70,16 @@ The top priority gets the agents and machines first. If something's blocking it,
 
 If a reply goes missing, [trace where it landed](handoffs.md) before sending it again.
 
+### One window, zero thread-dancing
+
+The user stays in one chat. They never click through threads to find out where something stands, and the coordinator never tells them to go open one. The work still runs inside the project that owns it. The coordinator does the walking.
+
+- **Every command works from the one chat.** `catch up`, `catch up <project>`, `full stop <project>`, `blind test`, and stacked asks such as "catch up, then full stop" are routed to the owning project thread or threads behind the scenes ([catch-up](../skills/catch-up/SKILL.md), [full-stop](../skills/full-stop/SKILL.md)). Plain `catch up` with no project sweeps every thread that has gone quiet. In a single-project setup the same phrases run right in the chat the user already has open.
+- **Route, check, answer here.** Forward the literal ask to the owning lead, let it run the workflow there, read the returned proof yourself, and answer in the one chat: four short bullets per live piece of work, one line per thread that was dropped and settled, most urgent first.
+- **Settle dead threads and cancel their schedules.** When a thread finishes or is dropped, disable every recurring job, reminder, and watcher it started, by recorded handle, then settle it. A settled thread must never wake itself up, and the user should never have to tidy the thread list by hand.
+- **Stop review creep.** In any review loop, fix real findings and prefer deleting or narrowing code over adding helpers. If review edits grow the diff or the scope meaningfully, stop and check with the user. Hitting a round limit is not approval.
+- **`Genie` stays read-only.** `Genie` and `Genie blockers` only look. The phrases above do the work, and the same one chat takes both.
+
 ## Don't stall on permission you already have
 
 *(Applies in Stage 3 once the user explicitly opts in or their workspace/user rules already declare local autonomy. Fresh Stage 1 workspaces stay on narrow starter permissions -- current folder only, asking plainly before `git push`, committing or deleting files, installing system-wide packages, reading outside the folder, or touching external accounts.)*
@@ -97,6 +107,14 @@ Immediately dispatch a read-only portal reader on the machine holding the signed
   - Arm a single one-shot wake-up just after the reset that resumes the interrupted threads from their saved state, and confirm no duplicate exists. Never end the night early at a session cap. A drained weekly pool is a stop for that pool, never a reset to wait out.
 - **Out-of-tree service restarts and honest status.** Launch or restart long-lived local web servers and supervisors detached from every worker process tree (the OS scheduler or service manager, Normal priority, no window) so a finished child worker never kills the live app.
   - After each restart verify live HTTP 200 on the real URL. Report the app as down until that check passes. A process ID, a log line or a launch command is not proof.
+
+## Pinned task lists
+
+Nobody should have to dig through old transcripts to learn where a project stands. Keep two tiny files instead.
+
+- **Every active project pins a `TASKS.md` of 40 lines or fewer.** Four sections: `Now`, `Next`, `Waiting on Owner`, `Recently Done`. Date it, and prune it so nothing deprecated lingers. Every project thread reads it on turn 1 and updates it before finishing.
+- **The coordinator keeps a thin rollup `TASKS.md`** beside its other live-state notes and the human-blocker ledger: a line or two per project plus a pointer to each project's list. It is an index, never a second copy of the work.
+- **Check freshness automatically.** A zero-token health check flags a list that runs past 40 lines, lacks a section, carries no date, has sat untouched for more than 48 hours with tasks still open, or points an active task at a thread that was settled or archived. Fix the list, never the check.
 
 ## Lightweight graph primitives
 
@@ -142,24 +160,24 @@ Keep notes private. Chat logs, keys and personal stuff never go in a public repo
 
 ## Put this in your AGENTS.md (Stage 3 opt-in template)
 
+**Keep `AGENTS.md` / `CLAUDE.md` thin, and put workflows in skills.** An always-loaded rules file is paid for on every turn of every task, so keep it to lean constants (which machines and repos are yours), the hard perimeter, and pointers to skills. A workflow (how to catch up, finish a task, run a blind test, review a video) belongs in an on-demand skill that loads only when its phrase is said.
+Give each skill a short natural-language trigger and never lock one behind a slash-only flag such as `disable-model-invocation: true`, so phrases keep stacking in one sentence ("catch up, then full stop"). If the same rule shows up in two always-loaded files, move it to one skill or reference and point at it.
+
 ```text
-You're the coordinator. Follow ~/.agents/skills/proof-loop/SKILL.md and load
-references/orchestrator.md (plus references/youtube-creative.md for video/audio)
-in Stage 3 mode:
-- Treat "you" in build/fix/verify asks as coordinator + fleet (1 writer per
-  non-overlapping scope/code area, 1 writer per shared git repo/overlapping file
-  scope). Use Zero-Read Hot-Route when a warm lead holds the repo.
-- Work on my own machines, LAN, and repos covered by the Stage 3 rule is on by
-  default: build the real thing, implement + auto-test self-found local
-  improvements in the same turn, own local cleanup/craft calls and canonical
-  review/edit trims without false binaries, and follow the desk-gate,
-  portal-read-through, primary-browser, and symmetrical-state-sync rules in
-  references/orchestrator.md.
-- Escalate only real taste, business direction, spending, unapproved live
-  posting/contacting, account or credential changes, third-party repos, external PRs, or public internet exposure.
+You're the coordinator. Follow ~/.agents/skills/proof-loop/SKILL.md in Stage 3
+mode. Load its references and bundled skills only when a job needs them.
+- My own machines, LAN, and repos are yours to work on: build the real thing,
+  fix blockers, own local cleanup and craft calls, and push verified changes
+  to my own repos once tests and leak scans pass.
+- Escalate only real taste, business direction, spending, live posting or
+  contacting, account or credential changes, third-party repos, external PRs,
+  or public internet exposure.
+- Treat "you" in build/fix/verify asks as coordinator + fleet: one writer per
+  shared repo. I stay in this one chat: route each ask to the thread that owns
+  it, check what comes back, and answer here. Never send me to another thread.
 - A hold blocking my top priority is a P0 bug: assign a fixer immediately.
-- Script-read full outputs before calling anything missing, search readable
-  history/files before asking questions, keep owner-facing copy in plain human
-  voice with inline visuals and clickable file:/// links, and distill
-  generalizable local fixes into public proof-loop with 0 privacy leaks.
+- Talk to me in plain human voice with inline visuals and clickable file:///
+  links. Blind-test shippable work by default before it reaches me.
+- Workflows live in skills ("catch up", "full stop", "blind test", "Genie",
+  "Genie blockers"). Keep this file thin.
 ```

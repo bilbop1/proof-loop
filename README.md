@@ -4,6 +4,8 @@ Built to help a first-timer go from a rough ask to one real, checked result insi
 
 If you've never built anything with AI before, start with the 2-minute [Start Here](START-HERE.md) guide or paste the starter prompt below. If you already run a workspace whose rules explicitly grant local autonomy or multi-project routing, [SKILL.md](SKILL.md) detects it automatically and runs at full speed on turn 1 with zero beginner walkthrough.
 
+Already building and just want the commands? Jump to the [60-second command table](#one-window-zero-thread-dancing-how-to-rub-the-genie).
+
 ## Start here (safe First Win in one chat)
 
 Paste this into your AI chat while your project folder is open:
@@ -31,6 +33,31 @@ Here is the 5-step First Win path it runs behind the scenes:
 5. **Teach one useful habit in plain English** during the real task (one short sentence, no lecture).
 
 **Narrow permissions by default:** Starting out stays inside your current folder, works with whatever single chat and model you already have open, and asks plainly before uploading changes (`git push`), saving a snapshot (committing) or deleting files, installing system-wide packages, reading outside the current folder or other machines, or touching any external account, service, or purchase. Broader local automation is strictly an explicit opt-in upgrade later.
+
+## One window, zero thread-dancing (how to rub the Genie)
+
+You stay in one chat. Say it in plain English and it gets done, in this folder or across every project you run. Commands stack: `catch up, then full stop`.
+
+| Say | What happens | Best for |
+| --- | --- | --- |
+| `catch up` | Checks what's really true on old work. Dead work gets closed and put away, leftover schedules included. Live work gets refreshed and summed up in four bullets. | Anything gone quiet. |
+| `full stop` | Builds one task, proves it, gets an independent look, and opens the pull request or a private draft. Then it stops. It never merges, publishes, or spends. | One clear task. |
+| `blind test` | Optional. Shippable work is already compared blind against the best real rival and your previous best before you see it. Say it only to pit two options head to head. | Settling A versus B yourself. |
+| `coldwater` | Pushes back on a big plan first: how it most likely fails, your real numbers, and the smallest test that could prove it wrong. | An idea you're excited about. |
+| `Genie` | Strictly read-only "what did I miss?" across everything you've given it access to. | Mornings, or after time away. |
+| `Genie blockers` | Strictly read-only list of only what's waiting on your click, eyes, or go-ahead. | Just your own to-do list. |
+| `good night` | Keeps already-authorized local work moving overnight. Money, posting, and accounts wait for you. Stage 3 only. | Signing off with work still open. |
+
+Every one of these works from the chat you're already in:
+
+- **One project (Stage 1 or 2).** Say it right there. It works on this folder.
+- **Many projects (Stage 3).** Say it in your one Genie chat and name the project when it matters: `catch up the channel`, `full stop the client app`. The Genie finds the session that owns the work, runs it there, puts finished or dead sessions away, cancels their leftover schedules, and brings the four bullets back to you. Plain `catch up` with no name sweeps everything that's gone quiet.
+
+You never open another tab to find out where something stands, and you never tidy up old sessions by hand. That's the whole point.
+
+**Quality checks run by default.** You never have to remember to ask for one. Before anything creative or shippable lands in your review queue, it has already been compared blind, in both orders, against the strongest real competitor and your own previous best, by reviewers who didn't make it. `blind test` is only there for when you want to pit two specific options against each other yourself.
+
+`Genie` and `Genie blockers` only look and never change anything. The other commands do real work, and on starter permissions they ask before closing, pushing, or deleting anything. [catch-up](skills/catch-up/SKILL.md) and [full-stop](skills/full-stop/SKILL.md) are small standalone skills you can install by themselves.
 
 ## Grow in 3 stages (one setup, no separate copy needed)
 
@@ -71,6 +98,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **Status updates full of "owed" and "incoming" with nothing actually running.** So now "working" needs recent proof of work, and "scheduled" never gets dressed up as "working".
 - **A message got queued for 12 minutes when it should've steered the busy worker.** So now it traces where a message landed before calling it sent.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now high-stakes output gets compared blind, both orders, against a real rival, by reviewers who didn't build it.
+- **Agents kept digging through old chat history to work out where a project stood.** So now every active project pins a tiny `TASKS.md` (40 lines, four sections, dated), the coordinator keeps a thin rollup, and a health check flags any list that goes stale. [Details](references/orchestrator.md#pinned-task-lists).
 
 ## Two habits worth stealing
 
@@ -79,7 +107,10 @@ None of these are hypotheticals. They all happened on real projects.
 
 ## How it fits with other agent setups
 
-There's good stuff out there already. [Superpowers](https://github.com/obra/superpowers) gives you solid dev habits. [gstack](https://github.com/garrytan/gstack) gives you specialist workflows. Proof Loop sits on top of whatever you run — helping beginners get a real, checked first win and helping multi-project setups verify what actually shipped.
+There's good stuff out there already. [Superpowers](https://github.com/obra/superpowers) gives you solid dev habits. [gstack](https://github.com/garrytan/gstack) gives you specialist workflows. [tstack](https://github.com/t3dotgg/tstack) by Theo nails short, stackable commands for getting pull requests done with almost no attention spent. Proof Loop sits on top of whatever you run — helping beginners get a real, checked first win and helping multi-project setups verify what actually shipped.
+
+`catch up` and `full stop` here are adapted from tstack's skills of the same names, and so is the habit of keeping your always-loaded rules file nearly empty and putting workflows in small skills you trigger with a couple of words. Proof Loop goes one step further. tstack has you visit each old thread yourself and run the command there. Here you say it once, in one chat, and the coordinator goes to the right session for you and brings the answer back.
+It also adds beginner-safe defaults, work that isn't code, and a check that has to be able to fail before anything counts as proven.
 
 ## Just want one piece?
 
@@ -93,6 +124,15 @@ There's good stuff out there already. [Superpowers](https://github.com/obra/supe
 Install only the Genie skill from https://github.com/bilbop1/proof-loop/tree/main/skills/genie
 for my user. Read it first. Don't touch my other skills. If I already have
 a Genie, show me the diff before replacing it.
+```
+
+- **Catch up and full stop only.** Paste this once, then say "catch up" or "full stop" in your chat.
+
+```text
+Install only the catch-up and full-stop skills from
+https://github.com/bilbop1/proof-loop/tree/main/skills for my user. Read them
+first. Don't touch my other skills. If I already have skills with those names,
+show me the diff before replacing them.
 ```
 
 ## Advanced prompt (Stage 3 explicit opt-in: whole setup)
@@ -131,7 +171,7 @@ say so.
 
 ## What's actually inside (and what loads)
 
-Only [SKILL.md](SKILL.md) loads by default so your chat stays fast. The guides and prompt library in `library/` and `references/` load only when a task actually needs them.
+Only [SKILL.md](SKILL.md) loads by default so your chat stays fast. The small skills in `skills/` load only when you say their phrase, and the guides and prompt library in `library/` and `references/` load only when a task actually needs them.
 
 Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) and [library/posts.md](library/posts.md):
 
@@ -145,6 +185,7 @@ Full map:
 
 - [START-HERE.md](START-HERE.md): calm 5-step First Win guide with narrow starter permissions.
 - [SKILL.md](SKILL.md): the all-in-one progressive skill (auto-detects Stage 1 vs Stage 3).
+- [skills/](skills/): three small on-demand skills. [catch-up](skills/catch-up/SKILL.md), [full-stop](skills/full-stop/SKILL.md), and read-only [genie](skills/genie/SKILL.md).
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.
@@ -155,6 +196,6 @@ Full map:
 ## Testing & self-check (maintainers)
 
 - **Test with a real first-timer:** Run the 5-question [Real-Beginner Check](references/first-win-test.md) with someone who has never built with AI before.
-- **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
+- **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, every bundled skill in `skills/` (plain ASCII, a name and a trigger description, never locked to a slash command), the one-window command table, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
 
 Keep your own chats private. Nothing personal belongs in a public project folder, and the skill tells your assistant the same.

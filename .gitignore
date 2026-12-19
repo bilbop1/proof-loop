@@ -12,5 +12,5 @@
 !/tests/
 !/tests/*.py
 !/skills/
-!/skills/genie/
-!/skills/genie/SKILL.md
+!/skills/*/
+!/skills/*/SKILL.md

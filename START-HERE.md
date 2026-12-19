@@ -49,6 +49,9 @@ You don't need to learn this whole project folder (repo) today. Proof Loop grows
 | **Stage 2 — Daily Rhythm (Optional)** | You're coming back to the same work every day and want quick catch-ups. | Adds read-only `Genie` catch-ups ("what did I miss?" inside your authorized folder), a simple checklist of things waiting on you, and talking out loud instead of typing terse prompts. |
 | **Stage 3 — Full Setup (Explicit Opt-In)** | You're juggling multiple projects, sessions, or machines and want one chat running them. | Opt in explicitly to multi-project coordination, blind comparisons against real alternatives, and wider local permissions inside your own machines. See [SKILL.md](SKILL.md) and [references/orchestrator.md](references/orchestrator.md). |
 
+Coming back to old work later? Say `catch up` in this same chat to see where it stands, and `full stop` when you want one task finished and waiting for your yes.
+Both ask before doing anything risky, and both are in the [60-second command table](README.md#one-window-zero-thread-dancing-how-to-rub-the-genie).
+
 Already have a workspace whose rules explicitly grant multi-project or local autonomy? You don't need a separate copy — [SKILL.md](SKILL.md) detects those explicit rules automatically and enters Stage 3 silently on turn 1 without showing a beginner walkthrough.
 
 ## Checking whether this worked
