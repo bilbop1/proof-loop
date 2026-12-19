@@ -23,6 +23,12 @@ Apply the same **human voice** to every owner-facing surface -- UI cards, review
 
 It should tell you without being asked. "Read 61 of 64 sessions across 2 machines, 3 wouldn't open." If it sampled, it says how it picked. If it's a plain web chat that can't see other sessions, it says that and works from what you paste.
 
+## Prompt-Mined Mission Intent Anchor
+
+Keep a short private `MISSION-INTENT.md` beside current priorities and open decisions. Read them together on startup and after compaction. Before handing work over, check the original goal, the latest direct correction and what the owner expects to see next.
+
+When the mission drifts, rebuild it from direct human prompts in authorized history. Exclude agent forwards, automated updates and system messages. Match copies across sources without merging separate requests. State the date range, counts and gaps. Keep transcripts private. Preserve other active projects and existing limits on authority.
+
 ## First run: adapt silently to the setup
 
 Most people start in a single chat with one model and tight rate limits, typing short prompts and shipping first drafts with zero checks. Firing up four parallel subagents, a six-judge blind panel and background audit loops on turn one burns through limits fast -- and interrogating a beginner to "pick their plan tier" or explain token pools creates pointless machinery friction.
@@ -135,8 +141,8 @@ Long single sessions lock in early. A worker finds most of its real gains near t
 - **Prove the check bites.** Feed it a handoff with a summary attached, a log passed off as the artifact, and a flag sent as the text `"true"`. Each one must fail.
 - **Prompt-cache hygiene.** The root `AGENTS.md` / `CLAUDE.md` is sent again on every turn. Keep it lean and stable: about 4 KB for the root file and about 6 KB for a job prompt. Constants, the hard perimeter and pointers go first. Workflows live in skills and reference files.
   - Dates, counts and live status go last or in files read on demand, so the cached start of the prompt survives between turns. Measure the file in your health check: warn above the target, and fail only when it grows past a ceiling set above today's size.
-- **80/20 output first.** When finished work is waiting to ship, about 80% of effort goes to output the audience or customer sees and 20% to the harness. Freeze new dashboards, tooling and harness upgrades while a live revenue lane waits, unless a live shipping bug blocks it.
-  - Cap the active lanes (three is plenty) and mark the rest parked, so a parked project cannot quietly take a working slot.
+- **80/20 output first.** When finished work is waiting to ship, about 80% of effort goes to output the audience or customer sees and 20% to the harness. Defer optional tooling experiments unless a live shipping bug blocks delivery. Keeping the review desk current counts as shipping.
+  - Keep all active commitments visible. Reserve capacity for the top release and only park work the owner has put on hold.
 - **Closed-loop real-world telemetry.** A blind win is a prediction, not a result. After each release, feed the real-world numbers back into the next eval cycle: retention, click-through, reach, shares, sales. Rank the rival and your own previous best again by what was measured.
   - When a blind winner underperforms live, treat the judges as miscalibrated and fix that before the next batch.
 
@@ -146,6 +152,15 @@ The reset pattern follows [nanoclimb](https://github.com/paradigmxyz/nanoclimb),
 
 Whenever the owner reports a rejection, completion, partial update, or correction in any surface (chat, review/edit UI, project thread, or blocker board) -- or when an agent starts rebuilding or falsifies an artifact -- propagate that verified state symmetrically across all surfaces (review UI card shading/hash-pinned rejection, blocker ledger/frontier, and owning lead thread) in the same pass.
 No stale-green "Ready" ghost ever lingers until explicitly changed by the owner or verified system evidence (such as a new artifact SHA-256 passing QA). Keep hash-pinned rejected cuts shaded/locked forever so old bad cuts can never re-enter "Ready" or upload accidentally.
+
+## Auto-Surface Law (Never Make the Owner Say "Stage It")
+
+The review desk is part of production. Connect every pipeline to it. As soon as a verified result wins a comparison or reaches owner review, stage that version automatically. A file sitting on disk is an unfinished handoff.
+
+- Open the direct link and check the actual deliverable against its expected hash. A verified replacement supersedes stale Paused or Rebuilding cards. Keep rejected hashes locked forever.
+- Update the desk, open decisions and project owner together. Notify the owner immediately with the direct link and the decision needed.
+- Keep review separate from approval. Early work can open in the editor with approval disabled. Only a complete, verified package enters the approval queue. Staging never grants permission to draft, schedule or publish.
+- Make intake self-healing. After a restart or missed update, compare finished versions with live cards, repair gaps without duplicates and verify the link and notification again. Report any unresolved gap immediately.
 
 ## Upload-ready-only desk gate (zero half-baked drops) & approve = auto-draft (non-public) / armed auto-schedule
 
