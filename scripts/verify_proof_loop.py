@@ -108,7 +108,7 @@ SKILL_MAX_UTF8_BYTES = 12_000
 BUNDLED_SKILL_MAX_UTF8_BYTES = 8_000
 MAX_PHYSICAL_LINE_CHARS = 600
 
-REQUIRED_BUNDLED_SKILLS: tuple[str, ...] = ("catch-up", "full-stop", "genie")
+REQUIRED_BUNDLED_SKILLS: tuple[str, ...] = ("catch-up", "full-stop", "genie", "video-editing-taste")
 STACKABLE_COMMANDS: tuple[str, ...] = (
     "catch up",
     "full stop",
@@ -186,6 +186,8 @@ CREATIVE_RELEASE_LAW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 CREATIVE_RELEASE_LAW_SKILL_ROUTE = "(references/orchestrator.md#creative-release-laws)"
+RESET_TERMS = ("First-Principles Assumption Reset", "goal_without_solution", "verified_facts",
+               "dropped_assumption", "cheapest_falsifier")
 
 # Zero-Ask Local Action Law: local work is done, never offered. Only the external walls get a question.
 ZERO_ASK_LAW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -228,6 +230,15 @@ THREAD_HOPPING_ADVICE_PATTERNS: dict[str, re.Pattern[str]] = {
 ONE_WINDOW_SKILL_CONTRACT = re.compile(r"Never\s+send\s+the\s+user\s+to\s+another\s+thread", re.IGNORECASE)
 
 BUNDLED_SKILL_CONTRACTS: dict[str, dict[str, re.Pattern[str]]] = {
+    "video-editing-taste": {
+        "pacing": re.compile(r"## Pacing & Story"),
+        "motion": re.compile(r"## Motion & Visual Focus Across Cuts"),
+        "sound": re.compile(r"## Sound Design Across Cuts"),
+        "audit": re.compile(r"## Pre-Judge Flow Audit Checklist"),
+        "hold": re.compile(r"Hold blind judging"),
+        **{f"rule_{n:02}": re.compile(rf"^\| #{n:02} (?:[^\s|][^|\n]*\| ){{4}}[^\s|][^|\n]*\|$", re.M)
+           for n in range(1, 17)},
+    },
     "catch-up": {
         "runs_from_one_coordinator_chat": re.compile(r"From\s+one\s+coordinator\s+chat", re.IGNORECASE),
         "project_scoped_trigger": re.compile(r"\"catch\s+up\s+<project>\"", re.IGNORECASE),
@@ -457,6 +468,10 @@ def check_command_guide(root: Path) -> list[str]:
                 errors.append(f"MISSING_CREATIVE_RELEASE_LAW:references/orchestrator.md:{name}")
         if CREATIVE_RELEASE_LAW_SKILL_ROUTE not in skill_text:
             errors.append("MISSING_CREATIVE_RELEASE_LAW:SKILL.md:route")
+        for label, text in (("SKILL.md", skill_text), ("references/orchestrator.md", ref_text)):
+            for term in RESET_TERMS:
+                if term not in text:
+                    errors.append(f"MISSING_ASSUMPTION_RESET:{label}:{term}")
         for name, pattern in ZERO_ASK_LAW_REFERENCE_PATTERNS.items():
             if not pattern.search(ref_text):
                 errors.append(f"MISSING_ZERO_ASK_LAW:references/orchestrator.md:{name}")

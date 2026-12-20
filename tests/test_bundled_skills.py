@@ -47,6 +47,35 @@ def _frontmatter(text: str) -> dict[str, str]:
 
 
 class BundledSkillTests(unittest.TestCase):
+    def test_video_rules_have_four_review_questions_and_a_whole_cut_audit(self):
+        rel = "skills/video-editing-taste/SKILL.md"
+        text = (REPO_ROOT / rel).read_text(encoding="ascii")
+        fm = _frontmatter(text)
+        self.assertEqual(fm["name"], "video-editing-taste")
+        self.assertIn('"check the flow"', fm["description"])
+        lens = "| What breaks if removed | Why it works | When to skip | How to spot the flaw |"
+        self.assertEqual(text.count(lens), 3)
+        topics = ("hero object", "on the beat", "rhythm", "pause", "need", "pan", "frame zone",
+                  "velocity", "flash", "before/after", "colors", "Solo-SFX Test", "Drop-the-Music Rule",
+                  "pulse", "Tail-Only Reverb", "Unbroken Sound Bridges")
+        rows = [line for line in text.splitlines() if line.startswith("| #")]
+        self.assertEqual(len(rows), len(topics))
+        for n, (row, topic) in enumerate(zip(rows, topics), 1):
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            self.assertEqual(len(cells), 5)
+            self.assertTrue(all(cells))
+            self.assertTrue(cells[0].startswith(f"#{n:02} "))
+            self.assertIn(topic, cells[0])
+        audit = text.split("## Pre-Judge Flow Audit Checklist")[1]
+        for check in ("whole cut", "Replay muted", "Solo effects", "Hold blind judging", "NOT CHECKED"):
+            self.assertIn(check, audit)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _copy_repo(Path(tmp) / "broken")
+            (root / rel).write_text(text.replace(rows[-1].split("|")[3], " "), encoding="ascii")
+            proc = _run_verify(root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn(f"MISSING_SKILL_CONTRACT:{rel}:rule_16", proc.stdout)
+
     def test_workflow_skills_exist_ascii_small_and_trigger_only(self) -> None:
         for name in WORKFLOW_SKILLS:
             with self.subTest(skill=name):
@@ -90,7 +119,7 @@ class BundledSkillTests(unittest.TestCase):
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
         self.assertIn("[PASS] one_window (0 issues)", proc.stdout)
-        self.assertIn("BUNDLED_SKILLS: 3", proc.stdout)
+        self.assertIn("BUNDLED_SKILLS: 4", proc.stdout)
         self.assertIn("PRIVACY_HITS: 0", proc.stdout)
 
     def test_readme_one_window_command_table_and_no_thread_hopping(self) -> None:

@@ -47,6 +47,21 @@ def _pad_skill_to_exact_bytes(skill_path: Path, target_bytes: int) -> None:
 
 
 class InstructionBudgetTests(unittest.TestCase):
+    def test_assumption_reset_is_required_in_both_stage_three_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _copy_repo(Path(tmp) / "reset")
+            for rel in ("SKILL.md", "references/orchestrator.md"):
+                path = root / rel
+                original = path.read_text(encoding="utf-8")
+                for term in ("First-Principles Assumption Reset", "goal_without_solution",
+                             "verified_facts", "dropped_assumption", "cheapest_falsifier"):
+                    with self.subTest(file=rel, term=term):
+                        path.write_text(original.replace(term, "REMOVED"), encoding="utf-8")
+                        proc = _run_verify(root)
+                        self.assertEqual(proc.returncode, 1)
+                        self.assertIn(f"MISSING_ASSUMPTION_RESET:{rel}:{term}", proc.stdout)
+                path.write_text(original, encoding="utf-8")
+
     def test_live_repo_passes_all_checks(self) -> None:
         proc = _run_verify(REPO_ROOT)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

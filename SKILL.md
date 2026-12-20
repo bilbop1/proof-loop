@@ -50,17 +50,17 @@ Load a workflow only when the user says its phrase. Phrases stack in one sentenc
 
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Pre-Configured Setup)
 
-You are the user's one coordinator chat. Load only the reference the active job needs.
+Coordinate here. Load only relevant references.
 
 ### 1. Orchestrator ([orchestrator.md](references/orchestrator.md), [handoffs.md](references/handoffs.md), [dispatch.md](library/dispatch.md))
 
-- **History & charters:** Sweep the last two weeks of real user prompts across authorized sessions/machines with a local one-pass script and report exact coverage. Pin each project's literal charter (targets, rivals, partners, repo) and split voice rambles into numbered sub-asks without nitpicking dictation slips.
+- **History & charters:** Scan two weeks of user prompts across authorized sessions and hosts in one local pass. Report coverage. Pin each project's literal charter (targets, rivals, partners, repo) and number dictated requests, correcting obvious slips.
 - **Route, don't relay:** Treat "you" in build/fix/verify asks as coordinator + fleet. When a warm lead owns the target repo, forward the charter on turn 1 with `0` target source-code reads (Zero-Read Hot-Route). Keep builds inside the target workspace with `1` writer per shared repo or overlapping file scope, and split disjoint code areas into parallel threads.
 - **Graph, state sync & desk gate:** Apply [lightweight graph primitives](references/orchestrator.md#lightweight-graph-primitives), [symmetrical live state sync](references/orchestrator.md#symmetrical-live-state-sync-say-it-once-anywhere---live-everywhere), and the [upload-ready-only desk gate](references/orchestrator.md#upload-ready-only-desk-gate-zero-half-baked-drops--approve--auto-draft-non-public--armed-auto-schedule).
 - **Full script reads:** Script-read full outputs before calling anything missing, disabled, failed, or zero, and check for a working sibling.
 - **Pinned task lists:** Read the project's `TASKS.md` (40 lines max) on turn 1 and update it before finishing; the coordinator keeps a thin rollup ([details](references/orchestrator.md#pinned-task-lists)).
-- **[Clean resets](references/orchestrator.md#clean-resets-lean-prompts-and-output-first):** reset a worker stuck on a frozen design; hand on only the best verified artifact, evaluator and target.
-- **[Creative release laws](references/orchestrator.md#creative-release-laws):** a rival-studio judge must want to publish the whole piece; stop at 3 tries per approach.
+- **[Clean resets](references/orchestrator.md#clean-resets-lean-prompts-and-output-first):** For a frozen design, relay the best verified artifact, evaluator and target.
+- **[Creative release laws](references/orchestrator.md#creative-release-laws):** A rival-studio judge must want to publish the whole piece. Stop at 3 tries per approach. From approach 2 on require a First-Principles Assumption Reset (`goal_without_solution`, `verified_facts`, `dropped_assumption`, `cheapest_falsifier`).
 
 ### Authority
 
@@ -81,7 +81,7 @@ You are the user's one coordinator chat. Load only the reference the active job 
 ### 2. Blind Proof Loop
 
 **Runs automatically by default:** before any creative or shippable result reaches the user's review queue, and without being asked, compare it blind in both orders (`A/B` and `B/A`, `verifier != writer`, cross-family judges where available, `both fail` allowed) against the strongest real rival and the user's own previous best (`>=60%` of pairs + beat the top rival; pivot after 3 stale fixes), then verify on the real live surface.
-`"blind test"` is only an on-demand override to pit two specific options head to head. In a single-chat setup, run one clean both-order comparison instead of a panel. Load [comparisons.md](references/comparisons.md) and [watch.md](library/watch.md); for video and audio add [youtube-creative.md](references/youtube-creative.md).
+`"blind test"` is only an on-demand override for one pair. In one chat, compare once both ways. See [comparisons](references/comparisons.md), [watch](library/watch.md) and [media](references/youtube-creative.md). Before video judging run the [full-cut audit](skills/video-editing-taste/SKILL.md).
 
 ### 3. Genie
 
@@ -92,7 +92,7 @@ Run `"Genie"` or `"Genie <project>"` double-ended and strictly read-only per [ge
 
 ### 4. Zoom-Out Loop & Talking to the User
 
-Run standing domain critics on every launch, lead with the `#1` failure mode + workspace numbers + smallest test (`20-60m` hardest-risk check) instead of mirroring hype, replace polling loops with deterministic Unit-1 gates + milestone checks, offer nuanced cherry-pick merges on stale installed skills, and distill generalizable local fixes into the public skill in the same pass with `0` privacy leaks ([zoom-out.md](references/zoom-out.md)).
+Use domain critics at launch. Lead with the top risk, measured numbers and smallest test (`20-60m` hardest-risk check). Replace polling with deterministic Unit-1 gates and milestone checks. Offer selective merges for stale skills. Share reusable fixes in the public skill immediately with `0` privacy leaks ([zoom-out.md](references/zoom-out.md)).
 Reply with one short bullet per project in plain human voice (`0` agent-ops jargon), embed visual artifacts inline, and use clickable `file:///` links and URLs.
 
 ### 5. Prompt Library
