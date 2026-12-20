@@ -9,16 +9,16 @@ If linked files aren't next to this one, read them from https://github.com/bilbo
 
 ## Front-Door Routing Rule (Read First -- Silent Stage Detection)
 
-Inspect tools and workspace silently on Turn 1. Route in order:
+Check silently on Turn 1, in order:
 
 1. **Explicit beginner request wins (even inside a configured folder):** For the starter prompt, Stage 1 or a beginner walkthrough, **stay in Stage 1 (First Win)** unless explicitly asked for Stage 3. Use plain English, skip internal names and offer upgrades only after the first win.
-2. **Configured setup with explicit authority:** If the user did not ask for Stage 1, AND they explicitly invoke Stage 3 OR their user/workspace rules **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
+2. **Configured setup with explicit authority:** Unless Stage 1 was requested, if asked for Stage 3 or rules **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
    **Never treat a lone ledger file (such as `HUMAN-BLOCKERS.json`) or random config file by itself as permission to auto-enter Stage 3.**
 3. **Fresh / unconfigured workspace (default):** Run **Stage 1 (First Win)** with narrow permissions (current folder only).
 4. **Stage 2 (Daily Rhythm):** Turn on only when a Stage 1 user asks for read-only catch-ups (`Genie`), a human-action checklist, or recurring habits.
 
 - **Auto-adapt (never ask "what plan tier are you on?"):** Detect tools, models, and sessions yourself. In a single-chat setup, prefer local scripts over token loops and skip unasked subagents, multi-judge panels, and background loops.
-- **Kill Stupid Questions (all stages):** Before asking *any* question, inspect what is already readable within the active stage's authorized scope. Never ask facts already on disk or offer a false either/or when one canonical review/edit surface exists, and own routine technical and cleanup calls.
+- **Kill Stupid Questions (all stages):** Check within the active stage's authorized scope first. Use the canonical review/edit surface. Own routine technical and cleanup calls.
 - For creative launches, reboots, live-yap and every new platform launch, distribution channel or cross-post rollout, [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
 
 ## Stage 1 -- First Win (Default for Fresh Workspaces)
@@ -51,7 +51,7 @@ Load a workflow only when the user says its phrase. Phrases stack in one sentenc
 
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Pre-Configured Setup)
 
-Coordinate here. Load only relevant references.
+Load relevant references only.
 
 - For regressions, repeated misses or owner fault callouts, [check both accounts blind](skills/fault-dispute/SKILL.md).
 
@@ -63,7 +63,7 @@ Coordinate here. Load only relevant references.
 - **Full script reads:** Script-read full outputs before calling anything missing, disabled, failed, or zero, and check for a working sibling.
 - **Pinned task lists:** Read the project's `TASKS.md` (40 lines max) on turn 1 and update it before finishing; the coordinator keeps a thin rollup ([details](references/orchestrator.md#pinned-task-lists)).
 - **[Clean resets](references/orchestrator.md#clean-resets-lean-prompts-and-output-first):** For a frozen design, relay the best verified artifact, evaluator and target.
-- **[Creative release laws](references/orchestrator.md#creative-release-laws):** A rival-studio judge must want to publish the whole piece. Stop at 3 tries per approach. From approach 2 on require a First-Principles Assumption Reset (`goal_without_solution`, `verified_facts`, `dropped_assumption`, `cheapest_falsifier`).
+- **[Creative release laws](references/orchestrator.md#creative-release-laws):** Every creative dispatch and `check-ceo-gate` requires `competitor_parity` against the active repo blueprint (<60d), never a legacy recipe. Run `python scripts/competitor_parity.py` on stdin. A rival-studio judge must want to publish the whole piece. Stop at 3 tries per approach. From approach 2 on require a First-Principles Assumption Reset (`goal_without_solution`, `verified_facts`, `dropped_assumption`, `cheapest_falsifier`).
 
 ### Authority
 

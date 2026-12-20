@@ -164,6 +164,25 @@ The reset pattern follows [nanoclimb](https://github.com/paradigmxyz/nanoclimb),
 
 ## Creative release laws
 
+Before every creative dispatch, reset and whole-piece review, read the active repository blueprint. Keep its reference in the brief. Check publication dates and use a rival younger than 60 days. Compare the planned work at dispatch and the actual work at review. Run `python scripts/competitor_parity.py` with the packet on standard input. Exit 2 blocks handoff. The check validates declarations, so verify them against the source yourself.
+
+```json
+{
+  "require_parity": true,
+  "competitor_parity": {
+    "blueprint_ref": "competitors/active.json",
+    "fresh_within_days": 59,
+    "rival_age_days": 14,
+    "parity_checks": {
+      "causal_setup": true,
+      "pov_and_camera": true,
+      "asset_and_mod_fidelity": true,
+      "runtime_and_pacing": true
+    }
+  }
+}
+```
+
 When starting or rebooting a creative project, use [deep-concept-bootstrap](../skills/deep-concept-bootstrap/SKILL.md). For live-yap brainstorming, capture the speaker's own words with a fast high-context model tier. Run all six stages before production, including the smallest real test that could disprove the idea.
 
 Three rules keep half-finished creative work and endless tweaking away from the owner.
