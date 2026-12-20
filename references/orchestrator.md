@@ -82,7 +82,10 @@ The user stays in one chat. They never click through threads to find out where s
 
 - **Every command works from the one chat.** `catch up`, `catch up <project>`, `full stop <project>`, `blind test`, and stacked asks such as "catch up, then full stop" are routed to the owning project thread or threads behind the scenes ([catch-up](../skills/catch-up/SKILL.md), [full-stop](../skills/full-stop/SKILL.md)). Plain `catch up` with no project sweeps every thread that has gone quiet. In a single-project setup the same phrases run right in the chat the user already has open.
 - **Route, check, answer here.** Forward the literal ask to the owning lead, let it run the workflow there, read the returned proof yourself, and answer in the one chat: four short bullets per live piece of work, one line per thread that was dropped and settled, most urgent first.
-- **Settle dead threads and cancel their schedules.** When a thread finishes or is dropped, disable every recurring job, reminder, and watcher it started, by recorded handle, then settle it. A settled thread must never wake itself up, and the user should never have to tidy the thread list by hand.
+- `settled` is a human sidebar flag only. It never deletes history or changes schedules.
+- Automatically settle an agent-spawned worker or audit thread after it finishes and its result is verified and delivered. Use `t3_thread_organize` with `settle` where available.
+- Keep active threads, human-messaged sessions, live hubs and every active `Now` pointer in `TASKS.json` open. Check these exclusions before settling.
+- **Separate cleanup.** Cancel only stale schedules owned solely by dropped work. Verify each by recorded handle and preserve live or shared jobs.
 - **Stop review creep.** In any review loop, fix real findings and prefer deleting or narrowing code over adding helpers. If review edits grow the diff or the scope meaningfully, stop and check with the user. Hitting a round limit is not approval.
 - **`Genie` stays read-only.** `Genie` and `Genie blockers` only look. The phrases above do the work, and the same one chat takes both.
 

@@ -112,7 +112,7 @@ MAX_PHYSICAL_LINE_CHARS = 600
 
 CONCEPT_SKILL = "deep-concept-bootstrap"
 CONCEPT_PATH = Path("skills", CONCEPT_SKILL, "SKILL.md")
-REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", CONCEPT_SKILL)
+REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", "fault-dispute", CONCEPT_SKILL)
 STACKABLE_COMMANDS: tuple[str, ...] = (
     "catch up",
     "full stop",
@@ -129,7 +129,10 @@ ONE_WINDOW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
     "user_stays_in_one_chat": re.compile(r"The\s+user\s+stays\s+in\s+one\s+chat", re.IGNORECASE),
     "every_command_from_one_chat": re.compile(r"Every\s+command\s+works\s+from\s+the\s+one\s+chat", re.IGNORECASE),
     "route_check_answer_here": re.compile(r"Route,\s+check,\s+answer\s+here", re.IGNORECASE),
-    "settle_and_cancel_schedules": re.compile(r"Settle\s+dead\s+threads\s+and\s+cancel\s+their\s+schedules", re.IGNORECASE),
+    "sidebar_only": re.compile(r"human sidebar flag only.*never deletes history or changes schedules"),
+    "auto_settle": re.compile(r"Automatically settle an agent-spawned worker or audit thread.*verified and delivered"),
+    "keep_open": re.compile(r"active threads, human-messaged sessions, live hubs.*`Now`.*`TASKS.json` open"),
+    "stale_jobs_only": re.compile(r"Cancel only stale schedules owned solely by dropped work"),
     "genie_stays_read_only": re.compile(r"`Genie`\s+stays\s+read-only", re.IGNORECASE),
     "thin_rules_file": re.compile(r"Keep\s+`AGENTS\.md`\s*/\s*`CLAUDE\.md`\s+thin", re.IGNORECASE),
 }
@@ -806,7 +809,15 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command")
     bootstrap = sub.add_parser("check-bootstrap", help="Check a concept or platform-entry brief")
     bootstrap.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
+    dispute = sub.add_parser("check-dispute", help="Check blind testimony, ruling and permanent fix")
+    dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     args = parser.parse_args(argv)
+    if args.command == "check-dispute":
+        if __package__:
+            from .fault_dispute import run_dispute
+        else:
+            from fault_dispute import run_dispute
+        return run_dispute(args)
     if args.command == "check-bootstrap":
         if __package__:
             from .bootstrap_brief import run_bootstrap

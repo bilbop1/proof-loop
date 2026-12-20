@@ -31,7 +31,7 @@ Choose **DROP** only on clear evidence. A borderline call is **CONTINUE**.
 
 1. **Close** our own open PRs and issues with a one-line reason. If someone else's open PR replaces ours, leave the shared issue to theirs and tell that PR once that ours (linked) closed in its favor.
 2. **Clean up** only what this task started, by recorded handle (task ID, checked process ID, branch name). Never by port, process name, or pattern. Leave the user's uncommitted files alone and list them.
-3. **Cancel stale schedules.** Disable every recurring job, cron, reminder, and PR watch scoped to this thread and confirm each is gone. A settled thread must never wake itself up.
+3. **Cancel stale schedules.** Disable only jobs and watches owned solely by the dropped task and confirm each is gone. Sidebar settling alone never changes schedules.
 4. **Settle** the thread last (in T3 Code: `unwatch_pull_request`, then `t3_thread_organize` with `settle`) and give a two-line receipt. If any step failed, report it and leave the thread open.
 
 ## 2B. CONTINUE -- refresh the idea, then summarize

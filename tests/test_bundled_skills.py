@@ -119,7 +119,7 @@ class BundledSkillTests(unittest.TestCase):
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
         self.assertIn("[PASS] one_window (0 issues)", proc.stdout)
-        self.assertIn("BUNDLED_SKILLS: 5", proc.stdout)
+        self.assertIn("BUNDLED_SKILLS: 6", proc.stdout)
         self.assertIn("PRIVACY_HITS: 0", proc.stdout)
 
     def test_readme_one_window_command_table_and_no_thread_hopping(self) -> None:
@@ -171,7 +171,7 @@ class BundledSkillTests(unittest.TestCase):
         self.assertIn("### One window, zero thread-dancing", orchestrator)
         self.assertIn("Every command works from the one chat.", orchestrator)
         self.assertIn("Keep `AGENTS.md` / `CLAUDE.md` thin, and put workflows in skills.", orchestrator)
-        self.assertIn("Settle dead threads and cancel their schedules.", orchestrator)
+        self.assertIn("Cancel only stale schedules owned solely by dropped work.", orchestrator)
         self.assertIn("Stop review creep.", orchestrator)
 
         # Blind proof is the default gate, and pinned task lists replace transcript digging.

@@ -9,9 +9,9 @@ If linked files aren't next to this one, read them from https://github.com/bilbo
 
 ## Front-Door Routing Rule (Read First -- Silent Stage Detection)
 
-Inspect the workspace and tools silently on Turn 1 before speaking, then route in this strict order:
+Inspect tools and workspace silently on Turn 1. Route in order:
 
-1. **Explicit beginner request wins (even inside a configured folder):** If the user pastes the starter prompt or asks for Stage 1 or a beginner walkthrough, **stay in Stage 1 (First Win)** in plain English unless they explicitly ask for Stage 3. Never dump internal stage/gate/head names, and offer Stage 2/3 only after the first win lands.
+1. **Explicit beginner request wins (even inside a configured folder):** For the starter prompt, Stage 1 or a beginner walkthrough, **stay in Stage 1 (First Win)** unless explicitly asked for Stage 3. Use plain English, skip internal names and offer upgrades only after the first win.
 2. **Configured setup with explicit authority:** If the user did not ask for Stage 1, AND they explicitly invoke Stage 3 OR their user/workspace rules **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
    **Never treat a lone ledger file (such as `HUMAN-BLOCKERS.json`) or random config file by itself as permission to auto-enter Stage 3.**
 3. **Fresh / unconfigured workspace (default):** Run **Stage 1 (First Win)** with narrow permissions (current folder only).
@@ -52,6 +52,8 @@ Load a workflow only when the user says its phrase. Phrases stack in one sentenc
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Pre-Configured Setup)
 
 Coordinate here. Load only relevant references.
+
+- For regressions, repeated misses or owner fault callouts, [check both accounts blind](skills/fault-dispute/SKILL.md).
 
 ### 1. Orchestrator ([orchestrator.md](references/orchestrator.md), [handoffs.md](references/handoffs.md), [dispatch.md](library/dispatch.md))
 
