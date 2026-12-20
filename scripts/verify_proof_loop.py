@@ -170,6 +170,23 @@ PINNED_TASK_LIST_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
     "dead_thread_pointer": re.compile(r"thread\s+that\s+was\s+settled\s+or\s+archived", re.IGNORECASE),
 }
 
+CREATIVE_RELEASE_LAW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "heading": re.compile(r"^##\s+Creative\s+release\s+laws\s*$", re.IGNORECASE | re.MULTILINE),
+    "rival_studio_ceo_gate": re.compile(r"Rival\s+Studio\s+CEO\s+Gate", re.IGNORECASE),
+    "whole_piece_reviewed": re.compile(r"review\s+the\s+entire\s+piece", re.IGNORECASE),
+    "proudly_publish": re.compile(r"proudly\s+publish\s+this\s+on\s+my\s+own\s+main\s+channel", re.IGNORECASE),
+    "eleven_vs_eight": re.compile(r"11/10\s+against\s+an\s+8/10\s+rival", re.IGNORECASE),
+    "no_partial_proof": re.compile(r"Never\s+surface\s+a\s+partial\s+proof", re.IGNORECASE),
+    "never_ask_owner_for_rival": re.compile(r"never\s+ask\s+the\s+owner\s+for\s+a\s+rival\s+link", re.IGNORECASE),
+    "stop_at_three": re.compile(r"Stop\s+at\s+3\.", re.IGNORECASE),
+    "fourth_tweak_refused": re.compile(r"a\s+fourth\s+tweak\s+is\s+refused", re.IGNORECASE),
+    "new_paradigm": re.compile(r"starts\s+clean\s+on\s+a\s+new\s+paradigm", re.IGNORECASE),
+    "fast_full_context_reviews": re.compile(
+        r"fastest,\s+cheapest\s+model\s+that\s+can\s+hold\s+the\s+whole\s+context", re.IGNORECASE
+    ),
+}
+CREATIVE_RELEASE_LAW_SKILL_ROUTE = "(references/orchestrator.md#creative-release-laws)"
+
 # One window: no public surface may tell the user to skip Genie or hop between threads by hand.
 ONE_WINDOW_SURFACES: tuple[str, ...] = ("README.md", "START-HERE.md", "SKILL.md", "references/orchestrator.md")
 THREAD_HOPPING_ADVICE_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -409,6 +426,11 @@ def check_command_guide(root: Path) -> list[str]:
         for name, pattern in PINNED_TASK_LIST_REFERENCE_PATTERNS.items():
             if not pattern.search(ref_text):
                 errors.append(f"MISSING_PINNED_TASK_LIST_RULE:references/orchestrator.md:{name}")
+        for name, pattern in CREATIVE_RELEASE_LAW_REFERENCE_PATTERNS.items():
+            if not pattern.search(ref_text):
+                errors.append(f"MISSING_CREATIVE_RELEASE_LAW:references/orchestrator.md:{name}")
+        if CREATIVE_RELEASE_LAW_SKILL_ROUTE not in skill_text:
+            errors.append("MISSING_CREATIVE_RELEASE_LAW:SKILL.md:route")
     return errors
 
 

@@ -127,6 +127,54 @@ class InstructionBudgetTests(unittest.TestCase):
                     self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
                     self.assertIn("PRIVACY_LEAK:references/zoom-out.md:", proc.stdout)
 
+    def test_creative_release_laws_are_pinned_with_negative_controls(self) -> None:
+        removals = {
+            "rival_studio_ceo_gate": "Rival Studio CEO Gate",
+            "whole_piece_reviewed": "review the entire piece",
+            "proudly_publish": "proudly publish this on my own main channel",
+            "eleven_vs_eight": "11/10 against an 8/10 rival",
+            "no_partial_proof": "Never surface a partial proof",
+            "never_ask_owner_for_rival": "never ask the owner for a rival link",
+            "stop_at_three": "Stop at 3.",
+            "fourth_tweak_refused": "a fourth tweak is refused",
+            "new_paradigm": "starts clean on a new paradigm",
+            "fast_full_context_reviews": "fastest, cheapest model that can hold the whole context",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, phrase in removals.items():
+                with self.subTest(removed=name):
+                    bad_root = _copy_repo(Path(tmp) / name)
+                    doc = bad_root / "references" / "orchestrator.md"
+                    original = doc.read_text(encoding="utf-8")
+                    self.assertIn(phrase, original)
+                    doc.write_text(original.replace(phrase, "REMOVED"), encoding="utf-8")
+                    proc = _run_verify(bad_root)
+                    self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                    self.assertIn(f"MISSING_CREATIVE_RELEASE_LAW:references/orchestrator.md:{name}", proc.stdout)
+
+            unrouted = _copy_repo(Path(tmp) / "unrouted")
+            skill = unrouted / "SKILL.md"
+            skill.write_text(
+                skill.read_text(encoding="utf-8").replace("#creative-release-laws)", "#lightweight-graph-primitives)"),
+                encoding="utf-8",
+            )
+            proc = _run_verify(unrouted)
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            self.assertIn("MISSING_CREATIVE_RELEASE_LAW:SKILL.md:route", proc.stdout)
+
+            # A harmless reword outside the pinned phrases still passes.
+            reworded = _copy_repo(Path(tmp) / "reworded")
+            doc = reworded / "references" / "orchestrator.md"
+            original = doc.read_text(encoding="utf-8")
+            updated = original.replace(
+                "Three rules keep half-finished creative work and endless tweaking away from the owner.",
+                "These three rules stop unfinished work and endless polishing from reaching the owner.",
+            )
+            self.assertNotEqual(original, updated)
+            doc.write_text(updated, encoding="utf-8")
+            proc = _run_verify(reworded)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_harmless_rephrasing_preserving_linked_behavior_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             rephrased_root = _copy_repo(Path(tmp) / "rephrased")

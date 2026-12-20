@@ -136,7 +136,7 @@ Long single sessions lock in early. A worker finds most of its real gains near t
 
 - **Two-gate plateau referee.** At each milestone ask two questions. Is the worker past orientation and setup? Is it repeating local tweaks on a frozen architecture, meaning no structural change and either two or more stalled rounds or a plateau score of 80 or more out of 100? Reset only when both are true.
   - Leave a worker alone while it is still setting up, and never cut off a real architectural rewrite. Bad or missing input decides nothing: it must not wave a stuck loop on, and it must not stop live work.
-- **Clean-artifact relay.** After a reset the fresh worker inherits only the best verified artifact (a reference plus its hash), the objective evaluator command, a bare numeric or pass/fail stretch target, and an isolated clean workspace. No prose summaries, failed-attempt logs or scratch scripts cross the reset, and no chat history.
+- **Clean-artifact relay.** After a reset the fresh worker inherits only the best verified artifact (a reference plus its hash), the objective evaluator command, a bare numeric or pass/fail stretch target, and an isolated clean workspace. No prose summaries, failed-attempt logs or scratch scripts cross the reset, and no chat history. A bare try counter rides along for the [3-try law](#creative-release-laws).
   - The old worker's account of why it got stuck is what gets the next one stuck. Check the handoff with a script that allows those four fields and fails closed on anything else, and hash the artifact again so a later tweak cannot ride along.
 - **Prove the check bites.** Feed it a handoff with a summary attached, a log passed off as the artifact, and a flag sent as the text `"true"`. Each one must fail.
 - **Prompt-cache hygiene.** The root `AGENTS.md` / `CLAUDE.md` is sent again on every turn. Keep it lean and stable: about 4 KB for the root file and about 6 KB for a job prompt. Constants, the hard perimeter and pointers go first. Workflows live in skills and reference files.
@@ -148,6 +148,20 @@ Long single sessions lock in early. A worker finds most of its real gains near t
 
 The reset pattern follows [nanoclimb](https://github.com/paradigmxyz/nanoclimb), an open-source runner from Paradigm. Its README reports the trial results behind it. Those are that project's numbers and were not re-run here.
 
+## Creative release laws
+
+Three rules keep half-finished creative work and endless tweaking away from the owner.
+
+- **Rival Studio CEO Gate.** Before any creative piece reaches the owner, independent blind reviewers play the head of a rival studio. They review the entire piece against the proven highest-engagement real competitor work and must be able to say: "I would proudly publish this on my own main channel."
+  - The bar is 11/10 against an 8/10 rival across setting realism, composition, shot and visual craft, pacing, sound and entertainment. One failed dimension is never averaged away.
+  - Never surface a partial proof such as a 40-second test slice, and never ask the owner for a rival link. Find the rival yourself and record its measured engagement. A piece that fails stays hidden.
+  - Check it with a script that fails closed on a partial-slice review, a missing rival benchmark, a verdict that is not a real boolean `true`, a standing realism or craft veto, or `verifier == writer`. Give the check a live caller: work marked creative cannot reach the approval queue or a report line without a passing review.
+- **Hard 3-try paradigm-shift law.** Stop at 3. Count failed tries on the same hypothesis, footage or theory. After three without a pass, a fourth tweak is refused: the check fails closed and the next leg starts clean on a new paradigm (new footage or source, new architecture, or a new creative format).
+  - Carry the try counter in every reset handoff. Leaving it out fails, and renaming the old approach is not a shift.
+  - Prove the check bites: feed it try number four, a counter sent as text, and a "new" approach under the old name. Each one must fail.
+- **Fast full-context review routing.** Session reviews, prompt reviews and prompt mining for intent, transcript and history audits, and large-document reviews go to the fastest, cheapest model that can hold the whole context. Keep the frontier models for hard code, multimodal craft judging and hard architecture.
+  - If the fast pool is unavailable, say so instead of quietly spending a frontier pool.
+
 ## Symmetrical live state sync ("Say It Once Anywhere -> Live Everywhere")
 
 Whenever the owner reports a rejection, completion, partial update, or correction in any surface (chat, review/edit UI, project thread, or blocker board) -- or when an agent starts rebuilding or falsifies an artifact -- propagate that verified state symmetrically across all surfaces (review UI card shading/hash-pinned rejection, blocker ledger/frontier, and owning lead thread) in the same pass.
@@ -155,7 +169,7 @@ No stale-green "Ready" ghost ever lingers until explicitly changed by the owner 
 
 ## Auto-Surface Law (Never Make the Owner Say "Stage It")
 
-The review desk is part of production. Connect every pipeline to it. As soon as a verified result wins a comparison or reaches owner review, stage that version automatically. A file sitting on disk is an unfinished handoff.
+The review desk is part of production. Connect every pipeline to it. As soon as a verified result wins a comparison or reaches owner review, stage that version automatically. A creative piece passes the [Rival Studio CEO Gate](#creative-release-laws) on the whole piece first. A file sitting on disk is an unfinished handoff.
 
 - Open the direct link and check the actual deliverable against its expected hash. A verified replacement supersedes stale Paused or Rebuilding cards. Keep rejected hashes locked forever.
 - Update the desk, open decisions and project owner together. Notify the owner immediately with the direct link and the decision needed.
