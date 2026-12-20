@@ -161,6 +161,8 @@ The reset pattern follows [nanoclimb](https://github.com/paradigmxyz/nanoclimb),
 
 ## Creative release laws
 
+When starting or rebooting a creative project, use [deep-concept-bootstrap](../skills/deep-concept-bootstrap/SKILL.md). For live-yap brainstorming, capture the speaker's own words with a fast high-context model tier. Run all six stages before production, including the smallest real test that could disprove the idea.
+
 Three rules keep half-finished creative work and endless tweaking away from the owner.
 
 - **Rival Studio CEO Gate.** Before any creative piece reaches the owner, independent blind reviewers play the head of a rival studio. They review the entire piece against the proven highest-engagement real competitor work and must be able to say: "I would proudly publish this on my own main channel."

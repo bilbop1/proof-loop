@@ -102,13 +102,17 @@ PRIVACY_HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
     "ssh_user_uri": re.compile(r"\bssh://[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\b", re.IGNORECASE),
     "credential_token": re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})\b"),
+    "private_host": re.compile(r"\b[\w.-]+\.(?:ts\.net|internal|lan)\b", re.I),
+    "assigned_secret": re.compile(r"""\b(?:api[_-]?key|password|access_token)\s*[:=]\s*["']?[\w./+-]{8,}""", re.I),
 }
 
 SKILL_MAX_UTF8_BYTES = 12_000
 BUNDLED_SKILL_MAX_UTF8_BYTES = 8_000
 MAX_PHYSICAL_LINE_CHARS = 600
 
-REQUIRED_BUNDLED_SKILLS: tuple[str, ...] = ("catch-up", "full-stop", "genie", "video-editing-taste")
+CONCEPT_SKILL = "deep-concept-bootstrap"
+CONCEPT_PATH = Path("skills", CONCEPT_SKILL, "SKILL.md")
+REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", CONCEPT_SKILL)
 STACKABLE_COMMANDS: tuple[str, ...] = (
     "catch up",
     "full stop",
@@ -397,6 +401,54 @@ def check_skill_frontmatter(root: Path) -> list[str]:
     return errors
 
 
+def check_concept_bootstrap(text: str) -> list[str]:
+    """Keep the briefing sequence ordered and the public route provider-neutral."""
+    errors = []
+    # Restrict this skill to two plain YAML scalars so the verifier stays dependency-free.
+    header = re.match(r'---\nname: deep-concept-bootstrap\ndescription: ([A-Za-z][^:#\n]*)\n---\n', text)
+    if not header or not all(word in header[1].lower() for word in
+                             ("start", "reboot", "live-yap", "content", "video", "music", "game")):
+        errors.append("CONCEPT_FRONTMATTER")
+    sections = re.split(r"^## ", text, flags=re.M)[1:]
+    if len(sections) != 7 or not sections[0].startswith("Fast live-yap") or any(
+        not section.startswith(f"{i}. ") for i, section in enumerate(sections[1:], 1)
+    ):
+        return errors + ["CONCEPT_STAGE_ORDER"]
+    required = (
+        ("fast high-context model tier", "stages 1-6", "before committing production resources"),
+        ("ban gacha-rolling", "5-8", "cliches", "ban them"),
+        ("before art direction", "non-art", "real-world constraint", "evidence"),
+        ("universe and product bible", "deserve to exist", "hidden rules", "audience tension",
+         "technical mechanics", "creative taste", "scale"),
+        ("three genuinely distinct approaches", "coldwater", "first principles", "cut gimmicks",
+         "real competitor", "8/10", "11/10", "rival studio ceo gate", "independent blind review"),
+        ("world rule", "visual", "camera", "audio", "engineering", "video-editing-taste"),
+        ("cheapest falsifier", "failure threshold", "run the smallest real-world test",
+         "evidence", "hold production", "scale only after a pass"),
+    )
+    for i, (section, terms) in enumerate(zip(sections, required)):
+        normalized = " ".join(section.lower().split())
+        for term in terms:
+            if term not in normalized:
+                errors.append(f"CONCEPT_REQUIREMENT:{i}:{term}")
+    return errors
+
+
+def check_concept_mirrors(root: Path, bases: list[Path]) -> list[str]:
+    """Check both direct installs and copies bundled with the parent skill."""
+    source = root / CONCEPT_PATH
+    if not source.is_file():
+        return ["MISSING_CONCEPT_SOURCE"]
+    expected = source.read_bytes()
+    errors = []
+    for i, base in enumerate(bases, 1):
+        for path in (Path(CONCEPT_SKILL, "SKILL.md"), Path("proof-loop") / CONCEPT_PATH):
+            copy = base / path
+            if not copy.is_file() or copy.read_bytes() != expected:
+                errors.append(f"MIRROR_DRIFT:{i}:{path.as_posix()}")
+    return errors
+
+
 def check_bundled_skills(root: Path) -> list[str]:
     """Bundled skills stay small, pure ASCII, trigger-led, and stackable (never slash-locked)."""
     errors: list[str] = []
@@ -415,6 +467,8 @@ def check_bundled_skills(root: Path) -> list[str]:
         if len(raw) >= BUNDLED_SKILL_MAX_UTF8_BYTES:
             errors.append(f"BUNDLED_SKILL_OVERSIZE:{rel}:{len(raw)}_bytes")
         text = raw.decode("utf-8", errors="replace")
+        if skill_dir.name == CONCEPT_SKILL:
+            errors.extend(check_concept_bootstrap(text.replace("\r\n", "\n")))
         fm = parse_frontmatter(text)
         if fm is None:
             continue  # reported by check_skill_frontmatter
@@ -460,6 +514,8 @@ def check_command_guide(root: Path) -> list[str]:
     orch_ref = root / "references" / "orchestrator.md"
     if orch_ref.is_file():
         ref_text = orch_ref.read_text(encoding="utf-8")
+        if f"](../{CONCEPT_PATH.as_posix()})" not in ref_text or "fast high-context model tier" not in ref_text:
+            errors.append("MISSING_CONCEPT_ROUTE:references/orchestrator.md")
         for name, pattern in PINNED_TASK_LIST_REFERENCE_PATTERNS.items():
             if not pattern.search(ref_text):
                 errors.append(f"MISSING_PINNED_TASK_LIST_RULE:references/orchestrator.md:{name}")
@@ -678,9 +734,12 @@ def check_privacy_hygiene(root: Path) -> list[str]:
         except UnicodeDecodeError:
             continue
         rel = path.relative_to(root).as_posix()
+        if path == root / CONCEPT_PATH and re.search(r"\b(?:gemini|claude|gpt|model[_-]id)\b", text, re.I):
+            errors.append(f"PRIVACY_LEAK:{rel}:named_model")
         for category, pattern in PRIVACY_HYGIENE_PATTERNS.items():
             for match in pattern.finditer(text):
-                errors.append(f"PRIVACY_LEAK:{rel}:{category}:{match.group(0)}")
+                value = "[redacted]" if category in {"credential_token", "assigned_secret"} else match[0]
+                errors.append(f"PRIVACY_LEAK:{rel}:{category}:{value}")
     return errors
 
 
@@ -729,6 +788,8 @@ def main(argv: list[str] | None = None) -> int:
         default=Path(__file__).resolve().parent.parent,
         help="Path to the proof-loop repository root.",
     )
+    parser.add_argument("--mirror-base", type=Path, action="append",
+                        help="Check both concept skill copies under this skills directory. Repeat per install.")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     if not root.is_dir():
@@ -736,6 +797,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     results = run_all_checks(root)
+    if args.mirror_base:
+        drift = check_concept_mirrors(root, args.mirror_base)
+        results["concept_mirrors"] = drift
+        print(f"MIRROR_PARITY: {'FAIL' if drift else 'PASS'} ({len(args.mirror_base)} checked)")
     total_errors = sum(len(v) for v in results.values())
     for check_name, errors in results.items():
         status = "PASS" if not errors else "FAIL"

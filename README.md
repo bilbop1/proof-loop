@@ -171,7 +171,7 @@ say so.
 
 ## What's actually inside (and what loads)
 
-Only [SKILL.md](SKILL.md) loads by default so your chat stays fast. The small skills in `skills/` load only when you say their phrase, and the guides and prompt library in `library/` and `references/` load only when a task actually needs them.
+Only [SKILL.md](SKILL.md) loads by default so your chat stays fast. Commands load their own skills. Creative work also pulls in the relevant guides when you start a concept or review an edit.
 
 Quick sneak peek of what's inside [library/phrases.md](library/phrases.md) and [library/posts.md](library/posts.md):
 
@@ -185,7 +185,7 @@ Full map:
 
 - [START-HERE.md](START-HERE.md): calm 5-step First Win guide with narrow starter permissions.
 - [SKILL.md](SKILL.md): the all-in-one progressive skill (auto-detects Stage 1 vs Stage 3).
-- [skills/](skills/): four on-demand skills. [catch-up](skills/catch-up/SKILL.md), [full-stop](skills/full-stop/SKILL.md), read-only [genie](skills/genie/SKILL.md), and [video-editing-taste](skills/video-editing-taste/SKILL.md) for checking how shots fit together.
+- [skills/](skills/) includes [catch-up](skills/catch-up/SKILL.md), [full-stop](skills/full-stop/SKILL.md) and read-only [genie](skills/genie/SKILL.md). Use [deep-concept-bootstrap](skills/deep-concept-bootstrap/SKILL.md) to test a new creative idea before production and [video-editing-taste](skills/video-editing-taste/SKILL.md) to check how shots fit together.
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.
