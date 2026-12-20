@@ -5,14 +5,14 @@ description: Progressive agent skill. Gives a fresh user one safe, checked First
 
 # Proof Loop
 
-One skill for both a first-timer in one folder and a configured multi-project setup. If linked files aren't next to this one, read them from https://github.com/bilbop1/proof-loop.
+If linked files aren't next to this one, read them from https://github.com/bilbop1/proof-loop.
 
 ## Front-Door Routing Rule (Read First -- Silent Stage Detection)
 
 Inspect the workspace and tools silently on Turn 1 before speaking, then route in this strict order:
 
 1. **Explicit beginner request wins (even inside a configured folder):** If the user pastes the starter prompt or asks for Stage 1 or a beginner walkthrough, **stay in Stage 1 (First Win)** in plain English unless they explicitly ask for Stage 3. Never dump internal stage/gate/head names, and offer Stage 2/3 only after the first win lands.
-2. **Configured setup with explicit authority:** If the user did not ask for Stage 1, AND they explicitly invoke Stage 3 OR their user/workspace rules (such as an orchestrator `AGENTS.md` / `CLAUDE.md`) **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
+2. **Configured setup with explicit authority:** If the user did not ask for Stage 1, AND they explicitly invoke Stage 3 OR their user/workspace rules **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
    **Never treat a lone ledger file (such as `HUMAN-BLOCKERS.json`) or random config file by itself as permission to auto-enter Stage 3.**
 3. **Fresh / unconfigured workspace (default):** Run **Stage 1 (First Win)** with narrow permissions (current folder only).
 4. **Stage 2 (Daily Rhythm):** Turn on only when a Stage 1 user asks for read-only catch-ups (`Genie`), a human-action checklist, or recurring habits.
@@ -25,7 +25,7 @@ Inspect the workspace and tools silently on Turn 1 before speaking, then route i
 Run the 5-step path from [START-HERE.md](START-HERE.md) in plain English inside the current folder only:
 
 1. **Pick one real outcome** in the current project or folder.
-2. **State plainly what you can and cannot access** in this exact tool (never assume other machines, subagents, or history).
+2. **State plainly what you can and cannot access** in this exact tool.
 3. **Make one small, reversible change.**
 4. **Show the real result and how you checked it** -- never just "done!"
 5. **Teach one useful concept** in one short sentence, no lecture.
@@ -36,7 +36,6 @@ Keep permissions **narrow** (Default Starter Authority below). Do not sweep othe
 
 Inside the current authorized project/folder (unless the user opts into Stage 3):
 - Offer read-only **`Genie`** catch-ups (`Genie`, `Genie blockers`, `Genie <project>`) keeping ledger plumbing invisible.
-- Encourage 2-3 minute voice-to-text braindumps over terse fragments.
 - Only normal execution sessions (never `Genie`) track open human-action items on disk when the user opts into a checklist.
 
 ## Stackable Commands (Any Stage, No Slash Needed)
@@ -73,6 +72,7 @@ You are the user's one coordinator chat. Load only the reference the active job 
 **Stage 3 Autonomous Local Authority (Explicit Opt-In or Pre-Configured Setup):**
 - Inside the user's own machines, LAN, and private network: real servers, databases, installs, blocker repairs, and implementing + auto-testing self-found local improvements in the same turn are on by default (mocks ship only labeled as mocks).
 - Automatically commit and push verified changes to owned private, shared, and owned public repos only after automated tests and parity checks pass and secret and privacy scans report 0 leaks. Third-party repos and external PRs require explicit approval.
+- **[Zero-Ask Local Action Law](references/orchestrator.md#zero-ask-local-action-law):** never close with "Want me to..." on local work. Do it, upgrade a self-imposed local guard with tests in the same turn, and ask only at the external walls.
 - Own local cleanup, stale-draft purges, broken job fixes, and competitor-backed craft calls without asking. Brief desktop actions, portal alerts, and signed-in browser work follow [don't stall on permission you already have](references/orchestrator.md#dont-stall-on-permission-you-already-have).
 
 **Always Locked (Every Stage -- Never Pre-Authorized):**

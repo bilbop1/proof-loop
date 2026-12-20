@@ -175,6 +175,61 @@ class InstructionBudgetTests(unittest.TestCase):
             proc = _run_verify(reworded)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_zero_ask_local_action_law_is_pinned_with_negative_controls(self) -> None:
+        self.assertEqual(_run_verify(REPO_ROOT).returncode, 0)
+        reference_removals = {
+            "heading": "## Zero-Ask Local Action Law",
+            "stage_3_only": "Stage 3 only, once local authority is active",
+            "hard_ban_on_closers": "Hard ban on permission-seeking closers",
+            "want_me_to": '"Want me to..."',
+            "should_i": '"Should I..."',
+            "standing_by": '"Standing by on your word..."',
+            "let_me_know": '"Let me know if you want me to..."',
+            "local_lock_is_not_a_wall": "A local script lock is not an external wall",
+            "upgrade_guard_same_turn": "upgrade the local guard with tests and run it in the same turn",
+            "five_external_walls": "Ask only at the five external walls",
+            "self_check": "Reread the last line of the reply",
+        }
+        skill_removals = {
+            "route": "#zero-ask-local-action-law)",
+            "names_the_law": "Zero-Ask Local Action Law",
+            "bans_want_me_to": 'never close with "Want me to..."',
+            "upgrade_guard_same_turn": "upgrade a self-imposed local guard with tests in the same turn",
+            "ask_only_at_walls": "ask only at the external walls",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, removals in (("references/orchestrator.md", reference_removals), ("SKILL.md", skill_removals)):
+                for name, phrase in removals.items():
+                    with self.subTest(doc=rel, removed=name):
+                        bad_root = _copy_repo(Path(tmp) / f"{Path(rel).stem}-{name}")
+                        doc = bad_root / rel
+                        original = doc.read_text(encoding="utf-8")
+                        self.assertIn(phrase, original)
+                        doc.write_text(original.replace(phrase, "REMOVED"), encoding="utf-8")
+                        proc = _run_verify(bad_root)
+                        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                        self.assertIn(f"MISSING_ZERO_ASK_LAW:{rel}:{name}", proc.stdout)
+
+            # Deleting the whole reference file fails closed too.
+            gone = _copy_repo(Path(tmp) / "gone")
+            (gone / "references" / "orchestrator.md").unlink()
+            proc = _run_verify(gone)
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            self.assertIn("MISSING_ZERO_ASK_LAW:references/orchestrator.md:file", proc.stdout)
+
+            # A harmless reword outside the pinned phrases still passes.
+            reworded = _copy_repo(Path(tmp) / "reworded")
+            doc = reworded / "references" / "orchestrator.md"
+            original = doc.read_text(encoding="utf-8")
+            updated = original.replace(
+                "Asking again is the defect, and it costs them a turn every time.",
+                "Asking a second time wastes one of their turns.",
+            )
+            self.assertNotEqual(original, updated)
+            doc.write_text(updated, encoding="utf-8")
+            proc = _run_verify(reworded)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_harmless_rephrasing_preserving_linked_behavior_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             rephrased_root = _copy_repo(Path(tmp) / "rephrased")

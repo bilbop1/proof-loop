@@ -187,6 +187,32 @@ CREATIVE_RELEASE_LAW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 CREATIVE_RELEASE_LAW_SKILL_ROUTE = "(references/orchestrator.md#creative-release-laws)"
 
+# Zero-Ask Local Action Law: local work is done, never offered. Only the external walls get a question.
+ZERO_ASK_LAW_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "heading": re.compile(r"^##\s+Zero-Ask\s+Local\s+Action\s+Law\s*$", re.IGNORECASE | re.MULTILINE),
+    "stage_3_only": re.compile(r"Stage\s+3\s+only,\s+once\s+local\s+authority\s+is\s+active", re.IGNORECASE),
+    "hard_ban_on_closers": re.compile(r"Hard\s+ban\s+on\s+permission-seeking\s+closers", re.IGNORECASE),
+    "want_me_to": re.compile(r"\"Want\s+me\s+to\.\.\.\"", re.IGNORECASE),
+    "should_i": re.compile(r"\"Should\s+I\.\.\.\"", re.IGNORECASE),
+    "standing_by": re.compile(r"\"Standing\s+by\s+on\s+your\s+word\.\.\.\"", re.IGNORECASE),
+    "let_me_know": re.compile(r"\"Let\s+me\s+know\s+if\s+you\s+want\s+me\s+to\.\.\.\"", re.IGNORECASE),
+    "local_lock_is_not_a_wall": re.compile(r"A\s+local\s+script\s+lock\s+is\s+not\s+an\s+external\s+wall", re.IGNORECASE),
+    "upgrade_guard_same_turn": re.compile(
+        r"upgrade\s+the\s+local\s+guard\s+with\s+tests\s+and\s+run\s+it\s+in\s+the\s+same\s+turn", re.IGNORECASE
+    ),
+    "five_external_walls": re.compile(r"Ask\s+only\s+at\s+the\s+five\s+external\s+walls", re.IGNORECASE),
+    "self_check": re.compile(r"Reread\s+the\s+last\s+line\s+of\s+the\s+reply", re.IGNORECASE),
+}
+ZERO_ASK_LAW_SKILL_ROUTE = "(references/orchestrator.md#zero-ask-local-action-law)"
+ZERO_ASK_LAW_SKILL_PATTERNS: dict[str, re.Pattern[str]] = {
+    "names_the_law": re.compile(r"Zero-Ask\s+Local\s+Action\s+Law", re.IGNORECASE),
+    "bans_want_me_to": re.compile(r"never\s+close\s+with\s+\"Want\s+me\s+to\.\.\.\"", re.IGNORECASE),
+    "upgrade_guard_same_turn": re.compile(
+        r"upgrade\s+a\s+self-imposed\s+local\s+guard\s+with\s+tests\s+in\s+the\s+same\s+turn", re.IGNORECASE
+    ),
+    "ask_only_at_walls": re.compile(r"ask\s+only\s+at\s+the\s+external\s+walls", re.IGNORECASE),
+}
+
 # One window: no public surface may tell the user to skip Genie or hop between threads by hand.
 ONE_WINDOW_SURFACES: tuple[str, ...] = ("README.md", "START-HERE.md", "SKILL.md", "references/orchestrator.md")
 THREAD_HOPPING_ADVICE_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -431,6 +457,16 @@ def check_command_guide(root: Path) -> list[str]:
                 errors.append(f"MISSING_CREATIVE_RELEASE_LAW:references/orchestrator.md:{name}")
         if CREATIVE_RELEASE_LAW_SKILL_ROUTE not in skill_text:
             errors.append("MISSING_CREATIVE_RELEASE_LAW:SKILL.md:route")
+        for name, pattern in ZERO_ASK_LAW_REFERENCE_PATTERNS.items():
+            if not pattern.search(ref_text):
+                errors.append(f"MISSING_ZERO_ASK_LAW:references/orchestrator.md:{name}")
+    else:
+        errors.append("MISSING_ZERO_ASK_LAW:references/orchestrator.md:file")
+    if ZERO_ASK_LAW_SKILL_ROUTE not in skill_text:
+        errors.append("MISSING_ZERO_ASK_LAW:SKILL.md:route")
+    for name, pattern in ZERO_ASK_LAW_SKILL_PATTERNS.items():
+        if not pattern.search(skill_text):
+            errors.append(f"MISSING_ZERO_ASK_LAW:SKILL.md:{name}")
     return errors
 
 

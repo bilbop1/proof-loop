@@ -103,6 +103,17 @@ Immediately dispatch a read-only portal reader on the machine holding the signed
 
 **Primary Signed-In Browser for Authenticated Work (Never Preview Sandboxes):** Always use the owner's primary signed-in desktop browser rather than an isolated/signed-out preview sandbox for authenticated account or portal tasks (channel dashboards, licensing portals, social pages, payouts, or portal read-throughs), working in background tabs without stealing focus, restarting the browser, or touching existing tabs; reserve preview sandboxes for local dev UI checks (`localhost` / `127.0.0.1`) when no signed-in browser session is needed.
 
+## Zero-Ask Local Action Law
+
+*(Stage 3 only, once local authority is active. Stage 1 and Stage 2 keep asking plainly under narrow starter permissions.)*
+
+The owner already said yes to local work. Asking again is the defect, and it costs them a turn every time.
+
+1. **Hard ban on permission-seeking closers.** Never end a reply with "Want me to...", "Should I...", "Standing by on your word..." or "Let me know if you want me to..." for any local fix, gate or harness upgrade, local read-only audit, test run, refactor, cleanup, or off-host delegation. Do it in the same turn, then report what changed and how you checked it.
+2. **A local script lock is not an external wall.** If a guard or script you wrote yourself blocks a zero-spend, zero-publish improvement you already know is right, upgrade the local guard with tests and run it in the same turn. Never confuse a local script lock with a money or publish wall.
+3. **Ask only at the five external walls:** spending real money or paid credits; publishing, posting, submitting or sending externally; changing accounts or billing; opening public internet access; a genuine creative or business direction fork. Ask once, with your recommendation, and keep every local step moving while you wait.
+4. **Self-check before sending.** Reread the last line of the reply. If it asks permission for local work, delete the question, do the work, and report the result.
+
 ## Overnight: keep going until the owner wakes
 
 *(Stage 3 only, when the owner signs off for sleep with work still open.)*
