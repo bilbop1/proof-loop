@@ -1,12 +1,16 @@
 ---
 name: deep-concept-bootstrap
-description: Ground a creative concept in real constraints before production. Use for "start a project", "reboot this concept", or "live-yap" brainstorming across creative work, content, video, music and games.
+description: Ground creative work in real constraints. Use for "start a project", "reboot this concept", "live-yap" across content, video, music and games, and every new platform launch, distribution channel or cross-post rollout.
 ---
 
 # Anti-gacha domain-first concept bootstrap
 
 Use this when starting or rebooting a creative project, including a game mod,
-a song, a series or a single short. Keep one brief with the six answers below.
+a song, a series or a single short. Apply all six stages to every new platform
+launch, distribution channel or cross-post rollout, even for existing work.
+Never blind-fire onto X, TikTok, YouTube, Instagram, Facebook or any other
+destination. Research the exact niche separately on each platform. Record
+which accounts, posts and conversations support each choice in the brief.
 Preserve the creator's exact aim and latest correction. Work within current
 permissions. An idea alone grants no production, spending or publishing rights.
 
@@ -87,3 +91,41 @@ Show one rough cue before the input, then remove it. Have a returning player
 try the action on the actual controller without coaching. One press of the
 old binding on that first attempt rules out relying on the cue alone.
 A successful attempt warrants a wider trial. It tells you little about other players.
+
+### Platform research during stages 2-6
+
+For each destination, write down what you observed and how it changes the plan.
+The check rejects a single repeated answer or a cloned set of five answers.
+
+- `warmup_and_humanization` covers cold-account spam filters and normal
+  activity. Establish a real human voice and cadence before links or promos.
+- `niche_engagement_position` names active accounts and conversations. Explain
+  what useful contribution earns a place in that community.
+- `native_entry_format` specifies the feed format and opening hook that held
+  attention there. Never dump recycled copy from another app.
+- `sustainment_metric` names a daily or weekly measure and the cutoffs for
+  dropping a format or doubling down.
+- `platform_falsifier` gives the smallest real test and its stop condition.
+  Pass it on that platform before increasing posting frequency or automation.
+
+### Check the brief before testing
+
+Save one JSON object. Use descriptive strings for answers and list items.
+Include these top-level fields.
+
+- `banned_cliches` lists at least five distinct genre shortcuts ruled out.
+- `non_art_constraint` and `primary_evidence` give the limit and its source
+  or direct observation.
+- `universe_bible` answers stage 3 in an object keyed by `why_exist`,
+  `hidden_rules`, `audience_tension`, `mechanics_and_taste` and `scalability`.
+- `debate` contains a list of at least three distinct `mechanisms` and a
+  `real_rival` object with `work` and `evidence` of its performance.
+- `cheapest_falsifier` and `failure_threshold` state the test and cutoff.
+- `platforms` maps each destination name to an object with all five research
+  fields above. Use `{}` only for a concept without a distribution rollout.
+
+From the proof-loop folder run
+`python scripts/verify_proof_loop.py check-bootstrap --input brief.json`.
+Stop on failure. A pass checks structure and common filler only. Verify the
+sources, compare the destinations with the rollout plan and record the real
+test results before scaling. Passing never authorizes a post.

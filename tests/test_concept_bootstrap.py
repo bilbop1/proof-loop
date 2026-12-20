@@ -17,7 +17,10 @@ class ConceptBootstrapTests(unittest.TestCase):
         self.assertEqual(check(text), [])
         for term in ("name: deep-concept-bootstrap", "description: Ground", "fast high-context model tier",
                      "ban them", "real-world constraint", "audience tension", "real competitor",
-                     "video-editing-taste", "failure threshold", "hold production"):
+                     "video-editing-taste", "failure threshold", "hold production",
+                     "platform launch", "distribution channel", "cross-post rollout", "Never blind-fire",
+                     "check-bootstrap --input", "warmup_and_humanization", "niche_engagement_position",
+                     "native_entry_format", "sustainment_metric", "platform_falsifier"):
             with self.subTest(term=term):
                 self.assertTrue(check(text.replace(term, "")))
         sections = text.split("\n## ")

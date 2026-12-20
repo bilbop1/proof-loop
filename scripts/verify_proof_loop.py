@@ -407,8 +407,11 @@ def check_concept_bootstrap(text: str) -> list[str]:
     # Restrict this skill to two plain YAML scalars so the verifier stays dependency-free.
     header = re.match(r'---\nname: deep-concept-bootstrap\ndescription: ([A-Za-z][^:#\n]*)\n---\n', text)
     if not header or not all(word in header[1].lower() for word in
-                             ("start", "reboot", "live-yap", "content", "video", "music", "game")):
+                             ("start", "reboot", "live-yap", "content", "video", "music", "game",
+                              "platform launch", "distribution channel", "cross-post rollout")):
         errors.append("CONCEPT_FRONTMATTER")
+    if "never blind-fire" not in text.lower():
+        errors.append("CONCEPT_PLATFORM_RESEARCH")
     sections = re.split(r"^## ", text, flags=re.M)[1:]
     if len(sections) != 7 or not sections[0].startswith("Fast live-yap") or any(
         not section.startswith(f"{i}. ") for i, section in enumerate(sections[1:], 1)
@@ -424,7 +427,9 @@ def check_concept_bootstrap(text: str) -> list[str]:
          "real competitor", "8/10", "11/10", "rival studio ceo gate", "independent blind review"),
         ("world rule", "visual", "camera", "audio", "engineering", "video-editing-taste"),
         ("cheapest falsifier", "failure threshold", "run the smallest real-world test",
-         "evidence", "hold production", "scale only after a pass"),
+         "evidence", "hold production", "scale only after a pass", "check-bootstrap --input",
+         "warmup_and_humanization", "niche_engagement_position", "native_entry_format",
+         "sustainment_metric", "platform_falsifier"),
     )
     for i, (section, terms) in enumerate(zip(sections, required)):
         normalized = " ".join(section.lower().split())
@@ -452,6 +457,14 @@ def check_concept_mirrors(root: Path, bases: list[Path]) -> list[str]:
 def check_bundled_skills(root: Path) -> list[str]:
     """Bundled skills stay small, pure ASCII, trigger-led, and stackable (never slash-locked)."""
     errors: list[str] = []
+    parent = root / "SKILL.md"
+    if parent.is_file() and not any(
+        CONCEPT_PATH.as_posix() in line and all(
+            term in line.lower() for term in ("platform launch", "distribution channel", "cross-post rollout")
+        )
+        for line in parent.read_text(encoding="utf-8").splitlines()
+    ):
+        errors.append("MISSING_CONCEPT_PLATFORM_ROUTE")
     for required in REQUIRED_BUNDLED_SKILLS:
         if not (root / "skills" / required / "SKILL.md").is_file():
             errors.append(f"MISSING_BUNDLED_SKILL:skills/{required}/SKILL.md")
@@ -790,7 +803,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--mirror-base", type=Path, action="append",
                         help="Check both concept skill copies under this skills directory. Repeat per install.")
+    sub = parser.add_subparsers(dest="command")
+    bootstrap = sub.add_parser("check-bootstrap", help="Check a concept or platform-entry brief")
+    bootstrap.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     args = parser.parse_args(argv)
+    if args.command == "check-bootstrap":
+        if __package__:
+            from .bootstrap_brief import run_bootstrap
+        else:
+            from bootstrap_brief import run_bootstrap
+        return run_bootstrap(args)
     root = args.root.resolve()
     if not root.is_dir():
         print(f"FAIL: repository root does not exist: {root}", file=sys.stderr)

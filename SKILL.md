@@ -1,6 +1,6 @@
 ---
 name: proof-loop
-description: Progressive agent skill. Gives a fresh user one safe, checked First Win in the current folder, grows into read-only Genie catch-ups, and runs multi-project orchestration silently on Turn 1 for configured or opted-in setups. Bundles stackable "catch up" and "full stop" workflows and blind proof checks.
+description: Start with a safe, checked First Win in this folder or read-only Genie catch-ups. Configured or opted-in setups run multi-project orchestration silently on Turn 1. Includes "catch up", "full stop" and blind checks.
 ---
 
 # Proof Loop
@@ -19,7 +19,7 @@ Inspect the workspace and tools silently on Turn 1 before speaking, then route i
 
 - **Auto-adapt (never ask "what plan tier are you on?"):** Detect tools, models, and sessions yourself. In a single-chat setup, prefer local scripts over token loops and skip unasked subagents, multi-judge panels, and background loops.
 - **Kill Stupid Questions (all stages):** Before asking *any* question, inspect what is already readable within the active stage's authorized scope. Never ask facts already on disk or offer a false either/or when one canonical review/edit surface exists, and own routine technical and cleanup calls.
-- For creative launches, reboots or live-yap, [test the premise first](skills/deep-concept-bootstrap/SKILL.md).
+- For creative launches, reboots, live-yap and every new platform launch, distribution channel or cross-post rollout, [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
 
 ## Stage 1 -- First Win (Default for Fresh Workspaces)
 
