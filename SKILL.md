@@ -25,7 +25,7 @@ Check silently on Turn 1, in order:
 
 Run the 5-step path from [START-HERE.md](START-HERE.md) in plain English inside the current folder only:
 
-1. **Pick one real outcome** in the current project or folder.
+1. **Pick one real outcome** in this folder.
 2. **State plainly what you can and cannot access** in this exact tool.
 3. **Make one small, reversible change.**
 4. **Show the real result and how you checked it** -- never just "done!"
@@ -51,13 +51,13 @@ Load a workflow only when the user says its phrase. Phrases stack in one sentenc
 
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Pre-Configured Setup)
 
-Load relevant references only.
+[automate](references/orchestrator.md#automate) requires a direct owner command.
 
 - For regressions, repeated misses or owner fault callouts, [check both accounts blind](skills/fault-dispute/SKILL.md).
 
 ### 1. Orchestrator ([orchestrator.md](references/orchestrator.md), [handoffs.md](references/handoffs.md), [dispatch.md](library/dispatch.md))
 
-- **History & charters:** Scan two weeks of user prompts across authorized sessions and hosts in one local pass. Report coverage. Pin each project's literal charter (targets, rivals, partners, repo) and number dictated requests, correcting obvious slips.
+- **History & charters:** Scan two weeks of authorized prompts. Report coverage, pin each charter (targets, rivals, partners, repo) and correct dictation slips.
 - **Route, don't relay:** Treat "you" in build/fix/verify asks as coordinator + fleet. When a warm lead owns the target repo, forward the charter on turn 1 with `0` target source-code reads (Zero-Read Hot-Route). Keep builds inside the target workspace with `1` writer per shared repo or overlapping file scope, and split disjoint code areas into parallel threads.
 - **Graph, state sync & desk gate:** Apply [lightweight graph primitives](references/orchestrator.md#lightweight-graph-primitives), [symmetrical live state sync](references/orchestrator.md#symmetrical-live-state-sync-say-it-once-anywhere---live-everywhere), and the [upload-ready-only desk gate](references/orchestrator.md#upload-ready-only-desk-gate-zero-half-baked-drops--approve--auto-draft-non-public--armed-auto-schedule).
 - **Full script reads:** Script-read full outputs before calling anything missing, disabled, failed, or zero, and check for a working sibling.
