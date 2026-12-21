@@ -5,10 +5,12 @@ import sys
 import unicodedata
 
 if __package__:
-    from .intent_rules import RULES
+    from .intent_rules import BOARD_SURFACES, RULES
 else:
-    from intent_rules import RULES
+    from intent_rules import BOARD_SURFACES, RULES
 
+BOARD = re.compile(r"\b(?:(?:my|the)\s+)?board\b", re.I)
+BOARD_DESCRIPTION = f"all owner-facing blocker surfaces ({', '.join(BOARD_SURFACES)})"
 TIERS = ("risk", "delivery", "release", "recurring", "trial", "infra")
 LOCAL_ACTIONS = {"inspect", "prepare", "repair", "test", "review"}
 WALLS = ("spend", "publish", "send", "account_change", "billing_change", "public_exposure", "delete")
@@ -48,7 +50,7 @@ def decode(text, context="", rules=RULES):
             key = "[Brainstorm]"
         else:
             key = "[Build]"
-        groups[key].append(part)
+        groups[key].append(BOARD.sub(lambda _: BOARD_DESCRIPTION, part))
     return {"topics": {k: v for k, v in groups.items() if v},
             "paid_api_blocked": bool(re.search(r"\b(?:don['’]?t|do not|never)\s+spend\s+(?:via|using|with)\s+api\s+keys?\b", text, re.I)),
             "preserve_locked": True,
@@ -64,7 +66,10 @@ def intake(text, *, source, context=""):
     match = SCOPE.fullmatch(text)
     if source == "owner" and match and not INCIDENTAL.search(match[1] or ""):
         scope = match[1] or ""
-        if scope:
+        # The task register uses a stable scope key, independent of display names.
+        if BOARD.fullmatch(scope):
+            scope = "board"
+        elif scope:
             scope = next(iter(decode(scope, context)["topics"].values()))[0]
         result.update(mode="automate", scope=scope)
     return result

@@ -281,4 +281,6 @@ Require strictly true individual checks and fresh positive session and weekly ba
 
 ### Verbiage Decoder
 
+"Board" means every owner-facing blocker surface together. For "get it off my board", record the decision in the blocker ledger, refresh all views and task lists, and verify the item has left each active list. Preserve its history and any holds. A display change grants no permission to perform the underlying action.
+
 Apply a trusted local table of phrase, correction and context before routing. Separate urgent bugs, builds and ideas. Preserve locked work during a pivot. Keep paid API restrictions distinct from authorized inspection. Never put private vocabulary into shared files.

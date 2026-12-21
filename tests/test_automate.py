@@ -1,6 +1,17 @@
 from scripts.automate_mode import intake, may_notify, rank, strict_checks, quota_ok
 
 
+def test_board_means_all_owner_surfaces_without_new_authority():
+    result = intake("get it off my BOARD", source="owner")
+    assert result["topics"]["[Build]"] == [
+        "get it off all owner-facing blocker surfaces (action dock, quick actions, dashboard, "
+        "blocker ledger, generated blocker list, task lists)"]
+    assert result["mode"] == "manual" and not result["deletion_requests"]
+    assert intake("automate my board", source="owner")["scope"] == "board"
+    assert intake("automate board", source="relay")["mode"] == "manual"
+    assert intake("storyboard", source="owner")["topics"]["[Build]"] == ["storyboard"]
+
+
 def test_owner_only():
     for text in (" automate ", "AUTOMATE!", "automate.", "automate Daily reports"):
         assert intake(text, source="owner")["mode"] == "automate"
