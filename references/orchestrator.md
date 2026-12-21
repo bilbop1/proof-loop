@@ -76,6 +76,25 @@ The top priority gets the agents and machines first. If something's blocking it,
 
 If a reply goes missing, [trace where it landed](handoffs.md) before sending it again.
 
+### Program budget
+
+After Unit 1, before every wave and whenever the plan changes, run `python scripts/verify_proof_loop.py check-program-budget --input budget.json`. Exit 2 holds the wave. Exit 0 covers only this projection and the named constraints. Keep independent QA and final release checks.
+
+```json
+{
+  "target_min_total": 30, "planned_total_units": 3,
+  "completed_units": [{"id": "a", "value": 10, "location": "north/path"}],
+  "planned_units": [{"id": "b", "location": "south/road", "tags": ["hero"]},
+                    {"id": "c", "location": "north/bridge"}],
+  "banned_items": ["north/old"], "required_slots": ["hero"], "min_distinct_groups": 2
+}
+```
+
+- Supply the first six fields even when both constraint lists are empty. Count each unique unit once. Put only measured, certified units in completed_units. Planned values default to their mean. Above 120% of that mean, cite a completed unit by `proven_format_sample_id` with the same explicit `format`, `qa_passed: true` and at least the expected value.
+- Enter a known, non-overlapping allowance once as optional positive `fixed_total`. Only completed units count as banked. The needed count adds the remaining gap rounded up in units at the remaining plan's mean pace, or observed pace when exhausted. Optional `unit_label` labels progress.
+- Copy actual locations, corridors and asset IDs from the proposed inputs. With exclusions each unit needs a `location`, `corridor` or nonempty `asset_ids` list. Checks ignore case and slash style, including a separate location and corridor joined together. Recheck when a reservation receives a route.
+- Slots match an ID, `slot` or member of `tags`. Count distinct `group` names or first location segments with `min_distinct_groups`. Set `expected_group` per unit or map whole ID tokens with `group_aliases` (for example `{"n": "north"}` for `b_n`). The declared group and location must agree with the expectation.
+
 ### One window, zero thread-dancing
 
 The user stays in one chat. They never click through threads to find out where something stands, and the coordinator never tells them to go open one. The work still runs inside the project that owns it. The coordinator does the walking.

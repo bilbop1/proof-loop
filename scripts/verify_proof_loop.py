@@ -807,11 +807,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mirror-base", type=Path, action="append",
                         help="Check both concept skill copies under this skills directory. Repeat per install.")
     sub = parser.add_subparsers(dest="command")
+    budget = sub.add_parser("check-program-budget", help="Check the whole plan after Unit 1 and before every wave")
+    budget.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     bootstrap = sub.add_parser("check-bootstrap", help="Check a concept or platform-entry brief")
     bootstrap.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     dispute = sub.add_parser("check-dispute", help="Check blind testimony, ruling and permanent fix")
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     args = parser.parse_args(argv)
+    if args.command == "check-program-budget":
+        if __package__:
+            from .program_budget import run_program_budget
+        else:
+            from program_budget import run_program_budget
+        return run_program_budget(args)
     if args.command == "check-dispute":
         if __package__:
             from .fault_dispute import run_dispute
