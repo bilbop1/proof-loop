@@ -200,6 +200,8 @@ Full map:
 ## Testing & self-check (maintainers)
 
 - **Test with a real first-timer:** Run the 5-question [Real-Beginner Check](references/first-win-test.md) with someone who has never built with AI before.
+- **Check prompt and memory size locally** with Python 3.11+ and `python scripts/context_hygiene.py .`. Add `--home PATH` with the expanded home directory path to include global settings and memory indexes. Use `--strict` for a nonzero exit on warnings. Invalid or unreadable inputs exit 2. Results include local paths and counts, so keep reports private.
+- Root instructions have a 4,500-byte budget. Memory indexes warn above 200 lines or 12,000 bytes. Token counts estimate bytes divided by four. The scanner flags identical instruction copies, memory folders untouched for over 30 days, literal credential patterns and missing local permission targets. It never executes permission rules or changes files.
 - **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, every bundled skill in `skills/` (plain ASCII, a name and a trigger description, never locked to a slash command), the one-window command table, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
 
 Keep your own chats private. Nothing personal belongs in a public project folder, and the skill tells your assistant the same.
