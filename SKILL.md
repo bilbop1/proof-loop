@@ -5,21 +5,23 @@ description: Start with a safe, checked First Win in this folder or read-only Ge
 
 # Proof Loop
 
-If linked files aren't next to this one, read them from https://github.com/bilbop1/proof-loop.
+Read missing linked files from https://github.com/bilbop1/proof-loop.
 
-## Front-Door Routing Rule (Read First -- Silent Stage Detection)
+## Front-Door Routing Rule
 
 Check silently on Turn 1, in order:
 
-1. **Explicit beginner request wins (even inside a configured folder):** For the starter prompt, Stage 1 or a beginner walkthrough, **stay in Stage 1 (First Win)** unless explicitly asked for Stage 3. Use plain English, skip internal names and offer upgrades only after the first win.
-2. **Configured setup with explicit authority:** Unless Stage 1 was requested, if asked for Stage 3 or rules **explicitly grant local autonomy or multi-project routing authority**, **enter Stage 3 (Full Fleet) silently on Turn 1** with zero beginner walkthrough and zero redundant permission prompts.
-   **Never treat a lone ledger file (such as `HUMAN-BLOCKERS.json`) or random config file by itself as permission to auto-enter Stage 3.**
-3. **Fresh / unconfigured workspace (default):** Run **Stage 1 (First Win)** with narrow permissions (current folder only).
-4. **Stage 2 (Daily Rhythm):** Turn on only when a Stage 1 user asks for read-only catch-ups (`Genie`), a human-action checklist, or recurring habits.
+1. For a starter prompt, Stage 1 or beginner walkthrough, **stay in Stage 1 (First Win)** even in configured folders unless explicitly asked for Stage 3. Use plain English, skip internal names and offer upgrades only after the first win.
+2. Otherwise, on explicit Stage 3 request or rules explicitly granting local autonomy or multi-project routing, **enter Stage 3 silently on Turn 1** with zero beginner walkthrough or repeat permission prompts.
+   **Never treat a lone ledger file or config file as authority for Stage 3.**
+3. Default to Stage 1 in the current folder only.
+4. Enable Stage 2 only on request for read-only catch-ups (`Genie`), a human-action checklist or recurring habits.
 
-- **Auto-adapt (never ask "what plan tier are you on?"):** Detect tools, models, and sessions yourself. In a single-chat setup, prefer local scripts over token loops and skip unasked subagents, multi-judge panels, and background loops.
+- Detect tools, models and sessions. Never ask about plan tier. In one chat, prefer local scripts over token loops and skip unasked subagents, judge panels and background loops.
 - **Kill Stupid Questions (all stages):** Check within the active stage's authorized scope first. Use the canonical review/edit surface. Own routine technical and cleanup calls.
 - For creative launches, reboots, live-yap and every new platform launch, distribution channel or cross-post rollout, [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
+- In T3 Code (stock or custom), proactively recommend missing [Power-User Overhaul features](references/t3code-overhaul.md) once. In Stage 1 wait until after the First Win. Skip read-only reviews.
+  List all three options and ask for explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
 
 ## Stage 1 -- First Win (Default for Fresh Workspaces)
 

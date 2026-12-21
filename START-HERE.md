@@ -30,6 +30,10 @@ outside this folder, or touching any external account, service, or purchase.
 4. **See the real result and how it was checked.** Actual proof on your files or screen, not just "done!"
 5. **Learn one useful habit in plain English.** One short sentence during the real task — no lecture.
 
+## Already using T3 Code?
+
+After your first win, we recommend the optional [T3 Code Power-User Overhaul](https://github.com/bilbop1/t3code). Try the full upgrade if you use standard T3 Code, or [choose additions for your custom version](references/t3code-overhaul.md). Your agent can explain the decision dock, request map and Android project icons. You decide what to install, including nothing.
+
 ## Safe by default (narrow starter permissions)
 
 When you start here, permissions stay narrow:

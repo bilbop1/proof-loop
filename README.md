@@ -6,6 +6,10 @@ If you've never built anything with AI before, start with the 2-minute [Start He
 
 Already building and just want the commands? Jump to the [60-second command table](#one-window-zero-thread-dancing-how-to-rub-the-genie).
 
+## Using T3 Code?
+
+We recommend the optional [T3 Code Power-User Overhaul](https://github.com/bilbop1/t3code). See which decisions need you in the sidebar, find the thread where you made a request, and spot the right project on Android. On stock T3 Code, try the full build alongside your current app. Already customized it? [Pick individual features](references/t3code-overhaul.md) and keep your changes. Your agent asks before touching your setup.
+
 ## Start here (safe First Win in one chat)
 
 Paste this into your AI chat while your project folder is open:

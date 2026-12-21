@@ -50,6 +50,8 @@ Link evidence in the private workspace. Keys, customer info and full chat logs s
 
 ## Before you walk away
 
+On shared, jointly owned repos, have agents review partner PRs directly on GitHub and merge clean, tested changes within existing authority so the owner never has to relay messages.
+
 Make sure the next agent knows what it may spend or change and when to stop. For each open question, write what would settle it. If repeated attempts keep showing the same problem, save the best checked version plus one failing example and move on to a different check.
 
 Ask which jobs are actually running and where their answers will show up. If an agent can't keep working after you close the chat, it should say so while you're still there.
