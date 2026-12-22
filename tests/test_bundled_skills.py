@@ -18,7 +18,7 @@ TRIGGERS = {
     "catch-up": ('"catch up"', '"catchup"', '"where are we on this"', '"resume this thread"'),
     "full-stop": ('"full stop"', '"finish this up"', '"get this ready to merge"', '"get this ready to ship"'),
 }
-COMMANDS = ("catch up", "full stop", "blind test", "coldwater", "Genie", "Genie blockers", "good night")
+COMMANDS = ("catch up", "full stop", "blast radius", "blind test", "coldwater", "Genie", "Genie blockers", "good night")
 
 
 def _copy_repo(dst: Path) -> Path:
@@ -81,7 +81,7 @@ class BundledSkillTests(unittest.TestCase):
             with self.subTest(skill=name):
                 path = REPO_ROOT / "skills" / name / "SKILL.md"
                 self.assertTrue(path.is_file(), f"Missing {path}")
-                raw = path.read_bytes()
+                raw = path.read_bytes().replace(b"\r\n", b"\n")  # Measure the published LF bytes.
                 self.assertEqual([b for b in raw if b > 127], [], f"{name} is not pure ASCII")
                 low, high = SIZE_BOUNDS[name]
                 self.assertTrue(low <= len(raw) <= high, f"{name} is {len(raw)} B, expected {low}-{high} B")
@@ -119,7 +119,7 @@ class BundledSkillTests(unittest.TestCase):
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
         self.assertIn("[PASS] one_window (0 issues)", proc.stdout)
-        self.assertIn("BUNDLED_SKILLS: 6", proc.stdout)
+        self.assertIn("BUNDLED_SKILLS: 7", proc.stdout)
         self.assertIn("PRIVACY_HITS: 0", proc.stdout)
 
     def test_readme_one_window_command_table_and_no_thread_hopping(self) -> None:

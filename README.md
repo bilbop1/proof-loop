@@ -44,10 +44,11 @@ You stay in one chat. Say it in plain English and it gets done, in this folder o
 
 | Say | What happens | Best for |
 | --- | --- | --- |
-| `catch up` | Checks what's really true on old work. Dead work gets closed and put away, leftover schedules included. Live work gets refreshed and summed up in four bullets. | Anything gone quiet. |
+| `catch up` | Checks old work, retires abandoned tasks and schedules, then summarizes live work in four bullets. | Anything gone quiet. |
 | `full stop` | Builds one task, proves it, gets an independent look, and opens the pull request or a private draft. Then it stops. It never merges, publishes, or spends. | One clear task. |
+| `blast radius` | [Trace what could break](skills/blast-radius/SKILL.md), test it and trim the change. | Risky edits before release. |
 | `blind test` | Optional. Shippable work is already compared blind against the best real rival and your previous best before you see it. Say it only to pit two options head to head. | Settling A versus B yourself. |
-| `coldwater` | Pushes back on a big plan first: how it most likely fails, your real numbers, and the smallest test that could prove it wrong. | An idea you're excited about. |
+| `coldwater` | Uses your numbers to find the likeliest failure and the smallest test that could expose it. | A big plan. |
 | `Genie` | Strictly read-only "what did I miss?" across everything you've given it access to. | Mornings, or after time away. |
 | `Genie blockers` | Strictly read-only list of only what's waiting on your click, eyes, or go-ahead. | Just your own to-do list. |
 | `good night` | Keeps already-authorized local work moving overnight. Money, posting, and accounts wait for you. Stage 3 only. | Signing off with work still open. |
@@ -120,6 +121,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 
 - **First-timer start.** Open [START-HERE.md](START-HERE.md) and paste the Stage 1 prompt.
 - **Prompts only.** Open [phrases.md](library/phrases.md), copy a line, paste it into any chat.
+- **Repeated research.** Keep [a project wiki](references/llm-wiki.md) with source links, open contradictions and dates for the last checks.
 - **Blind tests only.** Hand your assistant [comparisons.md](references/comparisons.md) and the thing you want tested.
 - **YouTube channel only.** Hand your assistant [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".

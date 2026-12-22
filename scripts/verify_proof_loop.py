@@ -112,10 +112,11 @@ MAX_PHYSICAL_LINE_CHARS = 600
 
 CONCEPT_SKILL = "deep-concept-bootstrap"
 CONCEPT_PATH = Path("skills", CONCEPT_SKILL, "SKILL.md")
-REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", "fault-dispute", CONCEPT_SKILL)
+REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", "fault-dispute", "blast-radius", CONCEPT_SKILL)
 STACKABLE_COMMANDS: tuple[str, ...] = (
     "catch up",
     "full stop",
+    "blast radius",
     "blind test",
     "coldwater",
     "Genie",
@@ -309,7 +310,7 @@ def iter_repo_files(root: Path) -> list[Path]:
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in (".git", "__pycache__"))
         for name in sorted(filenames):
-            if name.endswith(".pyc"):
+            if name == ".git" or name.endswith(".pyc"):
                 continue
             files.append(Path(dirpath) / name)
     return files
@@ -482,9 +483,9 @@ def check_bundled_skills(root: Path) -> list[str]:
             errors.append(f"BUNDLED_SKILL_NON_ASCII:{rel}")
         if len(raw) >= BUNDLED_SKILL_MAX_UTF8_BYTES:
             errors.append(f"BUNDLED_SKILL_OVERSIZE:{rel}:{len(raw)}_bytes")
-        text = raw.decode("utf-8", errors="replace")
+        text = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
         if skill_dir.name == CONCEPT_SKILL:
-            errors.extend(check_concept_bootstrap(text.replace("\r\n", "\n")))
+            errors.extend(check_concept_bootstrap(text))
         fm = parse_frontmatter(text)
         if fm is None:
             continue  # reported by check_skill_frontmatter
@@ -797,7 +798,14 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify public proof-loop invariants.")
+    if __package__:
+        from . import edit_guard
+    else:
+        import edit_guard
+    argv = sys.argv[1:] if argv is None else argv
+    guard = argv and argv[0] in ("check-cmd", "check-edit")
+    parser_type = edit_guard.GuardParser if guard else argparse.ArgumentParser
+    parser = parser_type(description="Verify public proof-loop invariants.")
     parser.add_argument(
         "--root",
         type=Path,
@@ -813,7 +821,10 @@ def main(argv: list[str] | None = None) -> int:
     bootstrap.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     dispute = sub.add_parser("check-dispute", help="Check blind testimony, ruling and permanent fix")
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
+    edit_guard.add_commands(sub)
     args = parser.parse_args(argv)
+    if args.command in ("check-cmd", "check-edit"):
+        return edit_guard.run(args)
     if args.command == "check-program-budget":
         if __package__:
             from .program_budget import run_program_budget
