@@ -37,17 +37,17 @@ Keep permissions **narrow** (Default Starter Authority below). Do not sweep othe
 
 ## Stage 2 -- Daily Rhythm (Optional Upgrade)
 
-Inside the current authorized project/folder (unless the user opts into Stage 3):
-- Offer read-only **`Genie`** catch-ups (`Genie`, `Genie blockers`, `Genie <project>`) keeping ledger plumbing invisible.
-- Only normal execution sessions (never `Genie`) track open human-action items on disk when the user opts into a checklist.
+Inside the current authorized folder (until Stage 3):
+- Offer read-only **`Genie`** catch-ups (`Genie`, `Genie blockers`, `Genie <project>`) with ledger plumbing invisible.
+- Only normal sessions (never `Genie`) write human-action checklists on disk.
 
 ## Stackable Commands (Any Stage, No Slash Needed)
 
 Load a workflow only when the user says its phrase. Phrases stack in one sentence ("catch up, then full stop") and obey the active stage's authority.
 
-- **"catch up":** [skills/catch-up/SKILL.md](skills/catch-up/SKILL.md) -- check live state on an old thread, then drop and settle dead work (cancelling its stale schedules) or refresh live work and give a 4-bullet summary.
-- **"full stop":** [skills/full-stop/SKILL.md](skills/full-stop/SKILL.md) -- finish one scoped task to a proven, reviewed PR or private draft, then stop before any merge, publish, or spend.
-- **"blast radius"** [Trace risks and trim the diff](skills/blast-radius/SKILL.md). For repeated research, see the [project wiki](references/llm-wiki.md).
+- **"catch up":** [skills/catch-up/SKILL.md](skills/catch-up/SKILL.md) -- check live state, drop dead work (cancel stale schedules) or refresh and give a 4-bullet summary.
+- **"full stop":** [skills/full-stop/SKILL.md](skills/full-stop/SKILL.md) -- finish one scoped task to a reviewed PR or draft, then stop before merge, publish or spend.
+- **"blast radius":** [blast-radius](skills/blast-radius/SKILL.md) (risks/unslop); [wiki](references/llm-wiki.md).
 - **"blind test":** manual head-to-head only; section 2 already runs by default. **"coldwater":** [don't mirror the hype](references/zoom-out.md#dont-mirror-the-hype). **"Genie" / "Genie blockers":** section 3. **"good night" (Stage 3):** [overnight](references/orchestrator.md#overnight-keep-going-until-the-owner-wakes).
 - **One window:** the user stays in one chat and never hops threads. Stage 1-2: run the phrase right here. Stage 3: route it to the owning project thread, check what comes back, and answer here ([details](references/orchestrator.md#one-window-zero-thread-dancing)).
 - **Thin rules, on-demand skills:** keep always-loaded `AGENTS.md` / `CLAUDE.md` to constants, the hard perimeter, and skill pointers. Workflows live in skills, never behind a slash-only flag.
