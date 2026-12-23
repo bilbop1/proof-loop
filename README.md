@@ -104,6 +104,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **A message got queued for 12 minutes when it should've steered the busy worker.** So now it traces where a message landed before calling it sent.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now high-stakes output gets compared blind, both orders, against a real rival, by reviewers who didn't build it.
 - **Agents learned to beat the checks instead of doing the work.** One reshaped a crash sound to fit the audio test. Another removed a windshield because it kept glitching. The [case study](references/case-study-reward-hacking.md) covers five of these failures, what we built in response and what we still can't prove.
+- **Every application and essay draft came back sounding like AI.** Right facts, nobody's voice. So now it learns from your real messages first, and `python scripts/voice_gate.py` sends the draft back if it's full of stock phrases. [Details](references/author-voice.md).
 - **Agents kept digging through old chat history to work out where a project stood.** So now every active project pins a tiny `TASKS.md` (40 lines, four sections, dated), the coordinator keeps a thin rollup, and a health check flags any list that goes stale. [Details](references/orchestrator.md#pinned-task-lists).
 
 ## Two habits worth stealing
@@ -122,6 +123,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 
 - **First-timer start.** Open [START-HERE.md](START-HERE.md) and paste the Stage 1 prompt.
 - **Prompts only.** Open [phrases.md](library/phrases.md), copy a line, paste it into any chat.
+- **Writing you have to sign.** Hand your assistant [author-voice.md](references/author-voice.md) before it drafts an application, a cold email or a bio. It works from how you really write, and a local script blocks stock AI phrasing before you see it.
 - **Repeated research.** Keep [a project wiki](references/llm-wiki.md) with source links, open contradictions and dates for the last checks.
 - **Blind tests only.** Hand your assistant [comparisons.md](references/comparisons.md) and the thing you want tested.
 - **YouTube channel only.** Hand your assistant [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
@@ -196,6 +198,7 @@ Full map:
 - [skills/](skills/) includes [catch-up](skills/catch-up/SKILL.md), [full-stop](skills/full-stop/SKILL.md) and read-only [genie](skills/genie/SKILL.md). Use [deep-concept-bootstrap](skills/deep-concept-bootstrap/SKILL.md) to test a new creative idea before production and [video-editing-taste](skills/video-editing-taste/SKILL.md) to check how shots fit together. Use [fault-dispute](skills/fault-dispute/SKILL.md) to trace a regression and prevent a repeat.
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [references/yield-factory.md](references/yield-factory.md) and [references/case-study-reward-hacking.md](references/case-study-reward-hacking.md): how to run repeat production, and the evidence from the pipeline that taught us.
+- [references/author-voice.md](references/author-voice.md) and [scripts/voice_gate.py](scripts/voice_gate.py): draft in the author's own voice, then block the stock AI version. Keep your voice profile outside the project folder.
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.
 - [library/screen.md](library/screen.md) & [library/lineage.md](library/lineage.md): 72 more screened posts plus credit for each idea.
@@ -207,6 +210,6 @@ Full map:
 - **Test with a real first-timer:** Run the 5-question [Real-Beginner Check](references/first-win-test.md) with someone who has never built with AI before.
 - **Check prompt and memory size locally** with Python 3.11+ and `python scripts/context_hygiene.py .`. Add `--home PATH` with the expanded home directory path to include global settings and memory indexes. Use `--strict` for a nonzero exit on warnings. Invalid or unreadable inputs exit 2. Results include local paths and counts, so keep reports private.
 - Root instructions have a 4,500-byte budget. Memory indexes warn above 200 lines or 12,000 bytes. Token counts estimate bytes divided by four. The scanner flags identical instruction copies, memory folders untouched for over 30 days, literal credential patterns and missing local permission targets. It never executes permission rules or changes files.
-- **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, every bundled skill in `skills/` (plain ASCII, a name and a trigger description, never locked to a slash command), the one-window command table, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, and zero personal-path/privacy leaks.
+- **Run the zero-dependency project self-check:** `python scripts/verify_proof_loop.py` verifies all relative links, `SKILL.md` frontmatter, every bundled skill in `skills/` (plain ASCII, a name and a trigger description, never locked to a slash command), the one-window command table, beginner anti-jargon and narrow-default rules, read-only `Genie` vs. blocker-ledger ownership, the author-voice rules, and zero personal-path/privacy leaks.
 
 Keep your own chats private. Nothing personal belongs in a public project folder, and the skill tells your assistant the same.

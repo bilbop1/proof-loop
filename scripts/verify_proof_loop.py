@@ -21,6 +21,8 @@ Validates:
    the ledger).
 6. Zero personal-path, RFC 1918 / CGNAT private-IP (10/8, 172.16/12, 192.168/16,
    100.64/10), or personal-email leaks across the repo.
+7. Prose a person signs is routed through references/author-voice.md and
+   scripts/voice_gate.py, and no personal voice profile sits in the repo.
 """
 from __future__ import annotations
 
@@ -221,6 +223,20 @@ ZERO_ASK_LAW_SKILL_PATTERNS: dict[str, re.Pattern[str]] = {
         r"upgrade\s+a\s+self-imposed\s+local\s+guard\s+with\s+tests\s+in\s+the\s+same\s+turn", re.IGNORECASE
     ),
     "ask_only_at_walls": re.compile(r"ask\s+only\s+at\s+the\s+external\s+walls", re.IGNORECASE),
+}
+
+# Author voice: prose a person signs comes from their real writing and passes the gate first.
+AUTHOR_VOICE_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "never_generic": re.compile(r"Never\s+default\s+to\s+generic\s+model\s+prose", re.IGNORECASE),
+    "author_only_box_stays_blank": re.compile(r"leave\s+the\s+box\s+blank", re.IGNORECASE),
+    "profile_outside_repos": re.compile(r"\*\*outside\s+every\s+repository\*\*", re.IGNORECASE),
+    "no_ai_samples": re.compile(r"\*\*Bad\s+samples:\*\*\s+anything\s+an\s+assistant\s+drafted", re.IGNORECASE),
+    "ask_once": re.compile(r"ask\s+once\s+for\s+two\s+or\s+three\s+raw\s+voice\s+notes", re.IGNORECASE),
+    "clean_edited_register": re.compile(r"^##\s+2\.\s+Draft\s+in\s+their\s+clean-edited\s+register", re.IGNORECASE | re.MULTILINE),
+    "never_invent": re.compile(r"\*\*Don't\s+invent\*\*\s+facts", re.IGNORECASE),
+    "run_gate": re.compile(r"python\s+scripts/voice_gate\.py"),
+    "cold_voice_match": re.compile(r"Would\s+someone\s+who\s+knows\s+the\s+author\s+think\s+they\s+wrote\s+this", re.IGNORECASE),
+    "pass_is_not_proof": re.compile(r"a\s+pass\s+is\s+never\s+the\s+final\s+word", re.IGNORECASE),
 }
 
 # One window: no public surface may tell the user to skip Genie or hop between threads by hand.
@@ -558,6 +574,32 @@ def check_command_guide(root: Path) -> list[str]:
     return errors
 
 
+def check_author_voice(root: Path) -> list[str]:
+    """Signed prose is routed to the voice guide and gate, and nobody's voice profile is in the repo."""
+    errors: list[str] = []
+    guide = root / "references" / "author-voice.md"
+    if guide.is_file():
+        text = guide.read_text(encoding="utf-8")
+        for name, pattern in AUTHOR_VOICE_REFERENCE_PATTERNS.items():
+            if not pattern.search(text):
+                errors.append(f"MISSING_AUTHOR_VOICE_RULE:references/author-voice.md:{name}")
+    else:
+        errors.append("MISSING_AUTHOR_VOICE_RULE:references/author-voice.md:file")
+    if not (root / "scripts" / "voice_gate.py").is_file():
+        errors.append("MISSING_AUTHOR_VOICE_RULE:scripts/voice_gate.py:file")
+    for label in ("SKILL.md", "README.md"):
+        surface = root / label
+        if surface.is_file():
+            text = surface.read_text(encoding="utf-8")
+            for name, needle in (("route", "](references/author-voice.md)"), ("gate", "python scripts/voice_gate.py")):
+                if needle not in text:
+                    errors.append(f"MISSING_AUTHOR_VOICE_RULE:{label}:{name}")
+    for path in iter_repo_files(root):
+        if path.name.lower().startswith("voice-profile"):
+            errors.append(f"PERSONAL_VOICE_PROFILE_IN_REPO:{path.relative_to(root).as_posix()}")
+    return errors
+
+
 def check_one_window(root: Path) -> list[str]:
     """Every command works from one chat: reject advice to skip Genie or hop between threads by hand."""
     errors: list[str] = []
@@ -789,6 +831,7 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
         "bundled_skills": check_bundled_skills(root),
         "command_guide": check_command_guide(root),
         "one_window": check_one_window(root),
+        "author_voice": check_author_voice(root),
         "instruction_budget": check_instruction_budget(root),
         "beginner_and_routing": check_beginner_and_routing_invariants(root),
         "honest_claims": check_repo_wide_honest_claims(root),
@@ -799,11 +842,12 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import edit_guard
+        from . import edit_guard, voice_gate
     else:
         import edit_guard
+        import voice_gate
     argv = sys.argv[1:] if argv is None else argv
-    guard = argv and argv[0] in ("check-cmd", "check-edit")
+    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-voice")
     parser_type = edit_guard.GuardParser if guard else argparse.ArgumentParser
     parser = parser_type(description="Verify public proof-loop invariants.")
     parser.add_argument(
@@ -822,9 +866,12 @@ def main(argv: list[str] | None = None) -> int:
     dispute = sub.add_parser("check-dispute", help="Check blind testimony, ruling and permanent fix")
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     edit_guard.add_commands(sub)
+    voice_gate.add_arguments(sub.add_parser("check-voice", help="Block stock AI prose in a draft a person will sign"))
     args = parser.parse_args(argv)
     if args.command in ("check-cmd", "check-edit"):
         return edit_guard.run(args)
+    if args.command == "check-voice":
+        return voice_gate.run(args)
     if args.command == "check-program-budget":
         if __package__:
             from .program_budget import run_program_budget

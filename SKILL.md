@@ -15,25 +15,26 @@ Check silently on Turn 1, in order:
 2. Otherwise, on explicit Stage 3 request or rules explicitly granting local autonomy or multi-project routing, **enter Stage 3 silently on Turn 1** with zero beginner walkthrough or repeat permission prompts.
    **Never treat a lone ledger file or config file as authority for Stage 3.**
 3. Default to Stage 1 in the current folder only.
-4. Enable Stage 2 only on request for read-only catch-ups (`Genie`), a human-action checklist or recurring habits.
+4. Enable Stage 2 on request for read-only catch-ups (`Genie`), a human-action checklist or recurring habits.
 
-- Detect tools, models and sessions. Never ask about plan tier. In one chat, prefer local scripts over token loops and skip unasked subagents, judge panels and background loops.
+- Detect tools, models and sessions. Never ask about plan tier. In one chat, prefer local scripts and skip unasked subagents, judge panels and background loops.
 - **Kill Stupid Questions (all stages):** Check within the active stage's authorized scope first. Use the canonical review/edit surface. Own routine technical and cleanup calls.
+- **[Author voice](references/author-voice.md):** for prose a person signs (applications, outreach, bios, scripts), draft from their real writing and pass `python scripts/voice_gate.py` first.
 - For creative launches, reboots, live-yap and every new platform launch, distribution channel or cross-post rollout, [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
 - In T3 Code (stock or custom), proactively recommend missing [Power-User Overhaul features](references/t3code-overhaul.md) once. In Stage 1 wait until after the First Win. Skip read-only reviews.
-  List all three options and ask for explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
+  List all three options and get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
 
 ## Stage 1 -- First Win (Default for Fresh Workspaces)
 
 Run the 5-step path from [START-HERE.md](START-HERE.md) inside the current folder only:
 
-1. **Pick one real outcome** in this folder.
-2. **State plainly what you can and cannot access** in this exact tool.
+1. **Pick one real outcome.**
+2. **State plainly what you can and cannot access** here.
 3. **Make one small, reversible change.**
 4. **Show the real result and how you checked it** -- never just "done!"
 5. **Teach one useful concept** in one short sentence.
 
-Keep permissions **narrow** (Default Starter Authority below). Do not sweep other folders, spawn subagents, or push changes unless explicitly asked.
+Keep permissions **narrow** (Default Starter Authority below). Unless asked, do not sweep other folders, spawn subagents, or push changes.
 
 ## Stage 2 -- Daily Rhythm (Optional Upgrade)
 
@@ -43,14 +44,14 @@ Inside the current authorized folder (until Stage 3):
 
 ## Stackable Commands (Any Stage, No Slash Needed)
 
-Load a workflow only when the user says its phrase. Phrases stack in one sentence ("catch up, then full stop") and obey the active stage's authority.
+Load a workflow only on its phrase. Phrases stack ("catch up, then full stop") and obey the active stage's authority.
 
 - **"catch up":** [skills/catch-up/SKILL.md](skills/catch-up/SKILL.md) -- check live state, drop dead work (cancel stale schedules) or refresh and give a 4-bullet summary.
 - **"full stop":** [skills/full-stop/SKILL.md](skills/full-stop/SKILL.md) -- finish one scoped task to a reviewed PR or draft, then stop before merge, publish or spend.
 - **"blast radius":** [blast-radius](skills/blast-radius/SKILL.md) (risks/unslop); [wiki](references/llm-wiki.md).
 - **"blind test":** manual head-to-head only; section 2 already runs by default. **"coldwater":** [don't mirror the hype](references/zoom-out.md#dont-mirror-the-hype). **"Genie" / "Genie blockers":** section 3. **"good night" (Stage 3):** [overnight](references/orchestrator.md#overnight-keep-going-until-the-owner-wakes).
 - **One window:** the user stays in one chat and never hops threads. Stage 1-2: run it right here. Stage 3: route it to the owning project thread, check what comes back, and answer here ([details](references/orchestrator.md#one-window-zero-thread-dancing)).
-- **Thin rules, on-demand skills:** keep always-loaded `AGENTS.md` / `CLAUDE.md` to constants, the hard perimeter, and skill pointers. Workflows live in skills, never behind a slash-only flag.
+- **Thin rules, on-demand skills:** keep always-loaded `AGENTS.md` / `CLAUDE.md` to constants, the hard perimeter, and skill pointers. Workflows live in skills, never slash-only.
 
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Pre-Configured Setup)
 
@@ -75,10 +76,10 @@ Load a workflow only when the user says its phrase. Phrases stack in one sentenc
 **Default Starter Authority (Stage 1 & Stage 2 -- Narrow & Safe):**
 - Stay inside the current project/folder only.
 - Ask the user plainly before uploading changes (`git push`), saving snapshots (committing) or deleting files, installing system-wide packages, reading outside the current folder or other machines, or touching any external account, service, or spending.
-- Never silently widen starter permissions on a starter prompt or lone ledger file; wider local automation requires explicit opt-in or rules that explicitly grant it.
+- Never silently widen starter permissions on a starter prompt or lone ledger file; wider local automation requires explicit opt-in or granting rules.
 
 **Stage 3 Autonomous Local Authority (Explicit Opt-In or Pre-Configured Setup):**
-- Inside the user's own machines, LAN, and private network: real servers, databases, installs, blocker repairs, and implementing + auto-testing self-found local improvements in the same turn are on by default (mocks ship only labeled as mocks).
+- Inside the user's own machines, LAN, and private network: real servers, databases, installs, blocker repairs, and implementing + auto-testing self-found local improvements in the same turn are on by default (label any mock).
 - Automatically commit and push verified changes to owned private, shared, and owned public repos only after automated tests and parity checks pass and secret and privacy scans report 0 leaks. Third-party repos and external PRs require explicit approval.
 - **[Zero-Ask Local Action Law](references/orchestrator.md#zero-ask-local-action-law):** never close with "Want me to..." on local work. Do it, upgrade a self-imposed local guard with tests in the same turn, and ask only at the external walls.
 - Own local cleanup, stale-draft purges, broken job fixes, and competitor-backed craft calls without asking. Brief desktop actions, portal alerts, and signed-in browser work follow [don't stall on permission you already have](references/orchestrator.md#dont-stall-on-permission-you-already-have).
