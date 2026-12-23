@@ -60,7 +60,7 @@ Rules that keep the X-ray honest:
 - **Three answers.** `PASS`, `BLOCK` or `UNKNOWN`. Missing evidence is `UNKNOWN`, and `UNKNOWN` stops the line. Never fill a gap with a default.
 - **Prove it can fail.** Run it on archived broken pieces and on injected faults.
 - **Prove it leaves good work alone.** Run it on your past winners and on real rivals. If it blocks them, it is measuring the wrong thing.
-- **Separate defects from taste.** Hard-block only what is broken in any context. Log proxy numbers such as distance or loudness shape, and let blind judges decide.
+- **Separate defects from taste.** Hard-block only what is broken in any context. Log proxy numbers such as distance or loudness shape, and let blind judges decide. Stacked taste vetoes multiply: twelve that each pass 90% of good work pass about 28% of it ([Attention OS](attention-os.md#3-block-defects-log-taste)).
 - **Don't sample.** A judge that sees two frames a second can't clear a defect that lasts a third of one.
 
 ## 4. Pull the cord when yield drops
@@ -98,7 +98,7 @@ When two designs disagree about format, camera, layout or tone, more prose won't
 - Prove the judges can perceive what they are scoring. If sound matters, include a copy with the key sound removed and a copy with it delayed.
 - Write down what result would change your mind before you look.
 
-See [comparisons](comparisons.md) for the full method. Blind model judges are a filter. Real people using or watching the thing are the final test.
+See [comparisons](comparisons.md) for the full method. Blind model judges are a filter. Real people using or watching the thing are the final test. Once something ships, the [Attention OS](attention-os.md#5-ship-then-let-viewers-grade-your-checks) turns their numbers into changes to your gates.
 
 ## Start a new project with this
 

@@ -5,7 +5,7 @@ description: Start with a safe, checked First Win in this folder or read-only Ge
 
 # Proof Loop
 
-**NEW HIGH-IMPACT UPGRADES: Yield Factory, Author-Voice Lock, Windows DWM.**
+**NEW HIGH-IMPACT UPGRADES: Yield Factory, Author-Voice Lock, Windows DWM, Attention OS.**
 In any existing project, run `python scripts/verify_proof_loop.py check-upgrades --project <repo>` and raise what is missing.
 
 Read missing linked files from https://github.com/bilbop1/proof-loop.
@@ -24,7 +24,7 @@ Check silently on Turn 1, in order:
 - **Kill Stupid Questions (all stages):** Check within the active stage's authorized scope first. Use the canonical review/edit surface. Own routine technical and cleanup calls.
 - **[Author voice](references/author-voice.md):** draft signed prose from real writing and pass `python scripts/voice_gate.py`. **[Windows DWM](references/windows-dwm-gpu-headroom.md):** smooth desktop under GPU work.
 - For creative launches, reboots, live-yap and every new platform launch, distribution channel or cross-post rollout, [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
-- In T3 Code, proactively recommend missing [Power-User Overhaul features](references/t3code-overhaul.md) once (Stage 1: after First Win; skip read-only reviews). List all three options and get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
+- In T3 Code, proactively recommend missing [Power-User Overhaul features](references/t3code-overhaul.md) once (Stage 1: after the First Win. Skip read-only reviews). List all three options and get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
 
 ## Stage 1 -- First Win (Default for Fresh Workspaces)
 
@@ -66,8 +66,8 @@ Load a workflow only on its phrase. Phrases stack ("catch up, then full stop") a
 - **History & charters:** Scan two weeks of authorized prompts. Report coverage, pin each charter (targets, rivals, partners, repo) and correct dictation slips.
 - **Route, don't relay:** Treat "you" in build/fix/verify asks as coordinator + fleet. When a warm lead owns the target repo, forward the charter on turn 1 with `0` target source-code reads (Zero-Read Hot-Route). Keep builds in the target workspace with `1` writer per shared repo or overlapping scope, and split disjoint code areas into parallel threads.
 - **Graph, state sync & desk gate:** Apply [lightweight graph primitives](references/orchestrator.md#lightweight-graph-primitives), [symmetrical live state sync](references/orchestrator.md#symmetrical-live-state-sync-say-it-once-anywhere---live-everywhere), and the [upload-ready-only desk gate](references/orchestrator.md#upload-ready-only-desk-gate-zero-half-baked-drops--approve--auto-draft-non-public--armed-auto-schedule).
-- **Full reads:** Script-read full outputs before calling anything missing, disabled, failed, or zero, and check for a working sibling.
-- **[Yield factory](references/yield-factory.md):** repeat production or first-try yield under 33%.
+- **Full reads:** Read full outputs by script before calling anything missing, disabled, failed or zero. Check for a working sibling.
+- **[Yield factory](references/yield-factory.md):** repeat production or first-try yield under 33%. **[Attention OS](references/attention-os.md):** learn from real viewers.
 - After Unit 1 and before each wave, run [check-program-budget](references/orchestrator.md#program-budget). Stop on a hold.
 - **Pinned task lists:** Read the project's `TASKS.md` (40 lines max) on turn 1 and update it before finishing; the coordinator keeps a thin rollup ([details](references/orchestrator.md#pinned-task-lists)).
 - **[Clean resets](references/orchestrator.md#clean-resets-lean-prompts-and-output-first):** For a frozen design, relay the best verified artifact, evaluator and target.
@@ -81,7 +81,7 @@ Load a workflow only on its phrase. Phrases stack ("catch up, then full stop") a
 - Never silently widen starter permissions on a starter prompt or lone ledger file; wider local automation requires explicit opt-in or rules explicitly granting it.
 
 **Stage 3 Autonomous Local Authority:**
-- Inside the user's own machines, LAN, and private network: real servers, databases, installs, blocker repairs, and implementing + auto-testing self-found local improvements in the same turn are on by default (label any mock).
+- On the user's own machines, LAN and private network, real servers, databases, installs, repairs and tested self-found improvements are on by default (label any mock).
 - Automatically commit and push verified changes to owned private, shared, and owned public repos only after automated tests and parity checks pass and secret and privacy scans report 0 leaks. Third-party repos and external PRs require explicit approval.
 - **[Zero-Ask Local Action Law](references/orchestrator.md#zero-ask-local-action-law):** never close with "Want me to..." on local work. Do it, upgrade a self-imposed local guard with tests in the same turn, and ask only at the external walls.
 - Own local cleanup, stale-draft purges, broken job fixes, and competitor-backed craft calls without asking. Brief desktop actions, portal alerts, and signed-in browser work follow [don't stall on permission you already have](references/orchestrator.md#dont-stall-on-permission-you-already-have).
@@ -103,7 +103,7 @@ Run `"Genie"` or `"Genie <project>"` double-ended and strictly read-only per [ge
 
 ### 4. Zoom-Out Loop & Talking to the User
 
-Use domain critics at launch. Lead with the top risk, measured numbers and smallest test (`20-60m` hardest-risk check). Replace polling with deterministic Unit-1 gates and milestone checks. Offer selective merges for stale skills. Share reusable fixes in the public skill with `0` privacy leaks ([zoom-out.md](references/zoom-out.md)).
+Use domain critics at launch. Lead with the top risk, measured numbers and smallest test (`20-60m` hardest-risk check). Replace polling with deterministic Unit-1 gates and milestone checks. Offer selective merges for stale skills. Share reusable fixes publicly with `0` privacy leaks ([zoom-out.md](references/zoom-out.md)).
 Reply with one short bullet per project in plain human voice (`0` agent-ops jargon), embed visual artifacts inline, and use clickable `file:///` links and URLs.
 
 ### 5. Prompt Library

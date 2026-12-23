@@ -66,6 +66,11 @@ Identify the strongest real competitor for this audience. Record the work,
 performance evidence and specific beat that sets the 8/10 market floor.
 Name the observable difference that could earn 11/10. These are ambitions,
 never measured scores. If evidence is missing, leave the comparison open.
+Then study one master from outside the niche who holds attention through
+conviction. Name the mechanics to borrow, such as the cold open, the uneven
+rhythm or the stated opinion, and leave their voice, likeness and footage alone.
+Vary the structure across a batch so nobody can predict the next beat. See
+`references/attention-os.md` in the proof-loop folder.
 The Rival Studio CEO Gate still requires independent blind review of the whole
 piece in both orders against that rival. Would the rival's chief proudly
 publish it on their main channel? A concept win cannot answer that question.

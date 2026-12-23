@@ -26,6 +26,15 @@
       "applies_to": "Windows workstations running heavy background GPU renders, 3D automation, video encodes or parallel coding agents alongside an interactive high-refresh desktop.",
       "docs": ["references/windows-dwm-gpu-headroom.md"],
       "verification_hint": "Background renders run at Idle on reserved worker cores inside verified per-PID nested CPU caps (kill-on-close isolated), desktop and input helpers keep full-CPU affinity with EcoQoS off, GPU work serializes to 1 slot, and desktop motion stays smooth under real load."
+    },
+    {
+      "id": "2026-12-23-attention-os-inverse-selection",
+      "date": "2026-12-23",
+      "headline": "Attention OS, Inverse Selection and Real-Viewer Feedback",
+      "why_high_value": "It replaces separate per-channel pipelines with one loop: study a master outside the niche, pick the best of many cheap drafts, block only real defects, stop after two polish rounds, and relax the internal gates that real viewer numbers do not support.",
+      "applies_to": "Projects that publish content or products for real viewers, on one channel or several.",
+      "docs": ["references/attention-os.md", "scripts/attention_loop.py"],
+      "verification_hint": "Taste checks log instead of blocking, the project's published items run through attention_loop.py with real platform numbers, and an unpublished project reports PRE_LAUNCH_NO_VIEWER_DATA with no metrics filled in."
     }
   ]
 }
