@@ -35,6 +35,15 @@
       "applies_to": "Projects that publish content or products for real viewers, on one channel or several.",
       "docs": ["references/attention-os.md", "scripts/attention_loop.py"],
       "verification_hint": "Taste checks log instead of blocking, the project's published items run through attention_loop.py with real platform numbers, and an unpublished project reports PRE_LAUNCH_NO_VIEWER_DATA with no metrics filled in."
+    },
+    {
+      "id": "2026-12-23-context-glue-state-capsule",
+      "date": "2026-12-23",
+      "headline": "Ball-Pit Context Glue and State Capsules",
+      "why_high_value": "It stops agents on a big codebase from rebuilding modules that exist, reviving dead code or repeating experiments that scored zero, by giving every one of them the same checked state in 2,500 bytes or less.",
+      "applies_to": "Large or long-running codebases facing a major revamp, a reboot or a relay between several agents.",
+      "docs": ["references/context-glue.md", "scripts/context_glue.py"],
+      "verification_hint": "context_glue.py validate passes on the project's PROJECT-LEDGER.json with --capsule STATE-CAPSULE.md, every listed path was checked against the live repo, and the project's rules make the capsule a turn-1 read."
     }
   ]
 }

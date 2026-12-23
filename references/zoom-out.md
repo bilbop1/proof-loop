@@ -62,6 +62,10 @@ Mocks are the obvious fake. The subtler one is a real test that passes while the
 
 So never hand work over as verified on offline tests alone. Run it on the real surface: the real hardware and focus path, the real playback or rendered frames side by side with the reference. If you can't, say exactly which part still needs its first live check.
 
+## Glue the context before a big revamp
+
+Before you rebuild or hand off a large codebase, compile what's true about it into one small file every agent reads first: the goals, what's live, what's dead, what already failed and what's next. The [context glue guide](context-glue.md) has the format and a script that refuses a bloated or incomplete one.
+
 ## Shipping ratio
 
 Count real outputs that reached real users against rule tweaks and meta-audits. If you've stacked several rounds of the second and the first is still zero, freeze the meta-work and ship the actual deliverable.
