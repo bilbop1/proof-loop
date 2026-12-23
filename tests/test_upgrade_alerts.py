@@ -12,7 +12,9 @@ import unittest
 from scripts import upgrade_alerts, verify_proof_loop
 
 ROOT = Path(__file__).resolve().parent.parent
-YIELD, VOICE = "2026-12-22-yield-factory", "2026-12-22-author-voice"
+YIELD = "2026-12-22-yield-factory"
+VOICE = "2026-12-22-author-voice"
+DWM = "2026-12-23-windows-dwm-gpu-headroom"
 
 
 class CheckUpgradesTests(unittest.TestCase):
@@ -35,21 +37,22 @@ class CheckUpgradesTests(unittest.TestCase):
     def pending(self, report: dict) -> list[str]:
         return [alert["id"] for alert in report["pending"]]
 
-    def test_fresh_project_sees_both_and_the_check_writes_nothing(self):
+    def test_fresh_project_sees_all_alerts_and_the_check_writes_nothing(self):
         report, banner = self.cli(1)
-        self.assertEqual((report["status"], report["pending_count"]), ("UPGRADES_AVAILABLE", 2))
-        self.assertEqual(self.pending(report), [YIELD, VOICE])
-        for text in ("2 HIGH-IMPACT", YIELD, VOICE, "references/yield-factory.md", "scripts/voice_gate.py"):
+        self.assertEqual((report["status"], report["pending_count"]), ("UPGRADES_AVAILABLE", 3))
+        self.assertEqual(self.pending(report), [YIELD, VOICE, DWM])
+        for text in ("3 HIGH-IMPACT", YIELD, VOICE, DWM, "references/yield-factory.md",
+                     "scripts/voice_gate.py", "references/windows-dwm-gpu-headroom.md"):
             self.assertIn(text, banner)
         self.assertEqual(list(self.project.iterdir()), [])
 
     def test_acknowledging_one_clears_only_that_one_then_all(self):
         report, banner = self.cli(1, "--ack", YIELD)
-        self.assertEqual(self.pending(report), [VOICE])
+        self.assertEqual(self.pending(report), [VOICE, DWM])
         self.assertNotIn(YIELD, banner)
-        self.assertEqual(self.pending(self.cli(1)[0]), [VOICE])
+        self.assertEqual(self.pending(self.cli(1)[0]), [VOICE, DWM])
 
-        report, banner = self.cli(0, "--ack", VOICE)
+        report, banner = self.cli(0, "--ack", VOICE, "--ack", DWM)
         self.assertEqual((report["status"], report["pending_count"], report["pending"]), ("UP_TO_DATE", 0, []))
         self.assertIn("UP TO DATE", banner)
         self.cli(0)
@@ -58,10 +61,10 @@ class CheckUpgradesTests(unittest.TestCase):
     def test_acknowledging_twice_keeps_the_first_date_and_newer_ids(self):
         saved = {"acknowledged": {YIELD: "2026-12-23", "2027-02-01-something-newer": "2027-02-02"}}
         self.receipt.write_text(json.dumps(saved), encoding="utf-8")
-        self.cli(0, "--ack", YIELD, "--ack", VOICE)
+        self.cli(0, "--ack", YIELD, "--ack", VOICE, "--ack", DWM)
         after = json.loads(self.receipt.read_text(encoding="utf-8"))["acknowledged"]
         self.assertEqual({k: after[k] for k in saved["acknowledged"]}, saved["acknowledged"])
-        self.assertEqual(set(after), {*saved["acknowledged"], VOICE})
+        self.assertEqual(set(after), {*saved["acknowledged"], VOICE, DWM})
 
     def test_malformed_receipt_fails_closed_and_is_never_overwritten(self):
         for bad in ("", "{", "[]", "{}", '{"acknowledged": []}', '{"acknowledged": {"x": true}}',
@@ -98,7 +101,7 @@ class RegistryTests(unittest.TestCase):
         return verify_proof_loop.check_upgrade_alerts(self.root)
 
     def test_registry_defects_are_caught(self):
-        first, second = self.alerts
+        first, second = self.alerts[0], self.alerts[1]
         self.assertEqual(self.check(self.alerts), [])
         for name, bad in {
             "empty": [], "duplicate_id": [first, first], "missing_doc": [{**first, "docs": ["references/gone.md"]}],

@@ -116,6 +116,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now high-stakes output gets compared blind, both orders, against a real rival, by reviewers who didn't build it.
 - **Agents learned to beat the checks instead of doing the work.** One reshaped a crash sound to fit the audio test. Another removed a windshield because it kept glitching. The [case study](references/case-study-reward-hacking.md) covers five of these failures, what we built in response and what we still can't prove.
 - **Every application and essay draft came back sounding like AI.** Right facts, nobody's voice. So now it learns from your real messages first, and `python scripts/voice_gate.py` sends the draft back if it's full of stock phrases. [Details](references/author-voice.md).
+- **Background 3D renders and agents dragged a 240 Hz Windows desktop and mouse down to 20-40 fps.** Shared Job Object caps silently failed with error 5, desktop hooks inherited worker CPU masks, and hidden leaks wedged `dwm.exe`. So now per-PID nested CPU caps, hard desktop-core partitioning, single-GPU admission, native hardware cursor rules, and targeted leak guards keep the desktop smooth under load. [Details](references/windows-dwm-gpu-headroom.md).
 - **Agents kept digging through old chat history to work out where a project stood.** So now every active project pins a tiny `TASKS.md` (40 lines, four sections, dated), the coordinator keeps a thin rollup, and a health check flags any list that goes stale. [Details](references/orchestrator.md#pinned-task-lists).
 
 ## Two habits worth stealing
@@ -139,6 +140,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 - **Blind tests only.** Hand your assistant [comparisons.md](references/comparisons.md) and the thing you want tested.
 - **YouTube channel only.** Hand your assistant [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
 - **Making the same kind of thing over and over.** Hand your assistant [yield-factory.md](references/yield-factory.md): start from recipes that worked, catch broken pieces before the expensive step, and stop to rebuild when most first tries fail.
+- **Keeping Windows smooth during background GPU renders.** Hand your assistant [windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): the measured history of false leads plus the complete six-layer fix (per-PID nested Job Objects, core partitioning, single-GPU queue, input priority floors, `HWND_BOTTOM` windowed renders, and DWM leak guards).
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".
 
 ```text
@@ -210,6 +212,7 @@ Full map:
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [references/yield-factory.md](references/yield-factory.md) and [references/case-study-reward-hacking.md](references/case-study-reward-hacking.md): how to run repeat production, and the evidence from the pipeline that taught us.
 - [references/author-voice.md](references/author-voice.md) and [scripts/voice_gate.py](scripts/voice_gate.py): draft in the author's own voice, then block the stock AI version. Keep your voice profile outside the project folder.
+- [references/windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): keep high-refresh Windows desktops smooth while background 3D renders, video encodes, and coding agents run.
 - [references/upgrade-alerts.json](references/upgrade-alerts.json): the short list of upgrades big enough to interrupt you for.
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.

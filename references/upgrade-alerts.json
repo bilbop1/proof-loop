@@ -17,6 +17,15 @@
       "applies_to": "Projects that draft anything a person will sign or send under their own name.",
       "docs": ["references/author-voice.md", "scripts/voice_gate.py"],
       "verification_hint": "A voice profile exists outside every repository, the author's real samples pass the gate with it, and a deliberately generic draft exits 2."
+    },
+    {
+      "id": "2026-12-23-windows-dwm-gpu-headroom",
+      "date": "2026-12-23",
+      "headline": "Windows DWM and Background GPU Headroom Fix",
+      "why_high_value": "It stops background 3D renders, video encodes and coding agents from dropping a high-refresh Windows desktop and mouse to 20-40 fps, using verified per-PID nested CPU Job Objects, core partitioning, single-GPU admission and DWM leak guards.",
+      "applies_to": "Windows workstations running heavy background GPU renders, 3D automation, video encodes or parallel coding agents alongside an interactive high-refresh desktop.",
+      "docs": ["references/windows-dwm-gpu-headroom.md"],
+      "verification_hint": "Background renders run at Idle on reserved worker cores inside verified per-PID nested CPU caps (kill-on-close isolated), desktop and input helpers keep full-CPU affinity with EcoQoS off, GPU work serializes to 1 slot, and desktop motion stays smooth under real load."
     }
   ]
 }
