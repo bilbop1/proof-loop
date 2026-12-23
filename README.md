@@ -10,6 +10,17 @@ Already building and just want the commands? Jump to the [60-second command tabl
 
 We recommend the optional [T3 Code Power-User Overhaul](https://github.com/bilbop1/t3code). See which decisions need you in the sidebar, find the thread where you made a request, and spot the right project on Android. On stock T3 Code, try the full build alongside your current app. Already customized it? [Pick individual features](references/t3code-overhaul.md) and keep your changes. Your agent asks before touching your setup.
 
+## Already using Proof Loop?
+
+When you update, big upgrades are named at the top of [SKILL.md](SKILL.md) so your assistant can't scroll past them. To see what an older project is missing, say:
+
+```text
+Check this project for high-impact Proof Loop upgrades we haven't applied yet.
+Tell me which ones fit and what each would change. Ask before changing anything.
+```
+
+It runs `python scripts/verify_proof_loop.py check-upgrades --project PATH`, which only reads. Adding `--ack ID` records an upgrade as handled in that project's `.proof-loop-upgrades.json`, so it stops coming up.
+
 ## Start here (safe First Win in one chat)
 
 Paste this into your AI chat while your project folder is open:
@@ -199,6 +210,7 @@ Full map:
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [references/yield-factory.md](references/yield-factory.md) and [references/case-study-reward-hacking.md](references/case-study-reward-hacking.md): how to run repeat production, and the evidence from the pipeline that taught us.
 - [references/author-voice.md](references/author-voice.md) and [scripts/voice_gate.py](scripts/voice_gate.py): draft in the author's own voice, then block the stock AI version. Keep your voice profile outside the project folder.
+- [references/upgrade-alerts.json](references/upgrade-alerts.json): the short list of upgrades big enough to interrupt you for.
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.
 - [library/screen.md](library/screen.md) & [library/lineage.md](library/lineage.md): 72 more screened posts plus credit for each idea.

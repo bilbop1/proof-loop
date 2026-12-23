@@ -1,0 +1,126 @@
+"""An older project must hear about every high-impact upgrade until it deals with it."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from scripts import upgrade_alerts, verify_proof_loop
+
+ROOT = Path(__file__).resolve().parent.parent
+YIELD, VOICE = "2026-12-22-yield-factory", "2026-12-22-author-voice"
+
+
+class CheckUpgradesTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.project = Path(tmp.name) / "older project"
+        self.project.mkdir()
+        self.receipt = self.project / upgrade_alerts.RECEIPT_NAME
+
+    def cli(self, expected: int, *argv, project: Path | None = None) -> tuple[dict, str]:
+        proc = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "scripts" / "verify_proof_loop.py"), "check-upgrades",
+             "--project", str(project or self.project), *argv],
+            capture_output=True, text=True, encoding="utf-8", check=False,
+        )
+        self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+        return json.loads(proc.stdout), proc.stderr
+
+    def pending(self, report: dict) -> list[str]:
+        return [alert["id"] for alert in report["pending"]]
+
+    def test_fresh_project_sees_both_and_the_check_writes_nothing(self):
+        report, banner = self.cli(1)
+        self.assertEqual((report["status"], report["pending_count"]), ("UPGRADES_AVAILABLE", 2))
+        self.assertEqual(self.pending(report), [YIELD, VOICE])
+        for text in ("2 HIGH-IMPACT", YIELD, VOICE, "references/yield-factory.md", "scripts/voice_gate.py"):
+            self.assertIn(text, banner)
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_acknowledging_one_clears_only_that_one_then_all(self):
+        report, banner = self.cli(1, "--ack", YIELD)
+        self.assertEqual(self.pending(report), [VOICE])
+        self.assertNotIn(YIELD, banner)
+        self.assertEqual(self.pending(self.cli(1)[0]), [VOICE])
+
+        report, banner = self.cli(0, "--ack", VOICE)
+        self.assertEqual((report["status"], report["pending_count"], report["pending"]), ("UP_TO_DATE", 0, []))
+        self.assertIn("UP TO DATE", banner)
+        self.cli(0)
+        self.assertEqual([p.name for p in self.project.iterdir()], [self.receipt.name])
+
+    def test_acknowledging_twice_keeps_the_first_date_and_newer_ids(self):
+        saved = {"acknowledged": {YIELD: "2026-12-23", "2027-02-01-something-newer": "2027-02-02"}}
+        self.receipt.write_text(json.dumps(saved), encoding="utf-8")
+        self.cli(0, "--ack", YIELD, "--ack", VOICE)
+        after = json.loads(self.receipt.read_text(encoding="utf-8"))["acknowledged"]
+        self.assertEqual({k: after[k] for k in saved["acknowledged"]}, saved["acknowledged"])
+        self.assertEqual(set(after), {*saved["acknowledged"], VOICE})
+
+    def test_malformed_receipt_fails_closed_and_is_never_overwritten(self):
+        for bad in ("", "{", "[]", "{}", '{"acknowledged": []}', '{"acknowledged": {"x": true}}',
+                    '{"acknowledged": {"x": "yesterday"}}', '{"acknowledged": {"": "2026-12-22"}}',
+                    '{"acknowledged": {}, "extra": 1}',
+                    '{"acknowledged": {"x": "2026-12-22", "x": "2026-12-23"}}'):
+            with self.subTest(receipt=bad):
+                self.receipt.write_text(bad, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    upgrade_alerts.check_upgrades(ROOT, self.project, [YIELD])
+                self.assertEqual(self.receipt.read_text(encoding="utf-8"), bad)
+        report, _ = self.cli(2, "--ack", YIELD)
+        self.assertEqual((report["ok"], report["status"]), (False, "INVALID_INPUT"))
+
+    def test_bad_requests_fail_closed_without_writing(self):
+        self.assertIn("unknown upgrade id", self.cli(2, "--ack", YIELD, "--ack", "typo")[0]["error"])
+        self.assertFalse(self.receipt.exists())
+        self.cli(2, project=self.project / "missing")
+        self.assertIs(self.cli(2, "--acknowledge", YIELD)[0]["ok"], False)
+
+
+class RegistryTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.alerts = json.loads((ROOT / upgrade_alerts.REGISTRY).read_text(encoding="utf-8"))["alerts"]
+        for rel in ["SKILL.md", *(doc for alert in self.alerts for doc in alert["docs"])]:
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, self.root / rel)
+
+    def check(self, alerts: list) -> list[str]:
+        (self.root / upgrade_alerts.REGISTRY).write_text(json.dumps({"alerts": alerts}), encoding="utf-8")
+        return verify_proof_loop.check_upgrade_alerts(self.root)
+
+    def test_registry_defects_are_caught(self):
+        first, second = self.alerts
+        self.assertEqual(self.check(self.alerts), [])
+        for name, bad in {
+            "empty": [], "duplicate_id": [first, first], "missing_doc": [{**first, "docs": ["references/gone.md"]}],
+            "outside_doc": [{**first, "docs": ["../secret.md"]}], "no_docs": [{**first, "docs": []}],
+            "blank_reason": [{**first, "why_high_value": " "}], "bad_date": [{**first, "date": "2026-13-01"}],
+            "id_without_date": [{**first, "id": "yield-factory"}], "extra_field": [{**first, "note": "x"}],
+            "out_of_order": [first, {**second, "date": "2026-12-21", "id": "2026-12-21-author-voice"}],
+        }.items():
+            with self.subTest(defect=name):
+                self.assertEqual(len(self.check(bad)), 1)
+        (self.root / upgrade_alerts.REGISTRY).unlink()
+        self.assertEqual(len(verify_proof_loop.check_upgrade_alerts(self.root)), 1)
+
+    def test_callout_must_come_before_the_first_section(self):
+        self.assertEqual(self.check(self.alerts), [])
+        skill = self.root / "SKILL.md"
+        top, rest = skill.read_text(encoding="utf-8").split("\n## ", 1)
+        kept = [line for line in top.splitlines() if "UPGRADES" not in line and "check-upgrades" not in line]
+        moved = [line for line in top.splitlines() if line not in kept]
+        skill.write_text("\n".join(kept) + "\n\n## " + rest + "\n" + "\n".join(moved), encoding="utf-8")
+        self.assertEqual(len(self.check(self.alerts)), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

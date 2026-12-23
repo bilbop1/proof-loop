@@ -1,0 +1,22 @@
+{
+  "alerts": [
+    {
+      "id": "2026-12-22-yield-factory",
+      "date": "2026-12-22",
+      "headline": "Universal Yield-Factory Architecture",
+      "why_high_value": "It stops a production line from burning expensive runs on generic, cloned or broken pieces, and forces a rebuild when fewer than one in three first attempts clear the final bar.",
+      "applies_to": "Projects that make the same kind of thing repeatedly: videos, levels, pages, reports, outreach drafts.",
+      "docs": ["references/yield-factory.md", "references/case-study-reward-hacking.md"],
+      "verification_hint": "The project refuses a plan with no named competitor recipe, flags a renamed clone, blocks a known-broken piece before the expensive step, and counts every attempt in a rolling first-attempt yield."
+    },
+    {
+      "id": "2026-12-22-author-voice",
+      "date": "2026-12-22",
+      "headline": "Author-Voice Lock and Anti-AI-Slop Prose Gate",
+      "why_high_value": "It drafts from the author's real rhythm and wording, and blocks stock AI phrasing before an application, essay, bio or outreach draft reaches them.",
+      "applies_to": "Projects that draft anything a person will sign or send under their own name.",
+      "docs": ["references/author-voice.md", "scripts/voice_gate.py"],
+      "verification_hint": "A voice profile exists outside every repository, the author's real samples pass the gate with it, and a deliberately generic draft exits 2."
+    }
+  ]
+}

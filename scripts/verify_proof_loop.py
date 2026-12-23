@@ -23,6 +23,7 @@ Validates:
    100.64/10), or personal-email leaks across the repo.
 7. Prose a person signs is routed through references/author-voice.md and
    scripts/voice_gate.py, and no personal voice profile sits in the repo.
+8. references/upgrade-alerts.json is well formed and SKILL.md announces it up top.
 """
 from __future__ import annotations
 
@@ -600,6 +601,26 @@ def check_author_voice(root: Path) -> list[str]:
     return errors
 
 
+def check_upgrade_alerts(root: Path) -> list[str]:
+    """The registry loads, and an agent reading SKILL.md meets the callout before any other rule."""
+    if __package__:
+        from .upgrade_alerts import load_alerts
+    else:
+        from upgrade_alerts import load_alerts
+    errors: list[str] = []
+    try:
+        load_alerts(root)
+    except (OSError, ValueError) as exc:
+        errors.append(f"INVALID_UPGRADE_ALERTS:{exc}")
+    skill = root / "SKILL.md"
+    if skill.is_file():
+        top = skill.read_text(encoding="utf-8").split("\n## ", 1)[0]
+        for needle in ("NEW HIGH-IMPACT UPGRADES", "python scripts/verify_proof_loop.py check-upgrades --project"):
+            if needle not in top:
+                errors.append(f"MISSING_UPGRADE_CALLOUT:SKILL.md:{needle}")
+    return errors
+
+
 def check_one_window(root: Path) -> list[str]:
     """Every command works from one chat: reject advice to skip Genie or hop between threads by hand."""
     errors: list[str] = []
@@ -832,6 +853,7 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
         "command_guide": check_command_guide(root),
         "one_window": check_one_window(root),
         "author_voice": check_author_voice(root),
+        "upgrade_alerts": check_upgrade_alerts(root),
         "instruction_budget": check_instruction_budget(root),
         "beginner_and_routing": check_beginner_and_routing_invariants(root),
         "honest_claims": check_repo_wide_honest_claims(root),
@@ -842,12 +864,13 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import edit_guard, voice_gate
+        from . import edit_guard, upgrade_alerts, voice_gate
     else:
         import edit_guard
+        import upgrade_alerts
         import voice_gate
     argv = sys.argv[1:] if argv is None else argv
-    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-voice")
+    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-voice", "check-upgrades")
     parser_type = edit_guard.GuardParser if guard else argparse.ArgumentParser
     parser = parser_type(description="Verify public proof-loop invariants.")
     parser.add_argument(
@@ -867,11 +890,14 @@ def main(argv: list[str] | None = None) -> int:
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     edit_guard.add_commands(sub)
     voice_gate.add_arguments(sub.add_parser("check-voice", help="Block stock AI prose in a draft a person will sign"))
+    upgrade_alerts.add_arguments(sub.add_parser("check-upgrades", help="List high-impact upgrades a project has not applied"))
     args = parser.parse_args(argv)
     if args.command in ("check-cmd", "check-edit"):
         return edit_guard.run(args)
     if args.command == "check-voice":
         return voice_gate.run(args)
+    if args.command == "check-upgrades":
+        return upgrade_alerts.run(args)
     if args.command == "check-program-budget":
         if __package__:
             from .program_budget import run_program_budget
