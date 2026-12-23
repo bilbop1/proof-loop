@@ -58,6 +58,15 @@ Both ask before doing anything risky, and both are in the [60-second command tab
 
 Already have a workspace whose rules explicitly grant multi-project or local autonomy? You don't need a separate copy — [SKILL.md](SKILL.md) detects those explicit rules automatically and enters Stage 3 silently on turn 1 without showing a beginner walkthrough.
 
+## Stay current & catch up existing work
+
+Proof Loop never updates itself. If you keep a copy of it on your computer, ask your assistant to run these from that folder. They only look:
+
+- `python scripts/verify_proof_loop.py whats-new` shows what landed lately, and works offline.
+- `python scripts/verify_proof_loop.py check-upstream` says if your copy is behind and how to update it.
+- `python scripts/verify_proof_loop.py check-upgrades --project PATH` lists big upgrades an older project hasn't used.
+- **Older chats and projects:** in Stage 2 or 3, you can ask it to scan the ones you name for missed upgrades. It never does that on its own.
+
 ## Checking whether this worked
 
 Testing Proof Loop with someone brand new? Use the [5-question Real-Beginner Check](references/first-win-test.md).

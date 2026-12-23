@@ -864,9 +864,10 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import edit_guard, upgrade_alerts, voice_gate
+        from . import edit_guard, update_check, upgrade_alerts, voice_gate
     else:
         import edit_guard
+        import update_check
         import upgrade_alerts
         import voice_gate
     argv = sys.argv[1:] if argv is None else argv
@@ -891,6 +892,7 @@ def main(argv: list[str] | None = None) -> int:
     edit_guard.add_commands(sub)
     voice_gate.add_arguments(sub.add_parser("check-voice", help="Block stock AI prose in a draft a person will sign"))
     upgrade_alerts.add_arguments(sub.add_parser("check-upgrades", help="List high-impact upgrades a project has not applied"))
+    update_check.add_commands(sub)
     args = parser.parse_args(argv)
     if args.command in ("check-cmd", "check-edit"):
         return edit_guard.run(args)
@@ -898,6 +900,8 @@ def main(argv: list[str] | None = None) -> int:
         return voice_gate.run(args)
     if args.command == "check-upgrades":
         return upgrade_alerts.run(args)
+    if args.command in ("whats-new", "check-upstream"):
+        return update_check.run(args)
     if args.command == "check-program-budget":
         if __package__:
             from .program_budget import run_program_budget

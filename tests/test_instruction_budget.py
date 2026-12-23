@@ -67,6 +67,15 @@ class InstructionBudgetTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("PASS: proof-loop self-check passed with 0 issues.", proc.stdout)
 
+    def test_live_skill_keeps_breathing_room_ascii_and_lf(self) -> None:
+        """New detail belongs in references/. Without this, SKILL.md creeps back to its hard limit."""
+        raw = (REPO_ROOT / "SKILL.md").read_bytes()
+        if sys.platform == "win32":
+            raw = raw.replace(b"\r\n", b"\n")  # git may check it out with Windows line endings
+        self.assertLessEqual(len(raw), 8_800)
+        self.assertTrue(raw.isascii())
+        self.assertNotIn(b"\r", raw)
+
     def test_skill_byte_budget_boundary_11999_passes_and_12000_exits_one(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             ok_root = _copy_repo(Path(tmp) / "ok_11999")

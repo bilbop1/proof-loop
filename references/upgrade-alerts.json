@@ -44,6 +44,15 @@
       "applies_to": "Large or long-running codebases facing a major revamp, a reboot or a relay between several agents.",
       "docs": ["references/context-glue.md", "scripts/context_glue.py"],
       "verification_hint": "context_glue.py validate passes on the project's PROJECT-LEDGER.json with --capsule STATE-CAPSULE.md, every listed path was checked against the live repo, and the project's rules make the capsule a turn-1 read."
+    },
+    {
+      "id": "2026-12-23-motivated-humanization-anti-self-validation",
+      "date": "2026-12-23",
+      "headline": "Motivated Humanization and the Anti-Self-Validation Protocol",
+      "why_high_value": "It makes videos and streams sound like a person, with or without a camera, and replaces polite friend and AI scores with cold strangers, live chat and real retention before you spend a main upload.",
+      "applies_to": "YouTube, streaming, TikTok, devlog and documentary channels, and any creative concept headed for one.",
+      "docs": ["references/motivated-humanization.md"],
+      "verification_hint": "The script uses keys 1-4 on purpose, no 1-10 score decides a release, each opening beat a real rival with labels hidden in both orders or won a cold 30-second test, and a ledger compares predicted with real 0:30 retention."
     }
   ]
 }

@@ -70,7 +70,8 @@ Then study one master from outside the niche who holds attention through
 conviction. Name the mechanics to borrow, such as the cold open, the uneven
 rhythm or the stated opinion, and leave their voice, likeness and footage alone.
 Vary the structure across a batch so nobody can predict the next beat. See
-`references/attention-os.md` in the proof-loop folder.
+`references/attention-os.md` in the proof-loop folder. For any channel, stream or
+video, also read `references/motivated-humanization.md` there.
 The Rival Studio CEO Gate still requires independent blind review of the whole
 piece in both orders against that rival. Would the rival's chief proudly
 publish it on their main channel? A concept win cannot answer that question.
@@ -90,6 +91,8 @@ the smallest real-world test that could disprove it. Record the sample,
 observation, evidence location and decision. If it fails, drop the assumption
 and revisit the affected stage. If blocked or inconclusive, hold production
 and say what is missing. Scale only after a pass and within existing authority.
+For videos and streams, run the Anti-Self-Validation Protocol in
+`references/motivated-humanization.md`. Cold strangers decide, never a 1-10 score.
 
 Suppose a tutorial needs to break a player's habit of hitting the old binding.
 Show one rough cue before the input, then remove it. Have a returning player

@@ -126,6 +126,20 @@ Immediately dispatch a read-only portal reader on the machine holding the signed
 
 **Primary Signed-In Browser for Authenticated Work (Never Preview Sandboxes):** Always use the owner's primary signed-in desktop browser rather than an isolated/signed-out preview sandbox for authenticated account or portal tasks (channel dashboards, licensing portals, social pages, payouts, or portal read-throughs), working in background tabs without stealing focus, restarting the browser, or touching existing tabs; reserve preview sandboxes for local dev UI checks (`localhost` / `127.0.0.1`) when no signed-in browser session is needed.
 
+## Stage 3 working rules
+
+*(Stage 3 only. The short version lives in [SKILL.md](../SKILL.md). The full wording is here.)*
+
+- **History and charters.** Scan two weeks of authorized prompts. Report coverage, fix dictation slips and pin each charter: targets, rivals, partners and repo.
+- **Full reads.** Read full outputs by script before calling anything missing, disabled, failed or zero. Check for a working sibling first.
+- **State.** Use the [graph primitives](#lightweight-graph-primitives) and [live state sync](#symmetrical-live-state-sync-say-it-once-anywhere---live-everywhere). Label any mock as a mock.
+- **Capsules.** Before a major revamp, one checked `STATE-CAPSULE.md` of 2,500 bytes or less goes to every agent. See [context glue](context-glue.md).
+- **Blueprints.** Take creative parity from the active repo blueprint, never from a legacy recipe.
+- **Stale fixes.** After three fixes that change nothing in a blind comparison, pivot.
+- **Risk first.** Bring in critics who know the domain at launch. Spend 20 to 60 minutes on the hardest risk before anything bigger.
+- **Upkeep.** Offer to merge the useful parts of a newer skill into a stale one. Share reusable fixes publicly only with `0` privacy leaks.
+- **Permission.** Desktop actions, portal alerts and signed-in browser work follow [the rule above](#dont-stall-on-permission-you-already-have).
+
 ## Zero-Ask Local Action Law
 
 *(Stage 3 only, once local authority is active. Stage 1 and Stage 2 keep asking plainly under narrow starter permissions.)*

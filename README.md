@@ -12,7 +12,7 @@ We recommend the optional [T3 Code Power-User Overhaul](https://github.com/bilbo
 
 ## Already using Proof Loop?
 
-When you update, big upgrades are named at the top of [SKILL.md](SKILL.md) so your assistant can't scroll past them. To see what an older project is missing, say:
+Proof Loop never updates itself. From your copy's folder, `python scripts/verify_proof_loop.py check-upstream` says if you're behind, and `python scripts/verify_proof_loop.py whats-new` shows what landed lately without going online. To see what an older project is missing, say:
 
 ```text
 Check this project for high-impact Proof Loop upgrades we haven't applied yet.
@@ -141,6 +141,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 - **YouTube channel only.** Hand your assistant [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
 - **Making the same kind of thing over and over.** Hand your assistant [yield-factory.md](references/yield-factory.md): start from recipes that worked, catch broken pieces before the expensive step, and stop to rebuild when most first tries fail.
 - **Publishing for real viewers.** Hand your assistant [attention-os.md](references/attention-os.md): study one rival and one master from outside your niche, pick the best of many cheap drafts, stop polishing after two rounds, and let the real numbers show which of your own checks were wrong.
+- **Videos and streams that sound like a person.** Hand your assistant [motivated-humanization.md](references/motivated-humanization.md): ten script and edit moves that work without a camera, an honest look at facecams, and a way to test a cut on strangers instead of polite friends and AI scores.
 - **Rebuilding something big without losing the plot.** Hand your assistant [context-glue.md](references/context-glue.md) before a major revamp: it checks the project against the real code and boils it down to one page of goals, live and dead code, past experiments and the next step.
 - **Keeping Windows smooth during background GPU renders.** Hand your assistant [windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): the measured history of false leads plus the complete six-layer fix (per-PID nested Job Objects, core partitioning, single-GPU queue, input priority floors, `HWND_BOTTOM` windowed renders, and DWM leak guards).
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".
@@ -214,6 +215,7 @@ Full map:
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
 - [references/yield-factory.md](references/yield-factory.md) and [references/case-study-reward-hacking.md](references/case-study-reward-hacking.md): how to run repeat production, and the evidence from the pipeline that taught us.
 - [references/attention-os.md](references/attention-os.md) and [scripts/attention_loop.py](scripts/attention_loop.py): one loop for every channel. The script compares your internal scores with platform results, and says so plainly when nothing is published yet.
+- [references/motivated-humanization.md](references/motivated-humanization.md): narrow channels around one livestream, the facecam reality check, ten humanization keys and the Anti-Self-Validation Protocol.
 - [references/context-glue.md](references/context-glue.md) and [scripts/context_glue.py](scripts/context_glue.py): turn a project's full history into one checked file of 2,500 bytes or less that every agent reads first.
 - [references/author-voice.md](references/author-voice.md) and [scripts/voice_gate.py](scripts/voice_gate.py): draft in the author's own voice, then block the stock AI version. Keep your voice profile outside the project folder.
 - [references/windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): keep high-refresh Windows desktops smooth while background 3D renders, video encodes, and coding agents run.

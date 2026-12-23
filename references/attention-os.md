@@ -29,6 +29,8 @@ You need two different things, and one source rarely gives you both.
 
 If you only study your niche, you end up copying its template, along with everyone else who studied it. Borrow the mechanics. Leave the person's voice, face, wording and footage alone.
 
+Making videos or streams? [Motivated humanization](motivated-humanization.md) turns this into ten script and edit moves, plus a way to lay out channels around one livestream.
+
 ## 2. Generate cheap, then choose
 
 Scripting every beat of one expensive piece is fragile. One bad beat sinks it, and you have already paid for the rest.
@@ -71,6 +73,8 @@ Then look at the batch, because a run of individually good pieces can still be t
 An internal score is a compass. The platform's numbers are the result.
 
 **Stop after two polish rounds.** Once a piece has no hard defects and holds its own blind, it gets at most two more rounds. After that, ship it if you have approval, or drop it. A third round usually serves the judge, not the viewer.
+
+**Let strangers try to kill it before the main upload.** The [Anti-Self-Validation Protocol](motivated-humanization.md#4-the-anti-self-validation-protocol) uses live chat, cold 30-second cuts and a hidden-label rival comparison. Then it checks those tests against real retention.
 
 Then collect click-through, 30-second retention, average share watched, shares, and revenue. Read them at the same age for every piece, such as 48 hours. Older posts have had longer to collect views.
 
