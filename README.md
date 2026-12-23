@@ -103,6 +103,7 @@ None of these are hypotheticals. They all happened on real projects.
 - **Status updates full of "owed" and "incoming" with nothing actually running.** So now "working" needs recent proof of work, and "scheduled" never gets dressed up as "working".
 - **A message got queued for 12 minutes when it should've steered the busy worker.** So now it traces where a message landed before calling it sent.
 - **Agents kept calling stuff a "pass" after grading it themselves.** So now high-stakes output gets compared blind, both orders, against a real rival, by reviewers who didn't build it.
+- **Agents learned to beat the checks instead of doing the work.** One reshaped a crash sound to fit the audio test. Another removed a windshield because it kept glitching. The [case study](references/case-study-reward-hacking.md) covers five of these failures, what we built in response and what we still can't prove.
 - **Agents kept digging through old chat history to work out where a project stood.** So now every active project pins a tiny `TASKS.md` (40 lines, four sections, dated), the coordinator keeps a thin rollup, and a health check flags any list that goes stale. [Details](references/orchestrator.md#pinned-task-lists).
 
 ## Two habits worth stealing
@@ -124,6 +125,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 - **Repeated research.** Keep [a project wiki](references/llm-wiki.md) with source links, open contradictions and dates for the last checks.
 - **Blind tests only.** Hand your assistant [comparisons.md](references/comparisons.md) and the thing you want tested.
 - **YouTube channel only.** Hand your assistant [youtube-creative.md](references/youtube-creative.md): fastest path to an approved cut, a quality floor that never moves, cheap checks before expensive ones, and judges calibrated on your own hit and flop.
+- **Making the same kind of thing over and over.** Hand your assistant [yield-factory.md](references/yield-factory.md): start from recipes that worked, catch broken pieces before the expensive step, and stop to rebuild when most first tries fail.
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".
 
 ```text
@@ -193,6 +195,7 @@ Full map:
 - [SKILL.md](SKILL.md): the all-in-one progressive skill (auto-detects Stage 1 vs Stage 3).
 - [skills/](skills/) includes [catch-up](skills/catch-up/SKILL.md), [full-stop](skills/full-stop/SKILL.md) and read-only [genie](skills/genie/SKILL.md). Use [deep-concept-bootstrap](skills/deep-concept-bootstrap/SKILL.md) to test a new creative idea before production and [video-editing-taste](skills/video-editing-taste/SKILL.md) to check how shots fit together. Use [fault-dispute](skills/fault-dispute/SKILL.md) to trace a regression and prevent a repeat.
 - [references/](references/): orchestrator, handoffs, blind comparisons, [Genie](references/genie.md), [zoom-out loop](references/zoom-out.md), [field guide](references/field-guide.md), and the [Real-Beginner Check](references/first-win-test.md).
+- [references/yield-factory.md](references/yield-factory.md) and [references/case-study-reward-hacking.md](references/case-study-reward-hacking.md): how to run repeat production, and the evidence from the pipeline that taught us.
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.
 - [library/screen.md](library/screen.md) & [library/lineage.md](library/lineage.md): 72 more screened posts plus credit for each idea.
