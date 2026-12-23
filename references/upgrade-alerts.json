@@ -53,6 +53,15 @@
       "applies_to": "YouTube, streaming, TikTok, devlog and documentary channels, and any creative concept headed for one.",
       "docs": ["references/motivated-humanization.md"],
       "verification_hint": "The script uses keys 1-4 on purpose, no 1-10 score decides a release, each opening beat a real rival with labels hidden in both orders or won a cold 30-second test, and a ledger compares predicted with real 0:30 retention."
+    },
+    {
+      "id": "2026-12-23-frontier-research-first",
+      "date": "2026-12-23",
+      "headline": "Frontier-Research-First Gate (Anti-Pretraining-Ego Law)",
+      "why_high_value": "It stops agents from defaulting to outdated stacks or dismissing new capabilities from pretraining memory by forcing a dated 30-90 day sweep across papers, builder demos and live repos before locking an architecture or rejection.",
+      "applies_to": "Any technical project picking a stack, model, tool or pipeline architecture, or claiming a capability is not runnable yet.",
+      "docs": ["references/frontier-research-first.md", "scripts/frontier_research_gate.py"],
+      "verification_hint": "frontier_research_gate.py check passes on the project's research receipt with dated sources across paper, social_demo and repo_package channels, separates verified_runnable from paper_only/closed_demo, and blocks pretraining-only rejections."
     }
   ]
 }

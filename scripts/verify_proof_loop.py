@@ -240,6 +240,18 @@ AUTHOR_VOICE_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
     "pass_is_not_proof": re.compile(r"a\s+pass\s+is\s+never\s+the\s+final\s+word", re.IGNORECASE),
 }
 
+FRONTIER_RESEARCH_REFERENCE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "anti_pretraining_ego": re.compile(r"Never\s+trust\s+pretraining\s+memory", re.IGNORECASE),
+    "recency_window": re.compile(r"past\s+30-90\s+days", re.IGNORECASE),
+    "tri_source_paper": re.compile(r"`paper`"),
+    "tri_source_social": re.compile(r"`social_demo`"),
+    "tri_source_repo": re.compile(r"`repo_package`"),
+    "status_runnable": re.compile(r"`verified_runnable`"),
+    "status_paper_only": re.compile(r"`paper_only`"),
+    "status_closed_demo": re.compile(r"`closed_demo`"),
+    "run_gate": re.compile(r"python\s+scripts/frontier_research_gate\.py\s+check"),
+}
+
 # One window: no public surface may tell the user to skip Genie or hop between threads by hand.
 ONE_WINDOW_SURFACES: tuple[str, ...] = ("README.md", "START-HERE.md", "SKILL.md", "references/orchestrator.md")
 THREAD_HOPPING_ADVICE_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -601,6 +613,25 @@ def check_author_voice(root: Path) -> list[str]:
     return errors
 
 
+def check_frontier_research(root: Path) -> list[str]:
+    """Frontier-Research-First Gate doc, verifier script, and SKILL.md route stay intact."""
+    errors: list[str] = []
+    guide = root / "references" / "frontier-research-first.md"
+    if guide.is_file():
+        text = guide.read_text(encoding="utf-8")
+        for name, pattern in FRONTIER_RESEARCH_REFERENCE_PATTERNS.items():
+            if not pattern.search(text):
+                errors.append(f"MISSING_FRONTIER_RESEARCH_RULE:references/frontier-research-first.md:{name}")
+    else:
+        errors.append("MISSING_FRONTIER_RESEARCH_RULE:references/frontier-research-first.md:file")
+    if not (root / "scripts" / "frontier_research_gate.py").is_file():
+        errors.append("MISSING_FRONTIER_RESEARCH_RULE:scripts/frontier_research_gate.py:file")
+    skill = root / "SKILL.md"
+    if skill.is_file() and "](references/frontier-research-first.md)" not in skill.read_text(encoding="utf-8"):
+        errors.append("MISSING_FRONTIER_RESEARCH_RULE:SKILL.md:route")
+    return errors
+
+
 def check_upgrade_alerts(root: Path) -> list[str]:
     """The registry loads, and an agent reading SKILL.md meets the callout before any other rule."""
     if __package__:
@@ -853,6 +884,7 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
         "command_guide": check_command_guide(root),
         "one_window": check_one_window(root),
         "author_voice": check_author_voice(root),
+        "frontier_research": check_frontier_research(root),
         "upgrade_alerts": check_upgrade_alerts(root),
         "instruction_budget": check_instruction_budget(root),
         "beginner_and_routing": check_beginner_and_routing_invariants(root),
@@ -864,9 +896,10 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import edit_guard, update_check, upgrade_alerts, voice_gate
+        from . import edit_guard, frontier_research_gate, update_check, upgrade_alerts, voice_gate
     else:
         import edit_guard
+        import frontier_research_gate
         import update_check
         import upgrade_alerts
         import voice_gate
@@ -891,6 +924,9 @@ def main(argv: list[str] | None = None) -> int:
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     edit_guard.add_commands(sub)
     voice_gate.add_arguments(sub.add_parser("check-voice", help="Block stock AI prose in a draft a person will sign"))
+    frontier_research_gate.add_arguments(
+        sub.add_parser("check-frontier-research", help="Verify a live tri-source 30-90d research receipt")
+    )
     upgrade_alerts.add_arguments(sub.add_parser("check-upgrades", help="List high-impact upgrades a project has not applied"))
     update_check.add_commands(sub)
     args = parser.parse_args(argv)
@@ -898,6 +934,8 @@ def main(argv: list[str] | None = None) -> int:
         return edit_guard.run(args)
     if args.command == "check-voice":
         return voice_gate.run(args)
+    if args.command == "check-frontier-research":
+        return frontier_research_gate.run(args)
     if args.command == "check-upgrades":
         return upgrade_alerts.run(args)
     if args.command in ("whats-new", "check-upstream"):
