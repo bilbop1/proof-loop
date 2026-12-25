@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # Lets this file run on its own.
 from scripts import attention_loop as loop
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "attention_loop.py"

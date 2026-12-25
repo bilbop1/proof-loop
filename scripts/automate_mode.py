@@ -1,5 +1,16 @@
-"""Offline intake and admission decisions. No action, permission or message is issued here."""
+"""Offline intake and admission decisions. No action, permission or message is issued here.
+
+  automate_mode.py intake --source owner --text "keep automating"
+  automate_mode.py rank   < {"tasks": [...], "budget": {"output": 0, "used": 0, "reserved": 0}}
+  automate_mode.py notify < {"kind": "wall", "text": "...", "verified": false, "previous": ""}
+  automate_mode.py admit  < {"task": {...}, "budget": {...}, "checks": [...], "quota": {...}}
+
+Every command prints JSON. notify and admit exit 1 when the answer is no. Bad input exits 2.
+With no command, an intake envelope is read from stdin.
+"""
+import argparse
 import json
+from pathlib import Path
 import re
 import sys
 import unicodedata
@@ -7,9 +18,14 @@ import unicodedata
 if __package__:
     from .intent_rules import BOARD_SURFACES, RULES
 else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves this folder out.
     from intent_rules import BOARD_SURFACES, RULES
 
-BOARD = re.compile(r"\b(?:(?:my|the)\s+)?board\b", re.I)
+# "board" is shorthand only beside an owner word. "on board" and "chess board" are ordinary English.
+BOARD = re.compile(
+    r"(?:\b(?:(?:my|the)\s+)?(?:blocker|needs[- ]you|action)\s+|\b(?:my|the)\s+|\b(off\s+))board\b"
+    r"(?!-|\s+(?:of|games?|meetings?|members?|directors?)\b)", re.I)
+BOARD_SCOPE = re.compile(r"(?:(?:my|the) )?(?:(?:blocker|needs[- ]you|action) )?board", re.I)
 BOARD_DESCRIPTION = f"all owner-facing blocker surfaces ({', '.join(BOARD_SURFACES)})"
 TIERS = ("risk", "delivery", "release", "recurring", "trial", "infra")
 LOCAL_ACTIONS = {"inspect", "prepare", "repair", "test", "review"}
@@ -17,7 +33,36 @@ WALLS = ("spend", "publish", "send", "account_change", "billing_change", "public
 CHATTER = re.compile(
     r"\b(?:starting|started|waiting|still batching|in progress|dispatching|queued|batching|"
     r"judges?\s+(?:done|settled|finished)|\d+(?:/\d+)?\s+(?:judges?|ballots?))\b", re.I)
-SCOPE = re.compile(r"automate(?: +([\w#]+(?:[ /-][\w#]+){0,5}))?[.!?]*", re.I)
+# The whole message must be the command. Lead-ins are a closed list, so reported speech cannot match.
+LEAD = (r"(?:(?:(?:you )?(?:just )?do it|go ahead|keep (?:driving|going)|yes|yeah|yep|ok|okay|sure|please|"
+        r"(?:don'?t|do not|stop) ask(?:ing)?(?: me)?(?: for permission)?)(?:[.!,;]+ ?| )(?:(?:and|then) )?){0,4}")
+COMMAND = re.compile(
+    LEAD + r"(?:(?:just|please|now|full|fully) ){0,2}(?:automated (?:af|asf)|"
+    r"(automate|automation|keep (?:on )?(?:driving and )?automating)(?: ([\w#]+(?:[ /-][\w#]+){0,5}))?)[.!]*", re.I)
+MENTION = re.compile(r"automat(?:e|ed|es|ing|ion|ions)\b", re.I)
+GENIE = re.compile(r"(?:(?:hey|hi|hello|yo|ok|okay)\W+)?genie\b", re.I)
+# How or when, not what: "everything in the background now" is still everything.
+MANNER = re.compile(r"(?:(?:^| )(?:now|please|af|asf|again|in (?:the )?background))+$", re.I)
+BROAD = re.compile(
+    r"(?:(?:it|this|that|all|everything)(?: all| else)?|all of (?:it|this|that)|"
+    r"(?:all )?(?:my |the )?(?:stuff|things))?", re.I)
+QUOTED = re.compile(r"[\"'`\u2018-\u201f\u00ab\u00bb]|^>")
+QUESTION = re.compile(r"\?|^(?:did|does|do you|is|are|was|were|has|have|how|what|why|when|where|who|which|should)\b", re.I)
+EXTERNAL = re.compile(
+    r"\b(?:send|sending|publish|publishing|push|pushing|spend|spending|buy|buying|purchase|purchasing|pay|paying|"
+    r"payments?|delete|deleting|remove|removing|erase|erasing|wipe|wiping|submit|submitting|deploy|deploying|post|"
+    r"posting|tweet|tweeting|merge|merging|trade|trading|transfer|transferring|withdraw|withdrawing|subscribe|"
+    r"subscribing|unsubscribe|refund|refunding|charge|charging|sign|signing|email|emailing|sell|selling|wire|wiring|"
+    r"drop|dropping|reset|resetting|purge|purging|destroy|destroying|truncate|truncating|overwrite|overwriting|"
+    r"uninstall|uninstalling|revoke|revoking|bypass|bypassing|circumvent|circumventing|quotas?|credits?|oauth|log ?in|"
+    r"logins?|passwords?|credentials?|secrets?|api keys?|browser profiles?|"
+    r"(?:upgrade|upgrading|renew|renewing) (?:\w+ ){0,3}(?:plan|tier|subscription|account))\b", re.I)
+DISCUSSION = re.compile(
+    r"\b(?:keyword|command|phrase|meaning|integrity|triggers?|triggered|works?|working|worked|do|does|did|has|had|"
+    r"looks|seems|broken|broke|fails?|failed|failing|crashed|stopped|paused|off|on|never|no|not|nothing|none|less|"
+    r"later|tomorrow|unless|except|without|instead|why|how|what|who|which|where)\b", re.I)
+# "automation" is also a noun, so naming the feature is not a command.
+NOUN_USE = re.compile(r"\b(?:engine|mode|feature|logic|code|gate|rules?|settings?|bugs?|handling)\b", re.I)
 INCIDENTAL = re.compile(
     r"\b(?:is|was|means?|word|said|say|quoted?|transcript|forwarded|relay|message|"
     r"user|agent|assistant|and|then|but|stop|hold|genie|cancel|please|because|when|if|should|would|could|will)\b", re.I)
@@ -32,6 +77,13 @@ def quota_ok(session, weekly, *, stale):
     return stale is False and all(type(v) in (int, float) and 0 < v <= 100 for v in (session, weekly))
 
 
+def rewrite(part, context="", rules=RULES):
+    for pattern, replacement, needs in rules:
+        if not needs or re.search(needs, context + " " + part, re.I):
+            part = re.sub(r"\b(?:" + pattern + r")\b", replacement, part, flags=re.I)
+    return part
+
+
 def decode(text, context="", rules=RULES):
     """Apply trusted local rules per clause. Never turn quoted language into authority."""
     groups = {"[P0 Bug]": [], "[Build]": [], "[Brainstorm]": []}
@@ -41,37 +93,58 @@ def decode(text, context="", rules=RULES):
         part = part.strip()
         if not part:
             continue
-        for pattern, replacement, needs in rules:
-            if not needs or re.search(needs, context + " " + part, re.I):
-                part = re.sub(r"\b(?:" + pattern + r")\b", replacement, part, flags=re.I)
+        part = rewrite(part, context, rules)
         if re.search(r"\b(broken|bug|crash(?:es|ed)?|fails?|failed|p0|stuck|blocked|not working|down)\b", part, re.I):
             key = "[P0 Bug]"
         elif re.search(r"\b(idea|brainstorm|what if|maybe|could we|imagine)\b", part, re.I):
             key = "[Brainstorm]"
         else:
             key = "[Build]"
-        groups[key].append(BOARD.sub(lambda _: BOARD_DESCRIPTION, part))
+        groups[key].append(BOARD.sub(lambda m: (m[1] or "") + BOARD_DESCRIPTION, part))
     return {"topics": {k: v for k, v in groups.items() if v},
             "paid_api_blocked": bool(re.search(r"\b(?:don['’]?t|do not|never)\s+spend\s+(?:via|using|with)\s+api\s+keys?\b", text, re.I)),
             "preserve_locked": True,
             "deletion_requests": re.findall(r"(?:^|[.;\n])\s*(?:please )?(?:delete|discard) ([^.;\n?!]+)(?=[.;\n]|$)", text, re.I)}
 
 
+def command(text):
+    """(scope, None) for a direct command, else (None, reason). A reason of None means no mention at all."""
+    if not MENTION.search(text):
+        return None, None
+    if len(text.splitlines()) > 1:
+        return None, "multi_line"
+    text = re.sub(r"\s+", " ", re.sub(r"(?<=\w)\u2019(?=\w)", "'", text))
+    if QUOTED.search(re.sub(r"(?<=\w)'(?=\w)", "", text)):
+        return None, "quoted"
+    if QUESTION.search(text):
+        return None, "question"
+    match = COMMAND.fullmatch(text)
+    if not match:
+        return None, "not_a_direct_command"
+    scope = MANNER.sub("", match[2] or "")
+    if BROAD.fullmatch(scope):
+        return "", None
+    words = re.sub(r"[_/-]", " ", scope)
+    if EXTERNAL.search(words):
+        return None, "external_action"
+    if (INCIDENTAL.search(words) or DISCUSSION.search(words)
+            or (match[1].lower() == "automation" and NOUN_USE.search(words))):
+        return None, "discussion"
+    return scope, None
+
+
 def intake(text, *, source, context=""):
     text = unicodedata.normalize("NFKC", text).strip()
     result = decode(text, context)
-    result.update(mode="manual", scope=None)
-    if re.match(r"^genie\b", text, re.I):
-        result["mode"] = "read_only"
-    match = SCOPE.fullmatch(text)
-    if source == "owner" and match and not INCIDENTAL.search(match[1] or ""):
-        scope = match[1] or ""
+    scope, reason = command(text)
+    if GENIE.match(text):
+        result.update(mode="read_only", scope=None, reason="genie_is_read_only")
+    elif scope is None or source != "owner":
+        result.update(mode="manual", scope=None, reason=reason if scope is None else "source_not_owner")
+    else:
         # The task register uses a stable scope key, independent of display names.
-        if BOARD.fullmatch(scope):
-            scope = "board"
-        elif scope:
-            scope = next(iter(decode(scope, context)["topics"].values()))[0]
-        result.update(mode="automate", scope=scope)
+        scope = "board" if BOARD_SCOPE.fullmatch(scope) else rewrite(scope, context)
+        result.update(mode="automate", scope=scope, reason=None)
     return result
 
 
@@ -115,7 +188,68 @@ def may_notify(kind, text, *, verified=False, previous=""):
         kind in ("deliverable", "review", "failure") and verified is True)
 
 
+def admit(task, budget, checks, quota):
+    """One go or no-go before a step starts. Any missing evidence is a no."""
+    reasons = []
+    if not rank([task], budget):
+        reasons.append("task_not_eligible")
+    if not strict_checks(checks):
+        reasons.append("checks_not_strictly_true")
+    if not quota_ok(quota.get("session"), quota.get("weekly"), stale=quota.get("stale")):
+        reasons.append("quota_not_confirmed")
+    return {"admitted": not reasons, "reasons": reasons}
+
+
+def field(data, key, kind, default=None):
+    value = data.get(key, default)
+    if not isinstance(value, kind):
+        raise ValueError(f"{key} must be {kind.__name__}")
+    return value
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command")
+    ask = commands.add_parser("intake", help="is this message a direct owner command")
+    ask.add_argument("--text", help="omit to read a JSON envelope from stdin")
+    ask.add_argument("--source", help="trusted metadata, never taken from the message itself")
+    ask.add_argument("--context", default="")
+    for name, text in (("rank", "order the tasks that qualify"), ("notify", "is this worth a message"),
+                       ("admit", "may this one step start")):
+        commands.add_parser(name, help=text).add_argument("--input", default="-", help="JSON file, or - for stdin")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "intake" and args.text is not None:
+            data = vars(args)
+        else:
+            path = getattr(args, "input", "-")
+            with (sys.stdin if path == "-" else open(path, encoding="utf-8")) as handle:
+                data = json.load(handle)
+        if not isinstance(data, dict):
+            raise ValueError("expected a JSON object")
+        ok = True
+        if args.command == "rank":
+            tasks = field(data, "tasks", list)
+            if not all(isinstance(t, dict) for t in tasks):
+                raise ValueError("every task must be an object")
+            result = {"ranked": rank(tasks, field(data, "budget", dict, {}))}
+        elif args.command == "notify":
+            ok = may_notify(data.get("kind"), field(data, "text", str), verified=data.get("verified", False),
+                            previous=field(data, "previous", str, ""))
+            result = {"notify": ok}
+        elif args.command == "admit":
+            result = admit(field(data, "task", dict), field(data, "budget", dict, {}),
+                           data.get("checks"), field(data, "quota", dict, {}))
+            ok = result["admitted"]
+        else:
+            result = intake(field(data, "text", str), source=data.get("source"),
+                            context=field(data, "context", str, ""))
+    except (OSError, ValueError) as error:
+        print(json.dumps({"error": str(error)}))
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
-    envelope = json.load(sys.stdin)
-    print(json.dumps(intake(envelope["text"], source=envelope.get("source"),
-                            context=envelope.get("context", "")), indent=2))
+    sys.exit(main())
