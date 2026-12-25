@@ -88,7 +88,7 @@ python scripts/attention_loop.py analyze --input records.json
 | `AI_BLIND_SPOT` | You scored it 8 or higher and viewers left | Find what the judges couldn't see |
 | `FORMULA_FATIGUE` | One grammar ran three times in a row, or took over while results fell | Change structure in the next batch |
 | `CANDIDATE_GATE_PRUNE` | Failing this gate didn't predict a worse result | Log it without blocking, and compare |
-| `INCONCLUSIVE` | The gate's result flips if you drop one item or the killed ideas | Keep the gate and collect more |
+| `INCONCLUSIVE` | The gate's result flips if you drop one item or the killed ideas, or there's no fair comparison | Keep the gate and collect more |
 | `UNTESTED_AGAINST_VIEWERS` | It blocks work and you can't tell if it helps | Ship a small, safe holdout that failed it |
 | `PRE_LAUNCH_PERFECTIONISM_ALERT` | Lots of rework or gates, no viewers yet | Ship or drop. Add no more gates |
 | `PRE_LAUNCH_NO_VIEWER_DATA` | Nothing is published | Say so. Don't fill in numbers |

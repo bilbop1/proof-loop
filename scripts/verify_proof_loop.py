@@ -104,7 +104,10 @@ PRIVACY_HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b[A-Za-z0-9._%+-]+@(?!example\.(?:com|org|net)\b|localhost\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
     ),
     "ssh_user_uri": re.compile(r"\bssh://[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\b", re.IGNORECASE),
-    "credential_token": re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})\b"),
+    "credential_token": re.compile(
+        r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|"
+        r"sk-(?:ant|proj)-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})\b"
+    ),
     "private_host": re.compile(r"\b[\w.-]+\.(?:ts\.net|internal|lan)\b", re.I),
     "assigned_secret": re.compile(r"""\b(?:api[_-]?key|password|access_token)\s*[:=]\s*["']?[\w./+-]{8,}""", re.I),
 }

@@ -252,7 +252,10 @@ def fatigue(items: list[dict[str, Any]]) -> dict[str, Any]:
     labels = [i["grammar_id"] for i in recent if i["grammar_id"]]
     top = min(set(labels), key=lambda g: (-labels.count(g), g)) if labels else None
     share = labels.count(top) / len(labels) if labels else None
-    views = "views_matched" if any(i["views_matched"] is not None for i in recent) else "views"
+    # Age-matched views are fairer, but a few of them must not hide the trend in the rest of the batch.
+    matched = sum(i["views_matched"] is not None for i in recent)
+    viewed = sum(i["views_matched"] is not None or i["views"] is not None for i in recent)
+    views = "views_matched" if matched >= max(MIN_TREND, viewed / 2) else "views"
     trends = [t for t in (_trend(recent, "ret30_pct"), _trend(recent, views)) if t]
     dominated = bool(share and share > DOMINANCE_LIMIT and any(t["declining"] for t in trends))
     tired = sorted({run["grammar_id"] for run in long_runs} | ({top} if dominated else set()))
@@ -294,15 +297,20 @@ def gate_review(items: list[dict[str, Any]], live: list[dict[str, Any]], metric:
         elif len(failed) >= MIN_GROUP or (len(passed) >= MIN_GROUP and len(without) >= MIN_GROUP):
             direct = len(failed) >= MIN_GROUP
             if direct:
-                weak = _gate_is_weak(measured, metric, lambda i: gate in i["failed_soft_gates"], lambda i: True, False)
+                weak = _gate_is_weak(measured, metric, lambda i: gate in i["failed_soft_gates"],
+                                     lambda i: gate not in i["failed_soft_gates"], False)
             else:
                 weak = _gate_is_weak(measured, metric, lambda i: gate in i["passed_gates"],
                                      lambda i: gate not in i["passed_gates"], True)
-            if weak is None:
+            if direct and len(failed) == len(measured):
+                verdict, why = UNCLEAR, "Every measured item failed it, so there is nothing to compare them with. Collect more."
+            elif weak and failed and passed and median(failed) < median(passed):
+                verdict, why = UNCLEAR, "Shipped items that failed it did worse than items that passed it. Keep it and collect more."
+            elif weak is None:
                 verdict, why = UNCLEAR, "The answer flips when one item, or the retired items, are left out. Collect more."
             elif direct:
                 verdict = PRUNE if weak else "KEEP_PREDICTS_VIEWERS"
-                why = f"Shipped items that failed it did {'as well as or better than' if weak else 'worse than'} the channel median."
+                why = f"Shipped items that failed it did {'as well as or better than' if weak else 'worse than'} the rest of the channel."
             else:
                 verdict = PRUNE if weak else "KEEP_PREDICTS_VIEWERS"
                 why = f"Shipped items that passed it did {'no better' if weak else 'better'} than shipped items without a pass."

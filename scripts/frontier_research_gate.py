@@ -50,6 +50,7 @@ PRETRAINING_APPEAL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:as\s+of|past|beyond)\s+my\s+(?:training|knowledge)\s+cutoff\b", re.IGNORECASE),
     re.compile(r"\bmy\s+(?:training|knowledge)\s+cutoff\b", re.IGNORECASE),
     re.compile(r"\bfrom\s+(?:pretraining\s+)?memory\s+alone\b", re.IGNORECASE),
+    re.compile(r"\bas\s+far\s+as\s+I(?:\s+know|(?:\s+am|['\u2019]m)\s+aware)\b", re.IGNORECASE),
     re.compile(r"\b(?:probably|likely)\s+(?:does\s+not|doesn't)\s+exist(?:\s+yet)?\b", re.IGNORECASE),
     re.compile(
         r"\bto\s+my\s+knowledge(?:\s+alone)?\s*,?\s*(?:this|that|it|there)?\s*"

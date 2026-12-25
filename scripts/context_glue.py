@@ -22,6 +22,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import sys
 import tempfile
@@ -159,16 +160,16 @@ def validate_ledger(ledger: Any) -> list[str]:
         shortened(asset, spot, may_hide=status == "LIVE_VERIFIED")
         if not _filled(asset.get("path")):
             continue
-        if status == "DEPRECATED_DO_NOT_TOUCH" and asset["path"] == active:
+        path_key = _path_key(asset["path"])
+        if status == "DEPRECATED_DO_NOT_TOUCH" and _filled(active) and path_key == _path_key(active):
             errors.append(f"{spot}: the active path is marked deprecated")
-        path_key = asset["path"].replace("\\", "/").rstrip("/").lower()
         if path_key in paths:
             errors.append(f"{spot}.path: already listed at assets[{paths[path_key]}]")
         paths.setdefault(path_key, i)
         # Two copies of one file name, one live and one dead, is exactly the mix-up to prevent.
-        label = _asset_label(asset).lower()
+        label = _path_key(_asset_label(asset))
         if not asset.get("ledger_only"):
-            if label in labels and path_key != label:
+            if label in labels:
                 errors.append(f"{spot}: shows as '{_asset_label(asset)}', the same as assets[{labels[label]}]. "
                               "Give each a distinct capsule label")
             labels.setdefault(label, i)
@@ -197,6 +198,11 @@ def validate_ledger(ledger: Any) -> list[str]:
     step = now.get("next_step") if isinstance(now, dict) else None
     texts({"next_step": [step]}, "next_step", "active_locks_and_next_step.")
     return errors
+
+
+def _path_key(path: str) -> str:
+    """One key per place, however it is spelled: slash style, case, spacing, `./`, `//` or `x/../`."""
+    return posixpath.normpath(_line(path).replace("\\", "/")).lower()
 
 
 def _asset_label(asset: dict[str, Any]) -> str:
