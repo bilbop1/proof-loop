@@ -100,6 +100,41 @@ class GuardTests(unittest.TestCase):
             with self.subTest(command=command):
                 self.cmd(False, command)
 
+    def test_shell_options_cannot_hide_the_wrapped_command(self):
+        for command in (
+            "bash -l -c 'rm -rf data'", "bash --norc -c 'rm -rf data'", "bash -euo pipefail -c 'rm -rf data'",
+            "bash -ce 'rm -rf data'", "sudo /bin/zsh -f -c 'rm -rf data'", "bash.exe -lc 'rm -rf data'",
+            "bash --rcfile my.rc -c 'rm -rf data'", 'cmd /d /c "rd /s /q data"', 'cmd.exe /d/s/c "rd /s /q data"',
+            'powershell -NoProfile -ExecutionPolicy Bypass -Command "Remove-Item data"', "pwsh -nop -enc AAAA",
+        ):
+            with self.subTest(blocked=command):
+                self.assertEqual(edit_guard.check_cmd(command), "nested_shell")
+        for command in ("bash run.sh", "bash -l run.sh", "bash -x run.sh -c config", "bash --version",
+                        "go build ./cmd/cli", "pwsh -NoProfile -File build.ps1 -Config Release"):
+            with self.subTest(allowed=command):
+                self.assertIsNone(edit_guard.check_cmd(command))
+
+    def test_windows_recursive_delete_however_the_switches_are_written(self):
+        for command in ("rmdir /s /q data", "rmdir /s/q data", "rd /Q/S data", "rd/s/q data", "del /f/s/q data",
+                        "del /a:h/s data", "erase data /s/q", "echo ok && rmdir /s/q data"):
+            with self.subTest(blocked=command):
+                self.assertEqual(edit_guard.check_cmd(command), "recursive_delete")
+        for command in ("rmdir empty", "rd /q empty", "del /f/q old.txt", "ls docs/s/q"):
+            with self.subTest(allowed=command):
+                self.assertIsNone(edit_guard.check_cmd(command))
+
+    def test_code_formatters_are_not_disk_formats(self):
+        for command in ("ruff format .", "uv run ruff format src", "python -m ruff format --check .", "dotnet format",
+                        r"ruff format Q:\repo\app.py", "npm run format", "cargo fmt --all", "npx prettier --write .",
+                        "gofmt -w main.go", 'git commit -m "fix date format bug"'):
+            with self.subTest(allowed=command):
+                self.assertIsNone(edit_guard.check_cmd(command))
+        for command in ("format Q:", "format /fs:ntfs Q:", "format volume", "sudo format volume", "start /wait format Q:",
+                        r"C:\Windows\System32\format Q: /q", "format.com Q:", "Format-Volume -DriveLetter Q",
+                        "ruff format . && format Q:", "runas /user:admin format Q:"):
+            with self.subTest(blocked=command):
+                self.assertEqual(edit_guard.check_cmd(command), "disk_operation")
+
     def test_each_segment_checked(self):
         for sep in (";", "&&", "||", "|", "\n", "&"):
             self.cmd(False, f"echo ok{sep}git reset --hard{sep}echo done")

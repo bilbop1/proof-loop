@@ -128,6 +128,31 @@ class LedgerRulesTests(unittest.TestCase):
         self.rejects(listed_twice, "already listed")
         self.rejects(dead_active_path, "active path is marked deprecated")
 
+    def test_a_dead_active_path_is_caught_however_it_is_spelled(self):
+        for active in ("legacy/cart.py", "legacy\\cart.py", "Legacy/Cart.py", "./legacy/cart.py", "legacy//cart.py",
+                       "legacy/old/../cart.py", " legacy/cart.py "):
+            with self.subTest(active=active):
+                self.rejects(lambda d: d["live_vs_dead_assets"].update(active_path=active), "active path is marked deprecated")
+        for active in ("legacy/cart.pyc", "app/legacy/cart.py", "../legacy/cart.py"):
+            with self.subTest(active=active):
+                good = edited(lambda d: d["live_vs_dead_assets"].update(active_path=active))
+                self.assertEqual(context_glue.compile_projects([good])[1], [])
+
+    def test_live_and_dead_labels_clash_in_either_order(self):
+        live = {"path": "app/cart.py", "status": "LIVE_VERIFIED"}
+        dead = {"path": "cart.py", "status": "DEPRECATED_DO_NOT_TOUCH"}
+        for name, pair in {
+            "live_first": [live, dead], "dead_first": [dead, live],
+            "respelled_label": [live, {**dead, "path": "old/x.py", "capsule": ".\\Cart.py"}],
+        }.items():
+            with self.subTest(order=name):
+                self.rejects(lambda d: d["live_vs_dead_assets"].update(assets=pair), "Give each a distinct capsule label")
+        for pair in ([live, {**dead, "capsule": "old cart.py"}], [{**dead, "capsule": "old cart.py"}, live]):
+            good = edited(lambda d: d["live_vs_dead_assets"].update(assets=pair))
+            self.assertEqual(context_glue.compile_projects([good])[1], [])
+        self.rejects(lambda d: d["live_vs_dead_assets"].update(assets=[live, {**dead, "path": "app//./cart.py"}]),
+                     "already listed")
+
     def test_bad_news_cannot_be_hidden_in_the_ledger(self):
         hide = {"ledger_only": True}
         for name, change in {

@@ -4,17 +4,16 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
 from scripts import frontier_research_gate as gate
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_fixture import REPO_ROOT, VERIFY_SCRIPT, RepoCopyCase
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 GATE_SCRIPT = REPO_ROOT / "scripts" / "frontier_research_gate.py"
-VERIFY_SCRIPT = REPO_ROOT / "scripts" / "verify_proof_loop.py"
 
 
 def _valid_receipt() -> dict:
@@ -249,6 +248,8 @@ class FrontierResearchGateTests(unittest.TestCase):
             "Based on my pretraining, real-time relighting does not exist locally.",
             "Past my knowledge cutoff, this probably doesn't exist yet.",
             "From memory alone, consumer GPUs cannot run this.",
+            "As far as I know, no local relighting model has shipped.",
+            "Skip it: as far as I'm aware nobody released weights.",
         ):
             with self.subTest(pretraining_phrase=phrase):
                 bad_ego = copy.deepcopy(valid_rej)
@@ -256,6 +257,11 @@ class FrontierResearchGateTests(unittest.TestCase):
                 report = gate.check_receipt(bad_ego)
                 self.assertFalse(report["allowed"])
                 self.assertIn("PRETRAINING_MEMORY_APPEAL:decision", report["errors"])
+
+        # Plain wording about a measurement is not a memory appeal.
+        for phrase in ("As far as I measured, no candidate fits in 6 GB.", "We went as far as I could test on this GPU."):
+            with self.subTest(measured_phrase=phrase):
+                self.assertTrue(gate.check_receipt({**valid_rej, "decision": phrase})["allowed"])
 
         # 3. Rejecting while a verified_runnable candidate exists without a measured disqualifier fails closed.
         has_runnable = _valid_receipt()
@@ -272,6 +278,90 @@ class FrontierResearchGateTests(unittest.TestCase):
         )
         self.assertTrue(gate.check_receipt(has_runnable)["allowed"])
 
+    def test_each_documented_refusal_fires_alone_on_an_otherwise_valid_receipt(self) -> None:
+        def put(*path, value):
+            def change(rec: dict) -> None:
+                holder = rec
+                for key in path[:-1]:
+                    holder = holder[key]
+                holder[path[-1]] = value
+            return change
+
+        first_source, first, paper = ("sources", 0), ("candidates", 0), ("candidates", 1)
+        for change, expected in (
+            (put("topic", value="TBD"), "MISSING_FIELD:topic"),
+            (put("decision", value="N/A"), "MISSING_FIELD:decision"),
+            (put("decision_type", value="vibes"), "INVALID_DECISION_TYPE:vibes"),
+            (put("as_of", value="12/23/2026"), "INVALID_DATE:as_of"),
+            (put("recency_window_days", value=True), "INVALID_RECENCY_WINDOW:must_be_int"),
+            (put("recency_window_days", value=0), "INVALID_RECENCY_WINDOW:0_must_be_between_1_and_90"),
+            (put("recency_window_days", value=91), "INVALID_RECENCY_WINDOW:91_must_be_between_1_and_90"),
+            (put(*first_source, "title", value="todo"), "MISSING_SOURCE_TITLE:sources[0]"),
+            (put(*first_source, "url", value="ftp://arxiv.org/abs/2611.01234"), "INVALID_SOURCE_URL:sources[0]"),
+            (put(*first_source, "published_date", value="Nov 2026"), "INVALID_SOURCE_DATE:sources[0]"),
+            (put(*first, "name", value="none"), "MISSING_CANDIDATE_NAME:candidates[0]"),
+            (put(*paper, "name", value="scenemesh V2"), "DUPLICATE_CANDIDATE_NAME:candidates[1]"),
+            (put(*paper, "status", value="coming_soon"), "INVALID_CANDIDATE_STATUS:candidates[1]:coming_soon"),
+            (put(*first, "url", value="github"), "INVALID_CANDIDATE_URL:candidates[0]"),
+            (put(*first, "published_date", value=""), "INVALID_CANDIDATE_DATE:candidates[0]"),
+            (put(*first, "published_date", value="2026-12-24"), "FUTURE_CANDIDATE_DATE:candidates[0]:2026-12-24"),
+            (put(*paper, "limitation", value="As far as I know it has no code"),
+             "PRETRAINING_MEMORY_APPEAL:candidates[1].limitation"),
+            (lambda rec: rec["sources"].append({**rec["sources"][0], "channel": "blog", "url": "https://a.example.org/b"}),
+             "INVALID_CHANNEL:sources[3]:blog"),
+        ):
+            with self.subTest(expected=expected):
+                rec = _valid_receipt()
+                self.assertEqual(gate.check_receipt(rec)["errors"], [])
+                change(rec)
+                self.assertEqual(gate.check_receipt(rec)["errors"], [expected])
+
+        for evidence, expected in (("TBD", "MISSING_REJECTION_EVIDENCE"),
+                                   ("Past my knowledge cutoff.", "PRETRAINING_MEMORY_APPEAL:rejection_evidence")):
+            with self.subTest(expected=expected):
+                rec = {**_valid_receipt(), "decision_type": "capability_rejection", "rejection_evidence": evidence}
+                rec["candidates"] = rec["candidates"][1:]
+                self.assertEqual(gate.check_receipt(rec)["errors"], [expected])
+        for key, expected in (("sources", "MISSING_SOURCES:list_required"), ("candidates", "MISSING_CANDIDATES:list_required")):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, gate.check_receipt({**_valid_receipt(), key: []})["errors"])
+
+    def test_zero_release_evidence_must_be_fresh_complete_and_specific(self) -> None:
+        def receipt() -> dict:
+            rec = _valid_receipt()
+            for source in rec["sources"]:
+                source["published_date"] = "2026-06-01"
+            rec["no_recent_release_evidence"] = [
+                {"channel": channel, "checked_date": "2026-12-16", "query": f"indoor mesh {channel}",
+                 "result_summary": "Zero new releases"} for channel in gate.REQUIRED_CHANNELS]
+            return rec
+
+        self.assertEqual(gate.check_receipt(receipt())["errors"], [])  # Exactly 7 days old still counts.
+        spot = "no_recent_release_evidence[0]"
+        for key, value, expected in (
+            ("checked_date", "2026-12-15", f"STALE_OR_FUTURE_SEARCH_EVIDENCE:{spot}"),
+            ("checked_date", "2026-12-24", f"STALE_OR_FUTURE_SEARCH_EVIDENCE:{spot}"),
+            ("checked_date", "recently", f"INVALID_SEARCH_EVIDENCE_DATE:{spot}"),
+            ("query", "TBD", f"MISSING_SEARCH_EVIDENCE_QUERY:{spot}"),
+            ("result_summary", "none", f"MISSING_SEARCH_EVIDENCE_RESULT:{spot}"),
+            ("channel", "social_demo", "MISSING_SEARCH_EVIDENCE_CHANNEL:paper"),
+        ):
+            with self.subTest(key=key, value=value):
+                rec = receipt()
+                rec["no_recent_release_evidence"][0][key] = value
+                self.assertEqual(gate.check_receipt(rec)["errors"], [expected])
+
+    def test_duplicate_keys_and_nan_are_refused_inside_an_otherwise_valid_receipt(self) -> None:
+        good = json.dumps(_valid_receipt())
+        self.assertTrue(gate.check_receipt(gate.load_receipt(good))["allowed"])
+        for name, bad, message in (
+            ("duplicate", good.replace('"topic":', '"topic": "Hidden first value", "topic":', 1), "duplicate JSON key"),
+            ("nan", good.replace('"topic":', '"note": NaN, "topic":', 1), "non-finite JSON number"),
+        ):
+            for form, text in (("json", bad), ("markdown", f"# Receipt\n\n```json\n{bad}\n```\n")):
+                with self.subTest(defect=name, form=form), self.assertRaisesRegex(ValueError, message):
+                    gate.load_receipt(text)
+
     def test_malformed_inputs_and_stdin_fail_closed(self) -> None:
         for bad in ("", "{", '{"a": 1, "a": 2}', '{"x": NaN}', "[]"):
             with self.subTest(raw=bad):
@@ -282,26 +372,13 @@ class FrontierResearchGateTests(unittest.TestCase):
         ok_stdin = _run_cli(GATE_SCRIPT, "check", "-", stdin_text=json.dumps(_valid_receipt()))
         self.assertEqual(ok_stdin.returncode, 0, ok_stdin.stdout + ok_stdin.stderr)
 
+
+class FrontierContractTests(RepoCopyCase):
     def test_verify_proof_loop_guards_frontier_research_contract(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "copy"
-            shutil.copytree(REPO_ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
-
-            # Removing the SKILL.md route fails verify_proof_loop.py.
-            skill = root / "SKILL.md"
-            original = skill.read_text(encoding="utf-8")
-            skill.write_text(original.replace("](references/frontier-research-first.md)", "](references/zoom-out.md)"),
-                             encoding="utf-8", newline="\n")
-            proc = _run_cli(VERIFY_SCRIPT, "--root", str(root))
-            self.assertEqual(proc.returncode, 1)
-            self.assertIn("MISSING_FRONTIER_RESEARCH_RULE:SKILL.md:route", proc.stdout)
-            skill.write_text(original, encoding="utf-8", newline="\n")
-
-            # Removing the reference doc fails verify_proof_loop.py.
-            (root / "references" / "frontier-research-first.md").unlink()
-            proc_missing = _run_cli(VERIFY_SCRIPT, "--root", str(root))
-            self.assertEqual(proc_missing.returncode, 1)
-            self.assertIn("MISSING_FRONTIER_RESEARCH_RULE:references/frontier-research-first.md:file", proc_missing.stdout)
+        self.assert_caught("MISSING_FRONTIER_RESEARCH_RULE:SKILL.md:route", "SKILL.md", lambda text: text.replace(
+            "](references/frontier-research-first.md)", "](references/zoom-out.md)"))
+        guide = "references/frontier-research-first.md"
+        self.assert_caught(f"MISSING_FRONTIER_RESEARCH_RULE:{guide}:file", guide, None)
 
 
 if __name__ == "__main__":

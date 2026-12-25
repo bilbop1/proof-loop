@@ -67,10 +67,29 @@ def check_edit(roots: list[str], target: str) -> str | None:
 
 
 DELETE = re.compile(r"^(?:rm|remove-item|ri|del|erase|rd|rmdir)(?:\.exe)?$", re.I)
+# In cmd, switches may touch the command and each other: `rmdir/s/q data`.
+GLUED_DELETE = re.compile(r"(del|erase|rd|rmdir)((?:/\w(?::\w+)?)+)", re.I)
+RECURSIVE = re.compile(r"-[dfirv]*r[dfirv]*|--recursive|-rec\w*(?::.*)?|(?:/\w(?::\w+)?)*/s(?:/\w(?::\w+)?)*", re.I)
 DISK = re.compile(
-    r"(?:^|[\s/\\])(?:format(?:\.com|\.exe|-volume)?|diskpart(?:\.exe)?|"
+    r"(?:^|[\s/\\])(?:format(?:\.com|\.exe|-volume)|diskpart(?:\.exe)?|"
     r"(?:clear|initialize)-disk|remove-partition|mkfs(?:\.\w+)?|mkswap|"
     r"wipefs|fdisk|parted|diskutil\s+(?:erase\w*|partition\w*))(?=\s|$)", re.I
+)
+# Plain `format` is also a code formatter's subcommand (`ruff format .`). It is the disk
+# tool when it is the command itself, or when a bare drive such as `D:` follows it.
+FORMAT = re.compile(
+    r"^(?:(?:sudo|doas|start|call|env|nohup|time|exec|command)(?:\s+[-/]\S+)*\s+|\w+=\S*\s+)*(?:\S*[/\\])?format(?=\s|$)|"
+    r"(?:^|[\s/\\])format\s(?:.*\s)?[a-z]:[/\\]?(?=\s|$)", re.I
+)
+# A nested shell can reinterpret quoted text and separators. Options may come before the
+# one that carries the command: `bash -l -c`, `bash -euo pipefail -c`, `cmd /d /c`.
+NESTED_SHELL = re.compile(
+    r"(?:^|[\s/\\])(?:ba|z|k|da|a|fi|c|tc)?sh(?:\.exe)?"
+    r"(?:\s+(?:[-+]\w*o\s+\w+|--(?:rcfile|init-file)\s+[^\s-]\S*|-[\w-]+(?:=\S*)?|\+\w+))*?"
+    r"\s+(?:-\w*c\w*|--command)(?=[\s=]|$)|"
+    r"\bcmd(?:\.exe)?\s+(?:/\w(?::\w+)?\s*)*?/[ck]\b|"
+    r"\b(?:powershell|pwsh)(?:\.exe)?(?:\s+-(?!(?:c|co|com\w*|e|ec|en\w*|f|fi\w*)\b)\w+(?:\s+[^\s-]\S*)?)*"
+    r"\s+-(?:c|co|com\w*|e|ec|en\w*)\b", re.I
 )
 SQL = re.compile(r"\b(?:drop\s+(?:table|database)|truncate\s+table)\b", re.I)
 
@@ -96,7 +115,7 @@ def check_segment(words: list[str], scratch: Path | None, chained: bool) -> str 
     text = " ".join(words)
     if SQL.search(text):
         return "destructive_sql"
-    if DISK.search(text) or re.search(r"\bdd\s+.*\bof=/dev/", text):
+    if DISK.search(text) or FORMAT.search(text) or re.search(r"\bdd\s+.*\bof=/dev/", text):
         return "disk_operation"
     if re.search(r"\bgit(?:\.exe)?\s", text, re.I):
         force = re.search(r"\s(?:--force\b|-[a-zA-Z]*f[a-zA-Z]*\b)", text)
@@ -106,15 +125,15 @@ def check_segment(words: list[str], scratch: Path | None, chained: bool) -> str 
                 or re.search(r"\bbranch\s+.*-D\b", text)
                 or (re.search(r"\bbranch\s+.*(?:-d\b|--delete\b)", text) and force)):
             return "destructive_git"
-    # A nested shell can reinterpret quoted text and separators.
-    if re.search(r"(?:^|[\s/\\])(?:ba|z|k)?sh\s+-\w*c\b|"
-                 r"\b(?:cmd(?:\.exe)?\s+/c|(?:powershell|pwsh)(?:\.exe)?\s+-(?:c|command))\b",
-                 text, re.I):
+    if NESTED_SHELL.search(text):
         return "nested_shell"
     for i, word in enumerate(words):
+        args = words[i + 1:]
+        glued = GLUED_DELETE.fullmatch(word)
+        if glued:
+            word, args = glued[1], [glued[2], *args]
         if DELETE.fullmatch(re.split(r"[/\\]", word)[-1]):
-            args = words[i + 1:]
-            if any(re.fullmatch(r"(?i)(?:-[dfirv]*r[dfirv]*|--recursive|-rec\w*(?::.*)?|/s)", a) for a in args):
+            if any(RECURSIVE.fullmatch(a) for a in args):
                 if i or not scratch_only(args, scratch, chained):
                     return "recursive_delete"
     return None

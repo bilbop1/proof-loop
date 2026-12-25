@@ -96,11 +96,13 @@ class CheckUpstreamTests(TempCase):
         with socket.create_server(("127.0.0.1", 0)) as silent:
             git(self.copy, "remote", "set-url", "origin", f"http://127.0.0.1:{silent.getsockname()[1]}/x.git")
             start = time.monotonic()
-            report, _ = self.check(0)
+            with mock.patch.object(update_check, "NETWORK_TIMEOUT", 0.5):  # the same cut-off, without the full wait
+                report = update_check.check_upstream(self.copy)
             elapsed = time.monotonic() - start
         self.assertEqual(report["status"], "COULD_NOT_CHECK")
-        self.assertGreaterEqual(elapsed, update_check.NETWORK_TIMEOUT)
-        self.assertLess(elapsed, 20)  # generous for a busy machine, far below git's own wait
+        self.assertGreaterEqual(elapsed, 0.5)
+        self.assertLess(elapsed, 15)  # generous for a busy machine, far below git's own wait
+        self.assertLessEqual(update_check.NETWORK_TIMEOUT, 5)
 
     def test_copied_folder_is_not_confused_with_the_repo_around_it(self):
         plain = self.tmp / "plain"
