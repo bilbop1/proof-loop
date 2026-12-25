@@ -901,6 +901,9 @@ def main(argv: list[str] | None = None) -> int:
     if __package__:
         from . import edit_guard, frontier_research_gate, update_check, upgrade_alerts, voice_gate
     else:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
         import edit_guard
         import frontier_research_gate
         import update_check
