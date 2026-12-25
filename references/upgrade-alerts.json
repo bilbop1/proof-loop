@@ -62,6 +62,15 @@
       "applies_to": "Any technical project picking a stack, model, tool or pipeline architecture, or claiming a capability is not runnable yet.",
       "docs": ["references/frontier-research-first.md", "scripts/frontier_research_gate.py"],
       "verification_hint": "frontier_research_gate.py check passes on the project's research receipt with dated sources across paper, social_demo and repo_package channels, separates verified_runnable from paper_only/closed_demo, and blocks pretraining-only rejections."
+    },
+    {
+      "id": "2026-12-24-additive-subtractive-forge",
+      "date": "2026-12-24",
+      "headline": "Additive-Subtractive Forge (Compressed V20 Law)",
+      "why_high_value": "It eliminates generic V1 template slop without burning 20 incremental iterations by forcing one full-intent high-ceiling pass, one deliberate additive craft pass, one ruthless subtractive cut pass, and one cold both-order blind gate on real target surfaces.",
+      "applies_to": "Any shippable website, UI, product launch, video cut, or creative deliverable.",
+      "docs": ["references/additive-subtractive-forge.md"],
+      "verification_hint": "The deliverable logs its top-0.1% benchmark, explicit +Add upgrades, explicit -Cut removals, and a passing cold both-order blind review on real rendered mobile/desktop or full-piece AV surfaces."
     }
   ]
 }

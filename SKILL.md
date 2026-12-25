@@ -23,7 +23,7 @@ Every stage:
 - **Kill Stupid Questions:** check within the active stage's authorized scope first. Detect tools and models yourself. Never ask about plan tier.
 - In one chat, prefer local scripts and skip unasked subagents, judge panels and background loops.
 - Prose a person signs: [author voice](references/author-voice.md), then `python scripts/voice_gate.py`. Smooth desktop under GPU work: [Windows DWM](references/windows-dwm-gpu-headroom.md).
-- New tech, stack picks or "doesn't exist" claims: live 30-90d [frontier research gate](references/frontier-research-first.md).
+- New stacks: 30-90d [frontier research gate](references/frontier-research-first.md). High-bar craft: [Additive-Subtractive Forge](references/additive-subtractive-forge.md).
 - Creative launch, reboot, live-yap, or any new platform launch, distribution channel or cross-post rollout: [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
 - In T3 Code, offer missing [Power-User Overhaul features](references/t3code-overhaul.md) once (Stage 1: after the First Win. Skip read-only reviews). Get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
 
@@ -68,8 +68,8 @@ Load a workflow only on its phrase. Phrases stack and obey the active stage's au
 - Never widen this without explicit opt-in or rules granting it.
 
 **Stage 3 Autonomous Local Authority:**
-- On the user's own machines, LAN and private network, real servers, databases, installs, repairs, cleanup and tested self-found improvements are on by default.
-- Auto-commit and push verified edits to owned repos only after tests, parity checks and 0-leak secret/privacy scans pass. Third-party repos and external PRs need explicit approval.
+- On the user's machines, LAN/tailnet: real servers, databases, installs, repairs, cleanup and tested self-found improvements are on by default.
+- Automatically commit and push verified changes to owned private, shared, and owned public repos only after automated tests and parity checks pass and secret and privacy scans report 0 leaks. Third-party repos and external PRs require explicit approval.
 - **[Zero-Ask Local Action Law](references/orchestrator.md#zero-ask-local-action-law):** never close with "Want me to..." on local work. Do it, upgrade a self-imposed local guard with tests in the same turn, and ask only at the external walls.
 
 **Always Locked (Every Stage):**
