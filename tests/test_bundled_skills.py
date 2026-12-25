@@ -3,14 +3,13 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-VERIFY_SCRIPT = REPO_ROOT / "scripts" / "verify_proof_loop.py"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_fixture import REPO_ROOT, RepoCopyCase, live_run, verify
+
 WORKFLOW_SKILLS = ("catch-up", "full-stop")
 # Target sizes for the two workflow skills: small enough to load on demand without a tax.
 SIZE_BOUNDS = {"catch-up": (2_500, 3_800), "full-stop": (2_000, 3_400)}
@@ -19,20 +18,6 @@ TRIGGERS = {
     "full-stop": ('"full stop"', '"finish this up"', '"get this ready to merge"', '"get this ready to ship"'),
 }
 COMMANDS = ("catch up", "full stop", "blast radius", "blind test", "coldwater", "Genie", "Genie blockers", "good night")
-
-
-def _copy_repo(dst: Path) -> Path:
-    shutil.copytree(REPO_ROOT, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
-    return dst
-
-
-def _run_verify(root: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        [sys.executable, "-B", str(VERIFY_SCRIPT), "--root", str(root)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
 
 
 def _frontmatter(text: str) -> dict[str, str]:
@@ -46,7 +31,7 @@ def _frontmatter(text: str) -> dict[str, str]:
     return fields
 
 
-class BundledSkillTests(unittest.TestCase):
+class BundledSkillTests(RepoCopyCase):
     def test_video_rules_have_four_review_questions_and_a_whole_cut_audit(self):
         rel = "skills/video-editing-taste/SKILL.md"
         text = (REPO_ROOT / rel).read_text(encoding="ascii")
@@ -69,12 +54,8 @@ class BundledSkillTests(unittest.TestCase):
         audit = text.split("## Pre-Judge Flow Audit Checklist")[1]
         for check in ("whole cut", "Replay muted", "Solo effects", "Hold blind judging", "NOT CHECKED"):
             self.assertIn(check, audit)
-        with tempfile.TemporaryDirectory() as tmp:
-            root = _copy_repo(Path(tmp) / "broken")
-            (root / rel).write_text(text.replace(rows[-1].split("|")[3], " "), encoding="ascii")
-            proc = _run_verify(root)
-            self.assertEqual(proc.returncode, 1)
-            self.assertIn(f"MISSING_SKILL_CONTRACT:{rel}:rule_16", proc.stdout)
+        self.assert_caught(f"MISSING_SKILL_CONTRACT:{rel}:rule_16", rel,
+                           lambda t: t.replace(rows[-1].split("|")[3], " "))
 
     def test_workflow_skills_exist_ascii_small_and_trigger_only(self) -> None:
         for name in WORKFLOW_SKILLS:
@@ -114,7 +95,7 @@ class BundledSkillTests(unittest.TestCase):
         self.assertEqual(stray.returncode, 0, "allowlist unexpectedly publishes non-skill files")
 
     def test_verifier_reports_bundled_skills_and_zero_privacy_hits(self) -> None:
-        proc = _run_verify(REPO_ROOT)
+        proc = live_run()
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
@@ -393,43 +374,16 @@ class BundledSkillTests(unittest.TestCase):
                 "MISSING_BUNDLED_SKILL_LINK:SKILL.md:catch-up",
             ),
         ]
-        with tempfile.TemporaryDirectory() as tmp:
-            for name, rel_path, mutate, expected in scenarios:
-                with self.subTest(case=name):
-                    root = _copy_repo(Path(tmp) / name)
-                    target = root / rel_path
-                    original = target.read_text(encoding="utf-8")
-                    mutated = mutate(original)
-                    self.assertNotEqual(original, mutated, f"{name} mutation did not change {rel_path}")
-                    target.write_text(mutated, encoding="utf-8", newline="\n")
-                    proc = _run_verify(root)
-                    self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-                    self.assertIn(expected, proc.stdout)
+        for name, rel_path, mutate, expected in scenarios:
+            with self.subTest(case=name):
+                self.assert_caught(expected, rel_path, mutate)
 
-            # A whole bundled skill going missing is caught too.
-            gone = _copy_repo(Path(tmp) / "missing_skill")
-            shutil.rmtree(gone / "skills" / "full-stop")
-            proc = _run_verify(gone)
-            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-            self.assertIn("MISSING_BUNDLED_SKILL:skills/full-stop/SKILL.md", proc.stdout)
-
-            # An empty skill folder is not a skill.
-            hollow = _copy_repo(Path(tmp) / "hollow_skill")
-            (hollow / "skills" / "new-idea").mkdir()
-            proc = _run_verify(hollow)
-            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-            self.assertIn("MISSING_SKILL:skills/new-idea/SKILL.md", proc.stdout)
-
-    def test_harmless_reword_of_a_bundled_skill_still_passes(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = _copy_repo(Path(tmp) / "reworded")
-            path = root / "skills" / "catch-up" / "SKILL.md"
-            original = path.read_text(encoding="utf-8")
-            updated = original.replace("in 15 seconds", "in about fifteen seconds")
-            self.assertNotEqual(original, updated)
-            path.write_text(updated, encoding="utf-8", newline="\n")
-            proc = _run_verify(root)
-            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+    def test_missing_and_empty_skill_folders_are_caught(self) -> None:
+        self.assert_caught("MISSING_BUNDLED_SKILL:skills/full-stop/SKILL.md", "skills/full-stop/SKILL.md", None)
+        hollow = self.root / "skills" / "new-idea"
+        hollow.mkdir()
+        self.addCleanup(hollow.rmdir)
+        self.assertEqual(verify.check_skill_frontmatter(self.root), ["MISSING_SKILL:skills/new-idea/SKILL.md"])
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # Lets this file run on its own.
 from scripts import attention_loop as loop
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "attention_loop.py"
@@ -92,6 +93,20 @@ class FatigueTests(unittest.TestCase):
         self.assertEqual(report["formula_fatigue"]["status"], loop.FATIGUE)
         self.assertTrue(any("not age-matched" in w for w in report["warnings"]))
 
+    def test_a_few_age_matched_views_cannot_switch_off_the_batch(self):
+        def tired(matched: int, falling: bool = True) -> dict:
+            return run([item(n, grammar_id=g, views=1000 - (100 * n if falling else 0),
+                             **({"views_matched": 300} if n <= matched else {}))
+                        for n, g in enumerate("aabaabaaba", 1)])["formula_fatigue"]
+
+        for matched in (0, 1, 3, 4):  # Four is enough for a trend, but not enough to speak for ten items.
+            with self.subTest(matched=matched):
+                self.assertEqual((tired(matched)["status"], tired(matched)["trends"][0]["metric"]), (loop.FATIGUE, "views"))
+        for matched in (5, 10):
+            with self.subTest(matched=matched):
+                self.assertEqual((tired(matched)["status"], tired(matched)["trends"][0]["metric"]), ("OK", "views_matched"))
+        self.assertEqual(tired(1, falling=False)["status"], "OK")
+
 
 class GateTests(unittest.TestCase):
     def test_gate_whose_failures_do_fine_is_a_prune_candidate(self):
@@ -107,6 +122,33 @@ class GateTests(unittest.TestCase):
         report = run(records)
         self.assertEqual(gate(report)["verdict"], "KEEP_PREDICTS_VIEWERS")
         self.assertNotIn(loop.PRUNE, report["flags"])
+
+    def test_a_gate_is_never_relaxed_when_its_failures_did_worse(self):
+        def shipped(first: int, scores: tuple, **extra) -> list:
+            return [item(n, ret30_pct=r, **extra) for n, r in enumerate(scores, first)]
+
+        failed, passed = {"failed_soft_gates": ["pacing"]}, {"passed_gates": ["pacing"]}
+        held = [{**item(n, **failed), "published_at": None} for n in range(20, 23)]
+        for name, records, verdict in (
+            # Failures dominate the channel, so they used to be compared with their own median.
+            ("mostly_failures", shipped(1, (10, 10, 10, 10, 10), **failed) + shipped(6, (90, 90, 90), **passed),
+             "KEEP_PREDICTS_VIEWERS"),
+            ("only_failures", shipped(1, (5, 5, 5, 5), **failed), loop.UNCLEAR),
+            ("one_better_pass", shipped(1, (5, 5, 5, 5), **failed) + shipped(5, (90,), **passed), loop.UNCLEAR),
+            # Unlabeled items must not hide that failures did worse than passes.
+            ("weak_unlabeled", shipped(1, (40, 40, 40), **failed) + shipped(4, (60, 60, 60), **passed)
+             + shipped(7, (10,) * 6), loop.UNCLEAR),
+            ("held_back", held + shipped(1, (50, 50, 50), **passed) + shipped(4, (10,), **failed)
+             + shipped(5, (90,) * 4), loop.UNCLEAR),
+        ):
+            with self.subTest(case=name):
+                report = run(records)
+                self.assertEqual(gate(report)["verdict"], verdict)
+                self.assertNotIn(loop.PRUNE, report["flags"])
+                self.assertNotIn("LOG_ONLY_TRIAL", [m["action"] for m in report["next_batch"]])
+        # Known good: failures that did better, even as most of the channel, still suggest a trial.
+        better = run(shipped(1, (90, 90, 90, 90), **failed) + shipped(5, (40, 40), **passed))
+        self.assertEqual(gate(better)["verdict"], loop.PRUNE)
 
     def test_blocking_gate_is_judged_against_items_shipped_without_it(self):
         held = [{**item(n, failed_soft_gates=["pacing"]), "published_at": None} for n in range(20, 24)]
