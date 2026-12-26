@@ -41,7 +41,7 @@ Load a workflow only on its phrase. Phrases stack and obey the active stage's au
 
 - **"catch up":** [check live state](skills/catch-up/SKILL.md), drop or refresh old work, give 4 bullets.
 - **"full stop":** [finish one scoped task](skills/full-stop/SKILL.md) to a reviewed PR or draft. Stop before merge, publish or spend.
-- **"blast radius":** [risks and unslop](skills/blast-radius/SKILL.md). Repeated research: [wiki](references/llm-wiki.md).
+- **"blast radius":** [risks and unslop](skills/blast-radius/SKILL.md). **"zoom out":** [10x leap](skills/zoom-out/SKILL.md). Research: [wiki](references/llm-wiki.md).
 - **"blind test":** section 2. **"coldwater":** [don't mirror the hype](references/zoom-out.md#dont-mirror-the-hype). **"Genie" / "Genie blockers":** section 3. **"good night" (Stage 3):** [overnight](references/orchestrator.md#overnight-keep-going-until-the-owner-wakes).
 - **One window:** the user stays in one chat and never hops threads. Stage 3 [routes, checks and answers here](references/orchestrator.md#one-window-zero-thread-dancing).
 - **Thin rules, on-demand skills:** `AGENTS.md` / `CLAUDE.md` hold only constants, the hard perimeter and skill pointers.
@@ -90,5 +90,5 @@ Load a workflow only on its phrase. Phrases stack and obey the active stage's au
 ### 4. Talking to the User
 
 Lead with the top risk, measured numbers and the smallest test ([zoom-out](references/zoom-out.md)).
-Reply with one short bullet per project in plain human voice, with inline visuals and clickable `file:///` links and URLs.
-Prompt library: [phrases](library/phrases.md) and [field guide](references/field-guide.md).
+Reply in plain human voice, one bullet per project, clickable `file:///` links and URLs.
+[phrases](library/phrases.md), [field guide](references/field-guide.md).

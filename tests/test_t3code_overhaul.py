@@ -26,7 +26,11 @@ class OverhaulGuideTests(unittest.TestCase):
             "feat/needs-you-oled-dock",
             "feat/shufflesnap-intent-atlas",
             "feat/mobile-project-filter-icons",
+            "feat/voice-bubble-show-text",
+            "feat/draft-voice-preview-to-text",
         }
+        assert "parakeet-unified-en-0.6b-Q8_0.gguf" in guide
+        assert "replacing Whisper" in guide
         custom = guide.split("## Path B.")[1]
         assert custom.index("explicit approval") < custom.index("git cherry-pick -x <approved-sha>")
         for step in ("git remote set-url --push overhaul DISABLED", "git cherry-pick --abort",

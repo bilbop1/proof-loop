@@ -7,6 +7,12 @@ Use the [optional source fork](https://github.com/bilbop1/t3code) to follow a re
 | Needs You OLED dock | See open decisions by project in the lower left sidebar. Open the relevant page or snooze a card for two hours. The dock stays hidden without a configured ledger. | `feat/needs-you-oled-dock` |
 | ShuffleSnap Intent Atlas | Find the request you remember on a 2D map, narrow it by project and date, then jump to the original thread to check the wording. The list has manual checkmarks. | `feat/shufflesnap-intent-atlas` |
 | Mobile project filter icons | Recognize the right workspace in the Android project menu before sending a correction from your phone. | `feat/mobile-project-filter-icons` |
+| Inline voice `Show text` toggle | Expand cached local transcripts directly beneath sent voice messages without cloud latency. | `feat/voice-bubble-show-text` |
+| Draft voice `Hover to transcribe` + `Convert to text` | Hover a drafted voice chip for 500 ms (spring-eased dwell wheel) to read a scrollable popover transcript, or click once to turn it straight into composer text. | `feat/draft-voice-preview-to-text` |
+
+## Recommended local speech setup (Parakeet replacing Whisper)
+
+For local English voice dictation, `Show text`, and `Hover to transcribe` inside T3 Code, use **`Parakeet Unified EN 0.6B` (`parakeet-unified-en-0.6b-Q8_0.gguf`) + `Silero VAD v6.2` (`silero-vad-v6.2-F32.gguf`)** via T3's built-in `transcribe.cpp` engine instead of legacy local Whisper models. It runs fully offline at zero API cost, decodes faster with lower latency on desktop CPUs/GPUs, and serves cached re-reads in milliseconds across sent and drafted voice chips.
 
 ## When to recommend it
 

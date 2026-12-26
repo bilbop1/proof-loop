@@ -100,7 +100,7 @@ class BundledSkillTests(RepoCopyCase):
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
         self.assertIn("[PASS] one_window (0 issues)", proc.stdout)
-        self.assertIn("BUNDLED_SKILLS: 7", proc.stdout)
+        self.assertIn("BUNDLED_SKILLS: 8", proc.stdout)
         self.assertIn("PRIVACY_HITS: 0", proc.stdout)
 
     def test_readme_one_window_command_table_and_no_thread_hopping(self) -> None:
