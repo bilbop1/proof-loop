@@ -107,6 +107,8 @@ The user stays in one chat. They never click through threads to find out where s
 - Keep only the main coordinator hub pinned and ungrouped at the top so newly launched project threads do not inherit the hub's group. Group active project threads under stable project groups across linked machines (collapsed by default on first sight without fighting manual expands).
 - **Separate cleanup.** Cancel only stale schedules owned solely by dropped work. Verify each by recorded handle and preserve live or shared jobs.
 - **Stop review creep.** In any review loop, fix real findings and prefer deleting or narrowing code over adding helpers. If review edits grow the diff or the scope meaningfully, stop and check with the user. Hitting a round limit is not approval.
+- **Shared-repo partner PR orchestration (`<!-- partner-sync:v1 -->`).** On jointly owned repos, never make humans relay "pull my branch" over text.
+  Keep an automated read-only GitHub PR/commit watcher across shared repos that tests new partner PRs and commits in isolated worktrees, cherry-picks privacy-clean (`0` leaks) wins, posts peer-to-peer PR updates with a `<!-- partner-sync:v1 {...} -->` JSON block (`main_sha`, drop-ins, cherry-picks, sync requests), and settles silently when zero new events occur.
 - **`Genie` stays read-only.** `Genie` and `Genie blockers` only look. The phrases above do the work, and the same one chat takes both.
 
 ## Don't stall on permission you already have
