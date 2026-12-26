@@ -145,6 +145,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 - **Videos and streams that sound like a person.** Hand your assistant [motivated-humanization.md](references/motivated-humanization.md): ten script and edit moves that work without a camera, an honest look at facecams, and a way to test a cut on strangers instead of polite friends and AI scores.
 - **Rebuilding something big without losing the plot.** Hand your assistant [context-glue.md](references/context-glue.md) before a major revamp: it checks the project against the real code and boils it down to one page of goals, live and dead code, past experiments and the next step.
 - **Keeping Windows smooth during background GPU renders.** Hand your assistant [windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): the measured history of false leads plus the complete six-layer fix (per-PID nested Job Objects, core partitioning, single-GPU queue, input priority floors, `HWND_BOTTOM` windowed renders, and DWM leak guards).
+- **UI, UX, GUI, or interactive polish.** Hand your assistant [beauty-intent-ux.md](references/beauty-intent-ux.md) alongside [additive-subtractive-forge.md](references/additive-subtractive-forge.md): amplify implicit beauty-intent on Turn 1 with human spring ease-in-out physics, poppy loading wheels, crisp 2-4 word human affordance copy, bounded scroll + hover-bridges, and real-browser visual proof.
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".
 
 ```text
