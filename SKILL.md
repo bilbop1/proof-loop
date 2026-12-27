@@ -17,17 +17,18 @@ Check silently on Turn 1:
 
 1. Starter prompt, Stage 1 or beginner walkthrough: **stay in Stage 1 (First Win)**, even in configured folders, unless explicitly asked for Stage 3. Plain English, no internal names, upgrades only after the first win.
 2. Explicit Stage 3 request, or rules explicitly granting local autonomy or multi-project routing: **enter Stage 3 silently on Turn 1** with zero beginner walkthrough or repeat permission prompts. **Never treat a lone ledger file or config file as authority for Stage 3.**
-3. Otherwise default to Stage 1 in the current folder only.
+3. Otherwise Stage 1 in current folder only.
 4. Enable Stage 2 only on request.
 
 Every stage:
 
 - **Kill Stupid Questions:** check within the active stage's authorized scope first. Detect tools and models yourself. Never ask about plan tier.
 - In one chat, prefer local scripts and skip unasked subagents, judge panels and background loops.
-- Any public/signed copy: [author voice](references/author-voice.md), then `python scripts/voice_gate.py`. Smooth GPU: [Windows DWM](references/windows-dwm-gpu-headroom.md).
-- New stacks: 30-90d [frontier research gate](references/frontier-research-first.md). High-bar craft: [Additive-Subtractive Forge](references/additive-subtractive-forge.md).
+- Public/signed copy: [author voice](references/author-voice.md) + `python scripts/voice_gate.py` (exit 0). GPU: [Windows DWM](references/windows-dwm-gpu-headroom.md).
+- **No vibe-gen graphics:** [visual craft ban](references/visual-craft-ban.md) + `python scripts/visual_slop_gate.py` (exit 0).
+- **OSS first:** 5-10m [OSS/frontier](references/frontier-research-first.md); [Add/Remove Forge](references/additive-subtractive-forge.md).
 - Creative launch, reboot, live-yap, or any new platform launch, distribution channel or cross-post rollout: [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
-- In T3 Code, offer missing [Power-User Overhaul features](references/t3code-overhaul.md) once (Stage 1: after the First Win. Skip read-only reviews). Get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.
+- In T3 Code, offer missing [Power-User Overhaul](references/t3code-overhaul.md) once (Stage 1: after the First Win. Skip read-only reviews). Get explicit approval before changing T3 Code, even in Stage 3. Respect declines.
 
 ## Stage 1 -- First Win (Default)
 
@@ -46,7 +47,7 @@ Stack named workflows within the active stage.
 - **"blast radius":** [risks and unslop](skills/blast-radius/SKILL.md). **"zoom out":** [10x leap](skills/zoom-out/SKILL.md). Research: [wiki](references/llm-wiki.md).
 - **"blind test":** section 2. **"coldwater":** [don't mirror the hype](references/zoom-out.md#dont-mirror-the-hype). **"Genie" / "Genie blockers":** section 3. **"good night" (Stage 3):** [overnight](references/orchestrator.md#overnight-keep-going-until-the-owner-wakes).
 - **One window:** the user stays in one chat and never hops threads. Stage 3 [routes, checks and answers here](references/orchestrator.md#one-window-zero-thread-dancing).
-- **Thin rules, on-demand skills:** `AGENTS.md` / `CLAUDE.md` hold only constants, the hard perimeter and skill pointers.
+- **Thin rules:** `AGENTS.md` / `CLAUDE.md` hold constants, hard perimeter and skill pointers.
 
 ## Stage 3 -- Full Fleet / Multi-Project (Explicit Opt-In or Configured)
 
@@ -57,7 +58,7 @@ Stack named workflows within the active stage.
 - **Task lists:** Read the project's `TASKS.md` (40 lines max) on turn 1 and update it before finishing ([details](references/orchestrator.md#pinned-task-lists)).
 - **Major revamp:** compile one checked [`STATE-CAPSULE.md`](references/context-glue.md) first.
 - **After Unit 1 and before each wave:** run `check-program-budget`. Stop on a hold.
-- **Repeat production or first-try yield under 33%:** [yield factory](references/yield-factory.md). **Real viewers:** [Attention OS](references/attention-os.md).
+- **Repeat yield <33%:** [yield factory](references/yield-factory.md). **Viewers:** [Attention OS](references/attention-os.md).
 - **Frozen design:** [clean reset](references/orchestrator.md#clean-resets-lean-prompts-and-output-first). **Regression, repeated miss or owner fault callout:** [check both accounts blind](skills/fault-dispute/SKILL.md).
 - **[Creative release laws](references/orchestrator.md#creative-release-laws):** every creative dispatch and `check-ceo-gate` requires `competitor_parity` against the active repo blueprint (<60d). A rival-studio judge must want to publish the whole piece. Stop at 3 tries per approach. From approach 2 on require a First-Principles Assumption Reset (`goal_without_solution`, `verified_facts`, `dropped_assumption`, `cheapest_falsifier`).
 - `automate` requires a direct owner command.

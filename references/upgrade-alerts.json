@@ -71,6 +71,15 @@
       "applies_to": "Any shippable website, UI, product launch, video cut, or creative deliverable.",
       "docs": ["references/additive-subtractive-forge.md"],
       "verification_hint": "The deliverable logs its top-0.1% benchmark, explicit +Add upgrades, explicit -Cut removals, and a passing cold both-order blind review on real rendered mobile/desktop or full-piece AV surfaces."
+    },
+    {
+      "id": "2026-12-27-visual-slop-ban",
+      "date": "2026-12-27",
+      "headline": "Hard Ban on Vibe-Gen and Code-Gen Graphics (Visual Slop Gate)",
+      "why_high_value": "It stops downstream channels and new projects from shipping Playwright/HTML HUD overlays, raw Pillow/OpenCV boxes, hand-coded SVG art, stock beige/serif AI PDFs, or synth music by enforcing a fail-closed local gate and cold visual craft review before render.",
+      "applies_to": "Every YouTube, TikTok, Instagram, or media channel, thumbnail/overlay pipeline, PDF/media kit, and creator deliverable.",
+      "docs": ["references/visual-craft-ban.md", "scripts/visual_slop_gate.py"],
+      "verification_hint": "visual_slop_gate.py exits 0 on the project's video/overlay/document builders, fails with exit 2 on a planted Playwright/Pillow overlay or stock beige/serif PDF, and the cold visual judge confirms looks_codegen_or_ai_slop is false."
     }
   ]
 }

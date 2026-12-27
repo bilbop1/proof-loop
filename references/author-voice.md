@@ -1,6 +1,10 @@
 # Author voice
 
-Use this on **every single piece of public or first-person copy across every niche and every vertical** whenever a person puts their name or face on the words: social bios, captions, profile mockups, video hooks/scripts/overlays, applications, grant and residency answers, outreach DMs and emails, cover letters, READMEs, founder notes. **Never render a bio or copy mockup into an image or show it to the author before running `voice_gate.py` (`exit 0`) first.**
+Use this on **every piece of public, spoken, or first-person copy across every niche and vertical** whenever a person puts their name, voice, or face on the words: social bios, TikTok/IG/FB/YT captions, product hooks, profile mockups, video scripts/overlays, portfolios, applications, grant answers, outreach DMs/emails, cover letters, READMEs, and founder notes.
+
+**Never ship, render, or show the author raw AI-drafted copy.** Start from real top-performing competitors, capture the author's real spoken intent and cadence, scrub every Wikipedia *"Signs of AI writing"* tell (`humanizer` + `billy-voice-anti-slop`: no `not X but Y`, dramatic closers, forced triads, em-dashes, brochure fluff, or bold-label lists), iterate `V1 -> V20` cross-family blind rounds until it beats real rivals, and pass `voice_gate.py` (`exit 0`).
+
+For visual PDFs and media kits, hard-ban the stock LLM beige/serif-italic/mono-eyebrow aesthetic. Use clean human software craft (Figma, Canva, or InDesign look) and clean dated filenames (e.g. `December_2026`, never `V2`).
 
 **Never default to generic model prose here.** The reader is deciding whether to trust a person. A draft that sounds like everyone else's costs the author that trust, even when every fact in it is right.
 

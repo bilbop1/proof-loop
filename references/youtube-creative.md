@@ -37,7 +37,7 @@ Speed never buys its way past these. Each one is something a viewer sees or hear
 - Zero cut-entry ghost smears, strobes or single-frame flashes.
 - Clean audio sync with no gaps or seams.
 - Verified acoustic punch and continuous on-screen framing at the first payoff and every major beat -- never buried below surrounding program RMS, never cut off-screen.
-- Bespoke cards only. Zero code-drawn boxes.
+- Bespoke studio cards only. Zero code-drawn boxes, zero Playwright/HTML HUD overlays, zero inline SVG art, and zero synth music ([visual craft ban](visual-craft-ban.md) + `python scripts/visual_slop_gate.py` `exit 0`).
 - Zero privacy leaks on screen.
 - A ground-truth calibrated blind opening check against your own best upload and the strongest real rival.
 

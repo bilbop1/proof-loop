@@ -1,6 +1,6 @@
 ---
 name: zoom-out
-description: Trigger on the single word "forge" or when the user says "zoom out", "zoom the hell out", "zoom out on this", "multiply this", or "expand intent" (optionally with a project name). Replaces rage-prompting with an immediate 5-gate pipeline: uncompressed intent recovery, author-voice enforcement, V1-to-V4 value-multiplying forge, live model-driven interactive chaos and FPS testing with forced subtraction, and a cold blind council.
+description: Trigger on the single word "forge" or when the user says "zoom out", "zoom the hell out", "zoom out on this", "multiply this", or "expand intent" (optionally with a project name). Replaces rage-prompting with an immediate 5-gate pipeline: uncompressed intent recovery, competitor-driven author-voice enforcement, iterative V1-to-V20/V25 add/remove council forging (never lazy 1-pass mirroring), live model-driven interactive chaos and FPS testing with forced subtraction, and a cross-family cold blind council.
 ---
 
 # Zoom Out / Forge -- Uncompressed Intent, Live Chaos Driving and 10x Craft
@@ -16,10 +16,11 @@ Trigger on **`forge`** (single word) or **`zoom out`**, and enforce Gates 2-5 by
   2. **True bar:** the user's uncompressed highest-level intent (not the shrunk version that passed a checklist).
   3. **Exact gap:** where checkbox compliance diverged from real delivered value.
 
-## 2. Value-Multiplying Architectural Leap + Author-Voice Gate
-- Ask from first principles: *"If a world-class rival founder had these exact assets, hardware, tools, and intent, what single paradigm shift multiplies delivered value 5-10x instead of polishing a 7/10 local optimum?"*
-- Drop the hidden constraint (for example: static browser tab -> fullscreen installable app; single-user script -> multi-tenant suite; synthetic fallback boxes -> real 3DGS/PBR meshes; single-machine bottleneck -> multi-machine compute).
-- **Mandatory Author-Voice Gate (Every Niche, Every Vertical, Every Public Surface):** NEVER surface or render into a mockup/image ANY copy written in the author's name (social bios, captions, hooks, scripts, overlays, DMs, pitches, READMEs) without checking their voice profile and passing `python scripts/voice_gate.py` (`exit 0`, zero AI slogans, zero staccato tricolons, zero privacy/location dox).
+## 2. Iterative V1-to-V20/V25 Add/Remove Council Leap + Author-Voice Gate
+- NEVER lazy-max by echoing only the user's exact named labels in a single pass, and NEVER shortcut substantial UX, product, copy, or creative builds at a shallow V1-V4 tweak. Run genuine multi-round iterative Add + Remove cycles pushing up to **V20-V25** (`V5 -> V10 -> V15 -> V20/V25`) until cold cross-family reviewers score `>= 9.0/10`.
+- Ask from first principles every round: *"If a world-class rival founder had these exact assets, hardware, tools, and intent, what unasked Done-For-Me leaps multiply delivered value 5-10x past top real competitors, and what clutter/fake states must be cut?"*
+- Drop the hidden constraint (for example: static browser tab -> fullscreen installable app; single-user script -> multi-tenant suite; fake cartoon 3D props -> real scanned geometry; single-machine bottleneck -> multi-machine compute; generic AI captions -> real competitor-overhauled human voice).
+- **Mandatory Author-Voice Gate (Every Niche, Every Vertical, Every Public Surface):** NEVER surface or render into a mockup/image ANY copy written in the author's name (social bios, captions, hooks, scripts, overlays, DMs, pitches, READMEs) without benchmarking real top competitors, checking their voice profile, and passing `python scripts/voice_gate.py` (`exit 0`, zero AI slogans, zero staccato tricolons, zero privacy/location dox).
 
 ## 3. Live Model-Driven Interactive Chaos, Runtime FPS and Forced Subtraction
 - **Static PNG screenshots NEVER certify an interactive app, player, or workflow.** Before surfacing anything interactive, an independent driver or chaos swarm MUST actively use the live running system like a real human:

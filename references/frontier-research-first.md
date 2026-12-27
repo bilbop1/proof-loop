@@ -8,10 +8,18 @@ Never trust pretraining memory to pick a stack or claim something does not exist
 
 Run this gate **before**:
 
-1. Starting any new technical project.
+1. Starting any new technical project, UI/app build, or OS/tooling fix.
 2. Designing a new module or pipeline architecture.
-3. Selecting a stack, model, framework, library, or tool.
+3. Selecting a stack, UI component library, model, framework, or tool.
 4. Making **any** claim that a capability "doesn't exist", "takes years", "requires a cluster", or "isn't runnable yet".
+
+## 0. Battle-Tested Open-Source First, Pre-Training Codegen Second (5-10 Min Rule)
+
+Model pre-training codegen ALWAYS comes **SECOND** to battle-tested, internet-validated open-source and free building blocks. Other engineers have already spent thousands of hours designing, testing, and hardening open-source UI kits, libraries, and utilities; never burn hours hand-rolling vanilla CSS boxes, components, or system hacks from first principles out of LLM weights.
+
+- Before writing new UI, app, or pipeline code, spend **5-10 minutes** discovering and adopting proven open-source / free foundations (for UI: `shadcn/ui`, `Radix UI`, `Vaul`, `Motion`, `Lucide`, `Sonner`, or proven framework component kits; for tooling/OS/media: battle-tested repos, packages, and CLIs).
+- Reserve model intelligence for wiring, customizing, and overhauling past top competitors on top of those proven open-source foundations.
+- Driving for competitor parity on money-producing outputs NEVER means coding underlying UIs or tools from scratch when a battle-tested open-source foundation already exists.
 
 ## 1. Mandatory Live Tri-Source Sweep (Past 30-90 Days First)
 

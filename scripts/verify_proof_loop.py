@@ -616,6 +616,33 @@ def check_author_voice(root: Path) -> list[str]:
     return errors
 
 
+def check_visual_slop_ban(root: Path) -> list[str]:
+    """Vibe-gen / code-gen graphics ban doc, detector script, and SKILL.md route stay intact."""
+    errors: list[str] = []
+    guide = root / "references" / "visual-craft-ban.md"
+    if guide.is_file():
+        text = guide.read_text(encoding="utf-8")
+        for name, needle in (
+            ("codegen_ban", "CODEGEN_VIDEO_OVERLAY_SLOP"),
+            ("doc_ban", "CLAUDE_DOC_AESTHETIC_SLOP"),
+            ("svg_ban", "RAW_LLM_SVG_ILLUSTRATION"),
+            ("run_gate", "python scripts/visual_slop_gate.py"),
+        ):
+            if needle not in text:
+                errors.append(f"MISSING_VISUAL_SLOP_BAN:references/visual-craft-ban.md:{name}")
+    else:
+        errors.append("MISSING_VISUAL_SLOP_BAN:references/visual-craft-ban.md:file")
+    if not (root / "scripts" / "visual_slop_gate.py").is_file():
+        errors.append("MISSING_VISUAL_SLOP_BAN:scripts/visual_slop_gate.py:file")
+    skill = root / "SKILL.md"
+    if skill.is_file():
+        st = skill.read_text(encoding="utf-8")
+        for name, needle in (("route", "](references/visual-craft-ban.md)"), ("gate", "python scripts/visual_slop_gate.py")):
+            if needle not in st:
+                errors.append(f"MISSING_VISUAL_SLOP_BAN:SKILL.md:{name}")
+    return errors
+
+
 def check_frontier_research(root: Path) -> list[str]:
     """Frontier-Research-First Gate doc, verifier script, and SKILL.md route stay intact."""
     errors: list[str] = []
@@ -887,6 +914,7 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
         "command_guide": check_command_guide(root),
         "one_window": check_one_window(root),
         "author_voice": check_author_voice(root),
+        "visual_slop_ban": check_visual_slop_ban(root),
         "frontier_research": check_frontier_research(root),
         "upgrade_alerts": check_upgrade_alerts(root),
         "instruction_budget": check_instruction_budget(root),
@@ -899,7 +927,7 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import audio_gate, blind_receipt, edit_guard, frontier_research_gate, update_check, upgrade_alerts, voice_gate
+        from . import audio_gate, blind_receipt, edit_guard, frontier_research_gate, update_check, upgrade_alerts, visual_slop_gate, voice_gate
     else:
         scripts_dir = str(Path(__file__).resolve().parent)
         if scripts_dir not in sys.path:
@@ -910,9 +938,10 @@ def main(argv: list[str] | None = None) -> int:
         import frontier_research_gate
         import update_check
         import upgrade_alerts
+        import visual_slop_gate
         import voice_gate
     argv = sys.argv[1:] if argv is None else argv
-    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-replace", "check-voice", "check-upgrades")
+    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-replace", "check-voice", "check-visual-slop", "check-upgrades")
     parser_type = edit_guard.GuardParser if guard else argparse.ArgumentParser
     parser = parser_type(description="Verify public proof-loop invariants.")
     parser.add_argument(
@@ -932,6 +961,7 @@ def main(argv: list[str] | None = None) -> int:
     dispute.add_argument("--input", required=True, help="JSON file path (or '-' for stdin)")
     edit_guard.add_commands(sub)
     voice_gate.add_arguments(sub.add_parser("check-voice", help="Block stock AI prose in a draft a person will sign"))
+    visual_slop_gate.add_arguments(sub.add_parser("check-visual-slop", help="Block vibe-gen/code-gen overlays, stock AI docs, inline SVG art and synth audio"))
     frontier_research_gate.add_arguments(
         sub.add_parser("check-frontier-research", help="Verify a live tri-source 30-90d research receipt")
     )
@@ -948,6 +978,8 @@ def main(argv: list[str] | None = None) -> int:
         return audio_gate.run(args)
     if args.command == "check-voice":
         return voice_gate.run(args)
+    if args.command == "check-visual-slop":
+        return visual_slop_gate.run(args)
     if args.command == "check-frontier-research":
         return frontier_research_gate.run(args)
     if args.command == "check-upgrades":

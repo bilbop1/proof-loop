@@ -80,9 +80,11 @@ publish it on their main channel? A concept win cannot answer that question.
 
 Only now map each surviving world rule to a feature and a check. Specify
 visual focus, camera position and motion, audio cues and silence, and
-engineering limits with tolerances. Use video-editing-taste for sound and
-cut continuity on video. Mark irrelevant dimensions as such. Remove every
-feature that cannot be traced to a rule or the audience's need.
+engineering limits with tolerances. Ban code-gen graphics/HUD overlays,
+inline SVG art and synth music (`scripts/visual_slop_gate.py`). Use
+video-editing-taste for sound and cut continuity on video. Mark irrelevant
+dimensions as such. Remove every feature that cannot be traced to a rule or
+the audience's need.
 
 ## 6. Run the cheapest falsifier before scaling
 

@@ -49,6 +49,8 @@ PLANTED = {
                    "THREAD_HOPPING_ADVICE:skills/catch-up/SKILL.md:skip_genie"),
     "author_voice": ("references/author-voice.md", _swap("leave the box blank"),
                      "MISSING_AUTHOR_VOICE_RULE:references/author-voice.md:author_only_box_stays_blank"),
+    "visual_slop_ban": ("references/visual-craft-ban.md", _swap("CODEGEN_VIDEO_OVERLAY_SLOP"),
+                        "MISSING_VISUAL_SLOP_BAN:references/visual-craft-ban.md:codegen_ban"),
     "frontier_research": ("references/frontier-research-first.md", _swap("Never trust pretraining memory"),
                           "MISSING_FRONTIER_RESEARCH_RULE:references/frontier-research-first.md:anti_pretraining_ego"),
     "upgrade_alerts": ("references/upgrade-alerts.json", lambda text: "{", "INVALID_UPGRADE_ALERTS:"),
