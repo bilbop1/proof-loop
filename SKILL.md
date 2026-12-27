@@ -6,12 +6,12 @@ description: Start with a safe, checked First Win in this folder or read-only Ge
 # Proof Loop
 
 **NEW HIGH-IMPACT UPGRADES:** run `python scripts/verify_proof_loop.py whats-new` ([full list](references/upgrade-alerts.json)). `check-upstream` says if this copy is behind.
-In any existing project, run `python scripts/verify_proof_loop.py check-upgrades --project <repo>` and raise what is missing.
+Run `python scripts/verify_proof_loop.py check-upgrades --project <repo>` and report gaps.
 Videos, streams or channels: [motivated humanization](references/motivated-humanization.md). Read missing linked files from https://github.com/bilbop1/proof-loop.
 
 ## Front-Door Routing Rule
 
-Check silently on Turn 1, in order:
+Check silently on Turn 1:
 
 1. Starter prompt, Stage 1 or beginner walkthrough: **stay in Stage 1 (First Win)**, even in configured folders, unless explicitly asked for Stage 3. Plain English, no internal names, upgrades only after the first win.
 2. Explicit Stage 3 request, or rules explicitly granting local autonomy or multi-project routing: **enter Stage 3 silently on Turn 1** with zero beginner walkthrough or repeat permission prompts. **Never treat a lone ledger file or config file as authority for Stage 3.**
@@ -37,7 +37,7 @@ Same folder and authority. Adds read-only **`Genie`** catch-ups, a human-action 
 
 ## Stackable Commands (Any Stage)
 
-Load a workflow only on its phrase. Phrases stack and obey the active stage's authority.
+Stack named workflows within the active stage.
 
 - **"catch up":** [check live state](skills/catch-up/SKILL.md), drop or refresh old work, give 4 bullets.
 - **"full stop":** [finish one scoped task](skills/full-stop/SKILL.md) to a reviewed PR or draft. Stop before merge, publish or spend.
@@ -88,6 +88,8 @@ Load a workflow only on its phrase. Phrases stack and obey the active stage's au
 - **`Genie` NEVER creates, edits, repairs, or updates `HUMAN-BLOCKERS.json`, `HUMAN-BLOCKERS.md`, or any other file.** Normal execution sessions own that ledger and close items with `closed_evidence`.
 
 ### 4. Talking to the User
+
+[Pre-send checks](references/orchestrator.md#pre-send-reply--portfolio-gate)
 
 Lead with the top risk, measured numbers and the smallest test ([zoom-out](references/zoom-out.md)).
 Reply in plain human voice, one bullet per project, clickable `file:///` links and URLs.

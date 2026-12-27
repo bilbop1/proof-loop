@@ -141,10 +141,27 @@ LEXICON: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 )
 
 
+BIO_LEXICON = (
+    ("DEV_PROCESS_LEAK", "Describe what people can see or use. Leave internal tooling out.", (
+        r"(?:sub[-\s]?)?agents?", r"orchestrat(?:or|ion)", r"context window",
+        r"voice_gate", r"proof[-\s]?loop",
+    )),
+    ("PROPERTY_DOX", "Remove the property size unless the author explicitly allows it.", (
+        r"\d+(?:\.\d+)?\s*-?\s*acres?", r"acreage",
+    )),
+    ("FOUNDER_SLOGAN_SLOP", "Replace the slogan with one specific thing you make.", (
+        r"building in public", r"proving it live", r"1[-\s]?person studio",
+        r"out[-\s]?ship a whole studio", r"working thesis\s*:", r"without making slop",
+        r"instead of hiring a whole team",
+    )),
+)
+
+
 @lru_cache(maxsize=None)
-def compiled_lexicon() -> list[tuple[str, str, re.Pattern[str]]]:
+def compiled_lexicon(register: str = "general") -> list[tuple[str, str, re.Pattern[str]]]:
     # Compiled on first use, because the repository verifier imports this module on every run.
-    return [(code, why, _rx(p)) for code, why, patterns in LEXICON for p in patterns]
+    rules = LEXICON + BIO_LEXICON if register == "bio" else LEXICON
+    return [(code, why, _rx(p)) for code, why, patterns in rules for p in patterns]
 
 
 
@@ -365,7 +382,7 @@ def evaluate(draft: str, register: str = "general", profile: dict[str, Any] | No
         findings.append({"code": code, **locate(start, end), "message": message})
 
     allow = [term_pattern(term) for term in rules.get("allow_terms", [])]
-    for code, why, pattern in compiled_lexicon():
+    for code, why, pattern in compiled_lexicon(register):
         for match in pattern.finditer(text):
             if any(term.fullmatch(match[0]) for term in allow):
                 allowed.append(locate(*match.span()))

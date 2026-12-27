@@ -153,6 +153,18 @@ The owner already said yes to local work. Asking again is the defect, and it cos
 3. **Ask only at the five external walls:** spending real money or paid credits; publishing, posting, submitting or sending externally; changing accounts or billing; opening public internet access; a genuine creative or business direction fork. Ask once, with your recommendation, and keep every local step moving while you wait.
 4. **Self-check before sending.** Reread the last line of the reply. If it asks permission for local work, delete the question, do the work, and report the result.
 
+## Pre-Send Reply & Portfolio Gate
+
+Before sending a reply, check the draft against the current project register and evidence.
+
+- Run authorized local automation first. Ask for help only at a real external boundary and record the script and the observed obstacle.
+- Fix and deliver weak work in the same turn. Cite the changed file and passing tests for any claimed safeguard.
+- Account for every active core project in a portfolio summary. Preserve agreed cadence and channel coverage.
+- Recover context from authorized records before requesting another voice note. State sample coverage and use an independent reader for author voice.
+- Check public copy for private details, internal tools and rejected slogans. Run the voice gate with the bio register for profiles.
+- For interactive UI, record modes actually played, median FPS >= 50, drops < 3%, maximum frame interval <= 50 ms and reload persistence.
+  Verify continuous video playback, seekable keyframes and HTTP 206 where applicable. Check phone fullscreen and four iterations with a blind score >= 8.5 from at least two independent judges.
+
 ## Overnight: keep going until the owner wakes
 
 *(Stage 3 only, when the owner signs off for sleep with work still open.)*

@@ -12,6 +12,35 @@ import unittest
 
 from scripts import verify_proof_loop, voice_gate
 
+
+class BioRulesTests(unittest.TestCase):
+    def test_public_bio_only(self):
+        for code, samples in {
+            "DEV_PROCESS_LEAK": ("agent", "agents", "subagent", "subagents", "orchestrator",
+                                 "context window", "voice_gate", "proof-loop"),
+            "PROPERTY_DOX": ("12 acres", "0.5-acre", "acreage"),
+            "FOUNDER_SLOGAN_SLOP": ("building in public", "proving it live", "1-person studio",
+                                    "out-ship a whole studio", "working thesis:",
+                                    "without making slop", "instead of hiring a whole team"),
+        }.items():
+            for sample in samples:
+                with self.subTest(sample=sample):
+                    draft = "I make radios.\n" + sample.upper()
+                    report = voice_gate.evaluate(draft, "bio")
+                    self.assertIn(code, report["reason_codes"])
+                    self.assertEqual(report["findings"][0]["line"], 2)
+                    self.assertNotIn(code, voice_gate.evaluate(draft)["reason_codes"])
+
+    def test_opt_in_is_exact_and_local(self):
+        rules = voice_gate.parse_profile(
+            '{"registers":{"bio":{"allow_terms":["agents","12 acres"]}}}', "bio")
+        report = voice_gate.evaluate("Agents on 12 acres", "bio", rules)
+        self.assertTrue(report["ok"], report)
+        self.assertEqual(len(report["allowed_by_profile"]), 2)
+        self.assertFalse(voice_gate.evaluate("subagents on 13 acres", "bio", rules)["ok"])
+        self.assertTrue(voice_gate.evaluate("I mend radio receivers.", "bio")["ok"])
+
+
 ROOT = Path(__file__).resolve().parent.parent
 GATE = ROOT / "scripts" / "voice_gate.py"
 
