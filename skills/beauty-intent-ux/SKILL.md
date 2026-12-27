@@ -27,7 +27,7 @@ Write a 1-line **Felt Target** first (for example: *"poppy, spring-settled, self
 
 ### 4. Material Depth & Quiet Restraint
 - Calm neutral resting chrome, crisp `1px` edge definition, grounded multi-layer shadows, and optical padding; let the active interaction carry the pop.
-- **Hard ban** on neon `shadowBlur` cheese, unsolicited violet gradients, heavy glassmorphism mud, stacked pill clutter, and floating KPI HUD overlays.
+- **Hard ban** on glowy `shadowBlur` cheese, unsolicited violet gradients, heavy glassmorphism mud, stacked pill clutter, and floating KPI HUD overlays.
 
 ### 5. Bounded Scroll, Hover-Bridge & Viewport Safety
 - Cap scrollable popovers/lists (`max-height` + `overflow-y: auto` + smooth scroll-fade hint), preserve a `120-180 ms` hover-bridge grace window so moving from trigger to popover never collapses it, clamp against viewport edges (`CLS = 0`), and verify BOTH dark and light themes.
