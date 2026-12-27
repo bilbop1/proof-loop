@@ -109,6 +109,6 @@ It can't tell whether a claim is true. A wrong number copied into both the ledge
 
 ## Keep it true
 
-Update the ledger and render again when an experiment finishes, a branch merges, the owner changes direction or the next step is done. The date at the top says how old the claims are. If the repo has moved since then, check before you trust a branch or commit in it.
+Update the ledger and render again when an experiment finishes, a branch merges, the owner changes direction or the next step is done. The date at the top says how old the claims are. If the repo has moved since then, check before you trust a branch or commit in it. `python scripts/context_glue.py check-fresh STATE-CAPSULE.md --repo .` exits 2 when the capsule is over 7 days old or the repo has a later commit. The size check alone passes a stale capsule.
 
 Keep ledgers and capsules for private projects in private places. They name your files, plans and results.

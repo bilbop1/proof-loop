@@ -5,6 +5,7 @@
   python scripts/context_glue.py render PROJECT-LEDGER.json [--output STATE-CAPSULE.md]
   python scripts/context_glue.py render SEED.json --out-dir DIR      # {"projects": [...]}
   python scripts/context_glue.py check-size STATE-CAPSULE.md [...]
+  python scripts/context_glue.py check-fresh STATE-CAPSULE.md [--repo DIR] [--max-age-days N]
 
 The ledger keeps the full detail. The capsule is what every agent reads on turn 1, so
 it has a hard byte limit and nothing is ever cut to fit. Give a long entry a short
@@ -18,17 +19,20 @@ Nothing is written unless every project in the file passes.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
 import posixpath
 import re
+import subprocess
 import sys
 import tempfile
 from typing import Any, Callable
 
 MAX_BYTES = 2500
+MAX_AGE_DAYS = 7
+AS_OF_RE = re.compile(r"\A# STATE CAPSULE: .*\(as of (\S+)\)[ \t]*\r?$", re.MULTILINE)
 CAPSULE_NAME = "STATE-CAPSULE.md"
 SECTIONS = ("pinned_intent", "live_vs_dead_assets", "experiments_ledger", "proven_facts",
             "top_real_world_bottlenecks", "active_locks_and_next_step")
@@ -356,6 +360,51 @@ def _check_size(args: argparse.Namespace) -> int:
     return _report(errors, max_bytes=args.max_bytes, capsule_bytes=sizes)
 
 
+def last_commit(repo: Path) -> datetime:
+    """Return the time of the newest commit on any branch. Raises ValueError if it can't be read."""
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    try:
+        done = subprocess.run(["git", "-C", str(repo), "log", "-1", "--all", "--format=%cI"],
+                              capture_output=True, text=True, timeout=30, creationflags=flags, check=False)
+        return datetime.fromisoformat(done.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        raise ValueError(f"{repo}: no readable git history, so freshness is not checked") from None
+
+
+def check_fresh(text: str, today: date, max_age_days: int = MAX_AGE_DAYS,
+                moved: datetime | None = None) -> list[str]:
+    """A well-formed capsule can still describe a repo that no longer exists. Say when it might."""
+    match = AS_OF_RE.search(text)
+    if not match or not _is_moment(match[1]):
+        return ["no readable 'as of' date in the first line, so its age is unknown"]
+    stamp = datetime.fromisoformat(match[1])
+    age = (today - stamp.date()).days
+    errors = []
+    if age < 0:
+        errors.append(f"as of {match[1]} is in the future")
+    elif age > max_age_days:
+        errors.append(f"STALE_BY_AGE: as of {match[1]} is {age} days old, over the {max_age_days}-day limit")
+    if moved is not None:
+        # A date with no time covers its whole day, so a same-day commit is not proof of drift.
+        behind = moved.date() > stamp.date() if len(match[1]) <= 10 else (
+            moved.replace(tzinfo=None) > stamp.replace(tzinfo=None))
+        if behind:
+            errors.append(f"REPO_MOVED: the repo has a commit from {moved.date()}, after the capsule's date")
+    if errors:
+        errors.append("Check the ledger against the live repo, update as_of and render again")
+    return errors
+
+
+def _check_fresh(args: argparse.Namespace) -> int:
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    moved = last_commit(args.repo) if args.repo else None
+    errors: list[str] = []
+    for path in args.capsules:
+        text = path.read_bytes().decode("utf-8")
+        errors += [f"{path}: {problem}" for problem in check_fresh(text, today, args.max_age_days, moved)]
+    return _report(errors, today=today.isoformat(), max_age_days=args.max_age_days)
+
+
 def _positive(value: str) -> int:
     number = int(value)
     if number < 1:
@@ -383,6 +432,12 @@ def main(argv: list[str] | None = None) -> int:
     where.add_argument("--out-dir", type=Path, help=f"Write DIR/<slug>/{CAPSULE_NAME} for every project")
     size = command("check-size", _check_size, "Check finished capsules for size and the six headings")
     size.add_argument("capsules", type=Path, nargs="+")
+
+    fresh = command("check-fresh", _check_fresh, "Fail a capsule that is old or older than the repo's last commit")
+    fresh.add_argument("capsules", type=Path, nargs="+")
+    fresh.add_argument("--repo", type=Path, help="Also fail if this git repo has a commit after the capsule's date")
+    fresh.add_argument("--max-age-days", type=int, default=MAX_AGE_DAYS)
+    fresh.add_argument("--today", help="ISO date to measure age from. Defaults to the local date")
 
     args = parser.parse_args(argv)
     try:

@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Offline preflight for local paths and common destructive commands.
+"""Offline preflight for local paths, text replacements and shell commands.
 
-Never runs the supplied command. This pattern check cannot model a full shell,
-aliases or filesystem changes between checking a path and opening it.
+Never runs the supplied command and never writes the file. This pattern check
+cannot model a full shell, aliases or filesystem changes between checking a path
+and opening it.
+
+  check-edit     the target stays inside the allowed roots
+  check-replace  the text to replace occurs exactly as often as expected, and a
+                 JSON file is still JSON afterwards
+  check-cmd      no destructive command, and with --shell no quoting that the
+                 named shell will read differently from how it was written
 """
 from __future__ import annotations
 
@@ -166,8 +173,122 @@ def check_cmd(cmd: str, allow_scratch: str | None = None) -> str | None:
     return None
 
 
-def report(reason: str | None) -> int:
-    print(json.dumps({"ok": reason is None, "reason": reason or "allowed"}))
+def check_replace(file: str, old: str, new: str | None = None, expect: int = 1) -> tuple[str | None, dict]:
+    """Count what a replacement would touch. A second match is a second row changed."""
+    if not old or expect < 1:
+        raise ValueError
+    text = local_path(file).read_bytes().decode("utf-8-sig")
+    lines, at = [], text.find(old)
+    while at != -1:
+        lines.append(text.count("\n", 0, at) + 1)
+        at = text.find(old, at + len(old))
+    facts = {"matches": len(lines), "expected": expect, "lines": lines[:20]}
+    if not lines:
+        return "no_match", facts
+    if len(lines) != expect:
+        return "ambiguous_match", facts
+    if new is not None and file.lower().endswith(".json"):
+        try:
+            json.loads(text)
+        except ValueError:
+            return None, facts  # Already broken. The edit may be the repair.
+        try:
+            json.loads(text.replace(old, new))
+        except ValueError:
+            return "breaks_json", facts
+    return None, facts
+
+
+def _scan_quotes(cmd: str, shell: str) -> tuple[str | None, str]:
+    """Return (quoting problem, the command with every quoted span blanked)."""
+    posix = shell == "bash"
+    bare, quote, nested, i = [], "", False, 0
+    while i < len(cmd):
+        ch = cmd[i]
+        if not quote:
+            if shell != "cmd" and cmd.startswith(("@'", '@"'), i) and cmd[i + 2:i + 3] in ("\n", "\r", ""):
+                if posix:
+                    return "wrong_shell_syntax", ""  # A here-string from the other shell.
+                end = re.search(r"\n" + re.escape(cmd[i + 1]) + "@", cmd[i + 2:])
+                if not end:
+                    return "unbalanced_quotes", ""
+                i += 2 + end.end()
+                continue
+            if posix and ch == "\\":
+                i += 2
+                continue
+            if ch == '"' or (ch == "'" and shell != "cmd"):
+                quote = ch
+            else:
+                bare.append(ch)
+        elif ch == quote:
+            if not posix and cmd[i + 1:i + 2] == quote:
+                i += 2  # A doubled quote is a literal quote in these shells.
+                continue
+            quote = ""
+            bare.append(" ")
+            # "print("a b")" closes early and glues the rest on as bare words.
+            nested = nested or cmd[i + 1:i + 2].isalnum()
+        elif quote == '"' and ((posix and ch == "\\") or (shell != "cmd" and not posix and ch == "\x60")):
+            i += 2
+            continue
+        elif quote == '"' and not posix and shell != "cmd" and cmd.startswith('\\"', i):
+            return "wrong_shell_syntax", ""  # A backslash does not escape a quote here.
+        i += 1
+    if quote:
+        return "unbalanced_quotes", ""
+    return ("nested_quotes" if nested else None), "".join(bare)
+
+
+WRONG_SHELL = {
+    # Windows PowerShell 5.1 has no chain operators, heredocs, export or /dev/null.
+    "powershell": re.compile(r"&&|\|\||<<|(?:^|[;\n])\s*export\s+\w+=|/dev/null"
+                             r"|(?:^|[;\n])\s*[A-Za-z_]\w*=\S+\s+\S"),
+    "pwsh": re.compile(r"<<|(?:^|[;\n])\s*export\s+\w+=|/dev/null"),
+    "bash": re.compile(r"\$env:|(?:^|[\s;|&])(?:Get|Set|Remove|New|Select|Where|ForEach|Out|Start|Stop|Test)"
+                       r"-[A-Z][A-Za-z]+\b|\s-(?:ErrorAction|LiteralPath|Encoding)\b|\b(?:2>|>)\s*(?:\$null|NUL)\b"),
+    "cmd": re.compile(r"\$env:|/dev/null|<<|(?:^|\s)'[^']*\s[^']*'"),
+}
+
+
+HEREDOC = re.compile(r"<<-?[ \t]*(['\"]?)([A-Za-z_]\w*)\1")
+SHELLS = re.compile(r"(?:^|[\s/\\|;&])(?:ba|z|k|da)?sh(?:\.exe)?(?:\s|$)")
+
+
+def strip_heredocs(cmd: str) -> tuple[str | None, str]:
+    """Drop heredoc bodies, which are data and follow no quoting rules.
+
+    A body fed to a shell is a script this check cannot read, so that is refused.
+    """
+    kept, lines, i = [], cmd.replace("\r\n", "\n").split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        found = [m[2] for m in HEREDOC.finditer(line)]
+        if found and SHELLS.search(line):
+            return "nested_shell", ""
+        kept.append(HEREDOC.sub(" ", line))
+        for word in found:
+            while i < len(lines) and lines[i].strip() != word:
+                i += 1
+            if i == len(lines):
+                return "unbalanced_heredoc", ""
+            i += 1
+    return None, "\n".join(kept)
+
+
+def check_quoting(cmd: str, shell: str) -> str | None:
+    """Catch a command the named shell will parse differently from how it reads."""
+    reason, bare = _scan_quotes(cmd, shell)
+    if reason:
+        return reason
+    if WRONG_SHELL[shell].search(bare) or (shell == "bash" and "$env:" in cmd):
+        return "wrong_shell_syntax"
+    return None
+
+
+def report(reason: str | None, **facts) -> int:
+    print(json.dumps({"ok": reason is None, "reason": reason or "allowed", **facts}))
     return 2 if reason else 0
 
 
@@ -190,13 +311,33 @@ def add_commands(sub):
     cmd = sub.add_parser("check-cmd", allow_abbrev=False, help="Screen a command without running it")
     cmd.add_argument("--cmd", action=SingleValue, required=True)
     cmd.add_argument("--allow-scratch", action=SingleValue)
+    cmd.add_argument("--shell", action=SingleValue, choices=sorted(WRONG_SHELL),
+                     help="Also check quoting for this shell. powershell means Windows PowerShell 5.1")
+    swap = sub.add_parser("check-replace", allow_abbrev=False,
+                          help="Count what a text replacement would touch before making it")
+    swap.add_argument("--file", action=SingleValue, required=True)
+    swap.add_argument("--old", action=SingleValue, required=True)
+    swap.add_argument("--new", action=SingleValue)
+    swap.add_argument("--expect", action=SingleValue, type=int)
 
 
 def run(args) -> int:
     try:
         if args.command == "check-edit":
             return report(check_edit(args.allow_root, args.target))
-        return report(check_cmd(args.cmd, args.allow_scratch))
+        if args.command == "check-replace":
+            reason, facts = check_replace(args.file, args.old, args.new, args.expect or 1)
+            return report(reason, **facts)
+        cmd = args.cmd
+        if args.shell == "bash":
+            reason, cmd = strip_heredocs(cmd)
+            if reason:
+                return report(reason)
+        if args.shell:
+            reason = check_quoting(cmd, args.shell)
+            if reason:
+                return report(reason)
+        return report(check_cmd(cmd, args.allow_scratch))
     except (OSError, ValueError, RuntimeError):
         return report("invalid_input")
 

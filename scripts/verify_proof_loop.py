@@ -899,18 +899,20 @@ def run_all_checks(root: Path) -> dict[str, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     if __package__:
-        from . import edit_guard, frontier_research_gate, update_check, upgrade_alerts, voice_gate
+        from . import audio_gate, blind_receipt, edit_guard, frontier_research_gate, update_check, upgrade_alerts, voice_gate
     else:
         scripts_dir = str(Path(__file__).resolve().parent)
         if scripts_dir not in sys.path:
             sys.path.insert(0, scripts_dir)
+        import audio_gate
+        import blind_receipt
         import edit_guard
         import frontier_research_gate
         import update_check
         import upgrade_alerts
         import voice_gate
     argv = sys.argv[1:] if argv is None else argv
-    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-voice", "check-upgrades")
+    guard = argv and argv[0] in ("check-cmd", "check-edit", "check-replace", "check-voice", "check-upgrades")
     parser_type = edit_guard.GuardParser if guard else argparse.ArgumentParser
     parser = parser_type(description="Verify public proof-loop invariants.")
     parser.add_argument(
@@ -934,10 +936,16 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_parser("check-frontier-research", help="Verify a live tri-source 30-90d research receipt")
     )
     upgrade_alerts.add_arguments(sub.add_parser("check-upgrades", help="List high-impact upgrades a project has not applied"))
+    blind_receipt.add_arguments(sub.add_parser("check-blind", help="Recount a blind comparison from its raw ballots"))
+    audio_gate.add_arguments(sub.add_parser("check-audio", help="Measure an exported mix for missing or leaking sound"))
     update_check.add_commands(sub)
     args = parser.parse_args(argv)
-    if args.command in ("check-cmd", "check-edit"):
+    if args.command in ("check-cmd", "check-edit", "check-replace"):
         return edit_guard.run(args)
+    if args.command == "check-blind":
+        return blind_receipt.run(args)
+    if args.command == "check-audio":
+        return audio_gate.run(args)
     if args.command == "check-voice":
         return voice_gate.run(args)
     if args.command == "check-frontier-research":

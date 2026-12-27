@@ -44,4 +44,4 @@ Watch the move through the cut. Pick a point to follow, such as the rim of a cup
 - [ ] Replay muted. Follow one edge through each angle change. Compare the last and first frames at each suspect seam.
 - [ ] Solo effects, then listen to the full mix without picture. Count impacts and match each to the picture. Check the lead, attack and tail.
 - [ ] For each suspect cut, log timecode, rule number, what broke and the result of bypassing one edit. Keep deliberate exceptions with a reason.
-- [ ] Hold blind judging for any unresolved break or missing pass. Record unavailable audio or playback as NOT CHECKED. Stills cannot prove flow. After changes, replay the full new export and tie the verdict to its hash.
+- [ ] Hold blind judging for any unresolved break or missing pass. Record unavailable audio or playback as NOT CHECKED. `python scripts/verify_proof_loop.py check-audio EXPORT.wav` measures missing or leaking sound when nobody can listen. Stills cannot prove flow. After changes, replay the full new export and tie the verdict to its hash.

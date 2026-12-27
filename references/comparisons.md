@@ -65,6 +65,8 @@ My bar: at least 60% of complete pairs, plus a separate win against the single s
 Check what each judge actually received. A file hash proves the version, and `ffprobe` plus Layer-1 checks on the exact encoded judging copy catch silent proxy downgrades (`1080p60 -> 720p30`) or loudness normalization burying an impact.
 Neither one proves a multimodal judge heard the audio instead of hallucinating sound from visuals, so calibrate judges on a paired same-picture audio perturbation control (intact vs muted-payoff, ambient-only, or delayed-payoff audio in both orders) before counting any audio vote, and parse raw structured ballots with a deterministic script (`verifier != writer`) that fails closed on `1-1` order splits or any vetoed critical dimension. Rerun failed deliveries under the same conditions and keep the failed record. A disappointing vote is still a real result.
 
+That script ships here: `python scripts/verify_proof_loop.py check-blind --input RECEIPT.json` recounts the raw ballots by these rules and exits 2 when the claim is not supported.
+
 Metric scripts are not eyes. A render can clear every number and still have obvious color, exposure or camera glitches, so always play the real frames beside the real reference before calling it clean. See [offline green is not done](zoom-out.md#offline-green-is-not-done).
 
 Keep defect checks separate from votes. A sound dropout at 0:41 is a bug even if the clip wins. Working solo with no outside judge? Use a task or a fault you can measure, call your taste what it is, and say the independent review didn't happen.
