@@ -1,13 +1,15 @@
 ---
 name: proof-loop
-description: Start with a safe, checked First Win in this folder or read-only Genie catch-ups. Configured or opted-in setups run multi-project orchestration silently on Turn 1. Includes "catch up", "full stop" and blind checks.
+description: Safe local First Win or read-only Genie catch-ups. Configured setups run multi-project orchestration silently on Turn 1. Includes "catch up", "full stop" and blind checks.
 ---
 
 # Proof Loop
 
 **NEW HIGH-IMPACT UPGRADES:** run `python scripts/verify_proof_loop.py whats-new` ([full list](references/upgrade-alerts.json)). `check-upstream` says if this copy is behind.
-Run `python scripts/verify_proof_loop.py check-upgrades --project <repo>` and report gaps.
-Videos, streams or channels: [motivated humanization](references/motivated-humanization.md). Read missing linked files from https://github.com/bilbop1/proof-loop.
+Run `python scripts/verify_proof_loop.py check-upgrades --project <repo>` and repeat pending human choices at each session end.
+Videos, streams or channels: [motivated humanization](references/motivated-humanization.md).
+
+Opt-in [private context](references/context-codification.md).
 
 ## Front-Door Routing Rule
 

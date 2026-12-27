@@ -5,7 +5,7 @@
   python scripts/verify_proof_loop.py check-upgrades --project PATH --ack ID
 
 The check only reads. --ack records an upgrade in PATH/.proof-loop-upgrades.json, and
-that is the only file this ever writes. An alert is advice. It never widens what an
+--context-decision records a human choice separately. An alert is advice. It never widens what an
 agent is allowed to change.
 
 Prints one JSON report to stdout and a short banner to stderr. Exit codes:
@@ -16,7 +16,7 @@ Prints one JSON report to stdout and a short banner to stderr. Exit codes:
 from __future__ import annotations
 
 import argparse
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -105,7 +105,39 @@ def _save_receipt(project: Path, done: dict[str, str]) -> None:
         raise
 
 
-def check_upgrades(root: Path, project: Path, ack: list[str]) -> dict[str, Any]:
+CONTEXT_ID = "context-codification-fts5-v1"
+DECISIONS = Path(".proof-loop", "upgrade-decisions.json")
+
+
+def context_pending(project: Path, decision: str | None) -> bool:
+    path = project / DECISIONS
+    if path.parent.is_symlink() or path.is_symlink() or not path.resolve().is_relative_to(project.resolve()):
+        raise ValueError("Unsafe decision path")
+    state = _load(path) if os.path.lexists(path) else {}
+    if not isinstance(state, dict):
+        raise ValueError("Invalid decision file")
+    if CONTEXT_ID in state:
+        entry = state[CONTEXT_ID]
+        if not isinstance(entry, dict) or entry.get("decision") not in ("accepted", "declined"):
+            raise ValueError("Invalid context decision")
+        stamp = entry.get("timestamp")
+        if not isinstance(stamp, str) or datetime.fromisoformat(stamp.replace("Z", "+00:00")).tzinfo is None:
+            raise ValueError("Decision requires a timestamp with timezone")
+        if not decision or entry["decision"] == decision:
+            return False
+    if not decision:
+        return True
+    if decision not in ("accepted", "declined"):
+        raise ValueError("Unknown decision")
+    state[CONTEXT_ID] = {"decision": decision, "timestamp": datetime.now(timezone.utc).isoformat()}
+    path.parent.mkdir(exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as out:
+        json.dump(state, out, indent=2)
+    Path(out.name).replace(path)
+    return False
+
+
+def check_upgrades(root: Path, project: Path, ack: list[str], decision=None) -> dict[str, Any]:
     if not project.is_dir():
         raise ValueError(f"project folder does not exist: {project}")
     alerts = load_alerts(root)
@@ -113,12 +145,22 @@ def check_upgrades(root: Path, project: Path, ack: list[str]) -> dict[str, Any]:
     unknown = sorted(set(ack) - {alert["id"] for alert in alerts})
     if unknown:
         raise ValueError(f"unknown upgrade id: {', '.join(unknown)}")
+    ask = context_pending(project, decision)
     new = [item for item in dict.fromkeys(ack) if item not in done]
     if new:
         done = {**done, **{item: date.today().isoformat() for item in new}}
         _save_receipt(project, done)
     # Ids this copy doesn't know came from a newer copy. They stay in the receipt untouched.
     pending = [alert for alert in alerts if alert["id"] not in done]
+    if ask:
+        pending.append({
+            "id": CONTEXT_ID, "status": "PENDING_HUMAN_DECISION",
+            "headline": "Self-healing local FTS5 context index. ENABLE or DECLINE?",
+            "why_high_value": "Find exact past decisions after long chats are summarized. The 100x goal is unverified.",
+            "applies_to": "Ask the human at each session end until they explicitly choose.",
+            "docs": ["references/upgrade-alerts.md", "references/context-codification.md"],
+            "verification_hint": "Record only their explicit choice with --context-decision accepted or declined.",
+        })
     return {
         "ok": True,
         "status": "UPGRADES_AVAILABLE" if pending else "UP_TO_DATE",
@@ -140,11 +182,12 @@ def _banner(report: dict[str, Any]) -> str:
             f"  Read:  {', '.join(alert['docs'])}",
             f"  Proof: {alert['verification_hint']}",
         ]
-    lines.append("Record one with --ack ID after it is applied and proven, or after deciding it does not fit this project.")
+    lines.append("For ordinary upgrades only, use --ack ID after it is applied and proven, or after deciding it does not fit this project.")
     return "\n".join(lines)
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--context-decision", choices=("accepted", "declined"), help="Record an explicit human decision only")
     parser.add_argument("--project", type=Path, required=True, help="Project folder to check")
     parser.add_argument("--ack", action="append", default=[], metavar="ID",
                         help="Record an upgrade as applied, or as not a fit. Repeat for more.")
@@ -152,7 +195,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 def run(args: argparse.Namespace) -> int:
     try:
-        report = check_upgrades(REPO_ROOT, args.project, args.ack)
+        report = check_upgrades(REPO_ROOT, args.project, args.ack, args.context_decision)
     except (OSError, ValueError) as exc:
         print(json.dumps({"ok": False, "status": "INVALID_INPUT", "error": str(exc)}, indent=2))
         return 2

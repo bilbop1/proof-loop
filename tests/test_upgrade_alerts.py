@@ -44,9 +44,9 @@ class CheckUpgradesTests(unittest.TestCase):
 
     def test_fresh_project_sees_all_alerts_and_the_check_writes_nothing(self):
         report, banner = self.cli(1)
-        self.assertEqual((report["status"], report["pending_count"]), ("UPGRADES_AVAILABLE", 8))
-        self.assertEqual(self.pending(report), [YIELD, VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE])
-        for text in ("8 HIGH-IMPACT", YIELD, VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE,
+        self.assertEqual((report["status"], report["pending_count"]), ("UPGRADES_AVAILABLE", 9))
+        self.assertEqual(self.pending(report), [YIELD, VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE, upgrade_alerts.CONTEXT_ID])
+        for text in ("9 HIGH-IMPACT", YIELD, VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE,
                      "references/yield-factory.md", "scripts/voice_gate.py",
                      "references/windows-dwm-gpu-headroom.md", "references/attention-os.md",
                      "references/context-glue.md", "references/motivated-humanization.md",
@@ -57,22 +57,22 @@ class CheckUpgradesTests(unittest.TestCase):
 
     def test_acknowledging_one_clears_only_that_one_then_all(self):
         report, banner = self.cli(1, "--ack", YIELD)
-        self.assertEqual(self.pending(report), [VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE])
+        self.assertEqual(self.pending(report), [VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE, upgrade_alerts.CONTEXT_ID])
         self.assertNotIn(YIELD, banner)
-        self.assertEqual(self.pending(self.cli(1)[0]), [VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE])
+        self.assertEqual(self.pending(self.cli(1)[0]), [VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE, upgrade_alerts.CONTEXT_ID])
 
         report, banner = self.cli(0, "--ack", VOICE, "--ack", DWM, "--ack", ATTENTION, "--ack", GLUE,
-                                  "--ack", HUMAN, "--ack", FRONTIER, "--ack", FORGE)
+                                  "--ack", HUMAN, "--ack", FRONTIER, "--ack", FORGE, "--context-decision", "declined")
         self.assertEqual((report["status"], report["pending_count"], report["pending"]), ("UP_TO_DATE", 0, []))
         self.assertIn("UP TO DATE", banner)
         self.cli(0)
-        self.assertEqual([p.name for p in self.project.iterdir()], [self.receipt.name])
+        self.assertEqual({p.name for p in self.project.iterdir()}, {self.receipt.name, ".proof-loop"})
 
     def test_acknowledging_twice_keeps_the_first_date_and_newer_ids(self):
         saved = {"acknowledged": {YIELD: "2026-12-23", "2027-02-01-something-newer": "2027-02-02"}}
         self.receipt.write_text(json.dumps(saved), encoding="utf-8")
         self.cli(0, "--ack", YIELD, "--ack", VOICE, "--ack", DWM, "--ack", ATTENTION, "--ack", GLUE,
-                 "--ack", HUMAN, "--ack", FRONTIER, "--ack", FORGE)
+                 "--ack", HUMAN, "--ack", FRONTIER, "--ack", FORGE, "--context-decision", "declined")
         after = json.loads(self.receipt.read_text(encoding="utf-8"))["acknowledged"]
         self.assertEqual({k: after[k] for k in saved["acknowledged"]}, saved["acknowledged"])
         self.assertEqual(set(after), {*saved["acknowledged"], VOICE, DWM, ATTENTION, GLUE, HUMAN, FRONTIER, FORGE})
@@ -89,6 +89,22 @@ class CheckUpgradesTests(unittest.TestCase):
                 self.assertEqual(self.receipt.read_text(encoding="utf-8"), bad)
         report, _ = self.cli(2, "--ack", YIELD)
         self.assertEqual((report["ok"], report["status"]), (False, "INVALID_INPUT"))
+
+    def test_explicit_context_decisions(self):
+        for _ in range(2):
+            report, banner = self.cli(1)
+            self.assertEqual(report["pending"][-1]["status"], "PENDING_HUMAN_DECISION")
+            self.assertIn("ENABLE or DECLINE", banner)
+        self.cli(2, "--ack", upgrade_alerts.CONTEXT_ID)
+        for choice in ("accepted", "declined"):
+            self.cli(1, "--context-decision", choice)
+            saved = json.loads((self.project / upgrade_alerts.DECISIONS).read_text())
+            self.assertEqual(saved[upgrade_alerts.CONTEXT_ID]["decision"], choice)
+            self.assertTrue(saved[upgrade_alerts.CONTEXT_ID]["timestamp"])
+            self.assertNotIn(upgrade_alerts.CONTEXT_ID, self.pending(self.cli(1)[0]))
+        (self.project / upgrade_alerts.DECISIONS).write_text(json.dumps({
+            upgrade_alerts.CONTEXT_ID: {"decision": "accepted"}}))
+        self.cli(2)
 
     def test_bad_requests_fail_closed_without_writing(self):
         self.assertIn("unknown upgrade id", self.cli(2, "--ack", YIELD, "--ack", "typo")[0]["error"])
