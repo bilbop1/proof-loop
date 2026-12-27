@@ -298,6 +298,29 @@ class VoiceGateRuleTests(unittest.TestCase):
         self.assertEqual(codes("A follow-up.", rules={"banned_terms": ["follow up"]}), ["PROFILE_BANNED_TERM"])
         self.assertEqual(codes("Wow!! Nice.", rules={"banned_terms": ["!!"]}), ["PROFILE_BANNED_TERM"])
 
+    def test_social_bio_ai_slogans_and_staccato_tricolons_fail_closed(self):
+        for bad, expected in (
+            ("No traditional code. No team. No slop.", "STACCATO_TRICOLON"),
+            ("No fluff. No hype. Just results.", "STACCATO_TRICOLON"),
+            ("Compute got cheap. Judgment and verification didn't.", "ANTITHESIS_CRUTCH"),
+            ("Code is free. Taste isn't.", "ANTITHESIS_CRUTCH"),
+            ("Building the proof in public.", "SOCIAL_SLOGAN_SLOP"),
+            ("Proving it live every week.", "SOCIAL_SLOGAN_SLOP"),
+            ("Working thesis: clear intent beats headcount.", "SOCIAL_SLOGAN_SLOP"),
+            ("Proving one person can out-ship a whole studio.", "SOCIAL_SLOGAN_SLOP"),
+            ("Running a 1-person studio from scratch.", "SOCIAL_SLOGAN_SLOP"),
+            ("Obsessed with craft and turning chaos into reality.", "SOCIAL_SLOGAN_SLOP"),
+        ):
+            with self.subTest(bad=bad):
+                self.assertIn(expected, codes(bad, "bio"))
+        for clean_bio in (
+            BIO,
+            "fixing broken irrigation rigs and logging what actually breaks.",
+            "making videos, software, and music until something sticks.",
+        ):
+            with self.subTest(clean_bio=clean_bio):
+                self.assertEqual(codes(clean_bio, "bio"), [])
+
     def test_degenerate_text_stays_fast(self):
         started = time.perf_counter()
         for text in ("." * 20_000 + "x", "\n" * 20_000 + "x", "not just " * 2_000, "a\n" * 10_000):

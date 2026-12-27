@@ -1,6 +1,6 @@
 # Author voice
 
-Use this whenever a person will put their name on the words: applications, grant and residency answers, outreach DMs and emails, bios, cover letters, scripts, founder notes.
+Use this on **every single piece of public or first-person copy across every niche and every vertical** whenever a person puts their name or face on the words: social bios, captions, profile mockups, video hooks/scripts/overlays, applications, grant and residency answers, outreach DMs and emails, cover letters, READMEs, founder notes. **Never render a bio or copy mockup into an image or show it to the author before running `voice_gate.py` (`exit 0`) first.**
 
 **Never default to generic model prose here.** The reader is deciding whether to trust a person. A draft that sounds like everyone else's costs the author that trust, even when every fact in it is right.
 

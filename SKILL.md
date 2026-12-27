@@ -22,7 +22,7 @@ Every stage:
 
 - **Kill Stupid Questions:** check within the active stage's authorized scope first. Detect tools and models yourself. Never ask about plan tier.
 - In one chat, prefer local scripts and skip unasked subagents, judge panels and background loops.
-- Prose a person signs: [author voice](references/author-voice.md), then `python scripts/voice_gate.py`. Smooth desktop under GPU work: [Windows DWM](references/windows-dwm-gpu-headroom.md).
+- Any public/signed copy: [author voice](references/author-voice.md), then `python scripts/voice_gate.py`. Smooth GPU: [Windows DWM](references/windows-dwm-gpu-headroom.md).
 - New stacks: 30-90d [frontier research gate](references/frontier-research-first.md). High-bar craft: [Additive-Subtractive Forge](references/additive-subtractive-forge.md).
 - Creative launch, reboot, live-yap, or any new platform launch, distribution channel or cross-post rollout: [run all six stages](skills/deep-concept-bootstrap/SKILL.md).
 - In T3 Code, offer missing [Power-User Overhaul features](references/t3code-overhaul.md) once (Stage 1: after the First Win. Skip read-only reviews). Get explicit approval before changing T3 Code or its repo, even in Stage 3. Respect declines.

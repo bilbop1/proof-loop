@@ -125,6 +125,19 @@ LEXICON: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         r"(?:certainly|absolutely|of course|sure)[!,.] here(?:'s| is)",
         r"here(?:'s| is) (?:a|the|your) (?:polished|refined|revised|rewritten|improved) (?:draft|version)",
     )),
+    ("SOCIAL_SLOGAN_SLOP", "Stock LinkedIn/X AI-founder bio slogan. Say it in the author's real voice instead.", (
+        r"building (?:the proof )?in public",
+        r"(?:shipping|learning) in public",
+        r"proving it live",
+        r"working thesis:",
+        r"ruthless(?:ly)? (?:verif(?:y|ies|ied|ying|ication)|execut(?:e|es|ed|ing|ion))",
+        r"beats headcount",
+        r"out[\s-]?ship(?:s|ped|ping)? (?:a )?(?:whole )?(?:team|studio|agency|company)",
+        r"(?:1|one)[\s-]person (?:studio|empire|unicorn|agency)",
+        r"obsessed with (?:craft|taste|quality|details|speed)",
+        r"turning (?:ideas|chaos|noise) into (?:reality|signal|products|systems)",
+        r"on a mission to",
+    )),
 )
 
 
@@ -157,7 +170,18 @@ ANTITHESIS = [_rx(p) for p in (
     rf"(?:it|this|that|they|we)(?:(?:'s|'re| is| are) not| (?:is|are)n't) (?:an?|the|about){RIGHT}"
     rf"{_BODY}{{1,80}}?{_TURN} (?:an?|the|about)",
     rf"more than just{RIGHT}{_BODY}{{1,80}}?{_TURN}",
+    r"\b[\w'-]+(?:\s+[\w'-]+){0,3}\s+(?:got|became|is|are|went)\s+"
+    r"(?:cheap|free|easy|commoditized|fast|infinite|abundant)[.!?]\s+"
+    r"[\w'-]+(?:\s+[\w'-]+){0,4}\s+(?:didn't|doesn't|isn't|aren't|won't|can't|hasn't|haven't)\b",
 )]
+STACCATO_TRICOLON = [
+    re.compile(r"(?:\b(?:no|zero)\s+[\w'-]+(?:\s+[\w'-]+){0,2}[.!?](?:\s+|$)){3,}", re.IGNORECASE),
+    re.compile(
+        r"\b(?:no|zero)\s+[\w'-]+(?:\s+[\w'-]+){0,2}[.!?]\s+"
+        r"(?:no|zero)\s+[\w'-]+(?:\s+[\w'-]+){0,2}[.!?]\s+just\b",
+        re.IGNORECASE,
+    ),
+]
 # Typed "--" counts as a dash. Command-line flags and Markdown rules do not.
 DASH = re.compile(r"\u2014|(?<=\s)\u2013(?=\s)|(?<=[^\W_])--(?=[^\W_])|(?<=[^\S\n])--(?=\s)")
 URL = re.compile(r"https?://\S*[^\s.,;:!?)\]'\"]", re.IGNORECASE)
@@ -370,6 +394,15 @@ def evaluate(draft: str, register: str = "general", profile: dict[str, Any] | No
         for span in turns:
             add("ANTITHESIS_CRUTCH", *span, f"{len(turns)} 'not X, it's Y' turns, limit "
                 f"{limits['max_antithesis']:g}. State the point directly.")
+
+    seen_tri: list[tuple[int, int]] = []
+    for pattern in STACCATO_TRICOLON:
+        for match in pattern.finditer(text):
+            span = match.span()
+            if not any(s <= span[0] and span[1] <= e for s, e in seen_tri):
+                seen_tri.append(span)
+                add("STACCATO_TRICOLON", *span,
+                    "Stock 'No X. No Y. No Z.' AI slogan cadence. Say it naturally in the author's voice.")
 
     dashes = [m.span() for m in DASH.finditer(text)]
     rate = limits["max_em_dashes_per_100w"]
