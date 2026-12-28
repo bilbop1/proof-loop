@@ -100,7 +100,7 @@ class BundledSkillTests(RepoCopyCase):
         self.assertIn("[PASS] bundled_skills (0 issues)", proc.stdout)
         self.assertIn("[PASS] command_guide (0 issues)", proc.stdout)
         self.assertIn("[PASS] one_window (0 issues)", proc.stdout)
-        self.assertIn("BUNDLED_SKILLS: 9", proc.stdout)
+        self.assertIn("BUNDLED_SKILLS: 10", proc.stdout)
         self.assertIn("PRIVACY_HITS: 0", proc.stdout)
 
     def test_readme_one_window_command_table_and_no_thread_hopping(self) -> None:
@@ -377,6 +377,9 @@ class BundledSkillTests(RepoCopyCase):
         for name, rel_path, mutate, expected in scenarios:
             with self.subTest(case=name):
                 self.assert_caught(expected, rel_path, mutate)
+
+    def test_missing_do_it_all_blocks_install(self) -> None:
+        self.assert_caught("MISSING_BUNDLED_SKILL:skills/do-it-all/SKILL.md", "skills/do-it-all/SKILL.md", None)
 
     def test_missing_and_empty_skill_folders_are_caught(self) -> None:
         self.assert_caught("MISSING_BUNDLED_SKILL:skills/full-stop/SKILL.md", "skills/full-stop/SKILL.md", None)

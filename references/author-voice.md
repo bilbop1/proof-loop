@@ -2,7 +2,7 @@
 
 Use this on **every piece of public, spoken, or first-person copy across every niche and vertical** whenever a person puts their name, voice, or face on the words: social bios, TikTok/IG/FB/YT captions, product hooks, profile mockups, video scripts/overlays, portfolios, applications, grant answers, outreach DMs/emails, cover letters, READMEs, and founder notes.
 
-**Never ship, render, or show the author raw AI-drafted copy.** Start from real top-performing competitors, capture the author's real spoken intent and cadence, scrub every Wikipedia *"Signs of AI writing"* tell (`humanizer` + `billy-voice-anti-slop`: no `not X but Y`, dramatic closers, forced triads, em-dashes, brochure fluff, or bold-label lists), iterate `V1 -> V20` cross-family blind rounds until it beats real rivals, and pass `voice_gate.py` (`exit 0`).
+**Never ship, render, or show the author raw AI-drafted copy.** Start from real top-performing competitors, capture the author's real spoken intent and cadence, scrub every Wikipedia *"Signs of AI writing"* tell (`humanizer` + an author-specific style check: no `not X but Y`, dramatic closers, forced triads, em-dashes, brochure fluff, or bold-label lists), iterate `V1 -> V20` cross-family blind rounds until it beats real rivals, and pass `voice_gate.py` (`exit 0`).
 
 For visual PDFs and media kits, hard-ban the stock LLM beige/serif-italic/mono-eyebrow aesthetic. Use clean human software craft (Figma, Canva, or InDesign look) and clean dated filenames (e.g. `December_2026`, never `V2`).
 

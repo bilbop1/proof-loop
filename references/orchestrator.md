@@ -108,7 +108,7 @@ The user stays in one chat. They never click through threads to find out where s
 - **Separate cleanup.** Cancel only stale schedules owned solely by dropped work. Verify each by recorded handle and preserve live or shared jobs.
 - **Stop review creep.** In any review loop, fix real findings and prefer deleting or narrowing code over adding helpers. If review edits grow the diff or the scope meaningfully, stop and check with the user. Hitting a round limit is not approval.
 - **Shared-repo partner PR orchestration (`<!-- partner-sync:v1 -->`).** On jointly owned repos, never make humans relay "pull my branch" over text.
-  Keep an automated read-only GitHub PR/commit watcher across shared repos that tests new partner PRs and commits in isolated worktrees, cherry-picks privacy-clean (`0` leaks) wins, posts peer-to-peer PR updates with a `<!-- partner-sync:v1 {...} -->` JSON block (`main_sha`, drop-ins, cherry-picks, sync requests), and settles silently when zero new events occur.
+  The read-only GitHub watcher reports new partner PRs and commits. It never writes or sends messages. A separate authorized worker can test changes in isolated worktrees and cherry-pick verified changes locally. Posting a PR update requires explicit approval. Include a `<!-- partner-sync:v1 {...} -->` JSON block (`main_sha`, drop-ins, cherry-picks, sync requests).
 - **`Genie` stays read-only.** `Genie` and `Genie blockers` only look. The phrases above do the work, and the same one chat takes both.
 
 ## Don't stall on permission you already have
@@ -117,7 +117,7 @@ The user stays in one chat. They never click through threads to find out where s
 
 Perimeter caution has an opposite failure: over-escalation paralysis, where the agent freezes and asks permission for routine housekeeping inside the machine -- or asks pointless questions whose answers are already readable on disk. Before asking *any* question in any stage, inspect only what is already readable within the active stage's authorized scope (the current project folder, local config, and available tools in Stage 1/2; cross-project registries and session history only when authorized in Stage 3).
 Once Stage 3 local authority is active, real servers, databases, local installs, blocker fixes, and implementing + auto-testing self-found local improvements in the same turn are on by default. Check the effective execution route before starting a scheduled job.
-Automatically commit and push verified changes to owned private, shared, and owned public repos only after automated tests and parity checks pass and secret and privacy scans report 0 leaks. Third-party repos and external PRs require explicit approval.
+For owned private, shared, and owned public repos, confirm automated tests and parity checks pass and secret and privacy scans report 0 leaks. Automatically commit and push verified changes only to authorized private repos. Every public push also requires the [PRE-PUBLIC-ADVERSARIAL-GATE](../docs/PUBLIC-RELEASE.md) and explicit final owner approval. Third-party repos and external PRs require explicit approval.
 Never ask the user for permission on obvious local cleanup, purging deprecated or rejected drafts, deleting stale failed jobs, fixing broken model defaults, or making routine competitor-backed craft calls. Own those immediately under local authority and report the call in one line. Never ask the owner a false workflow binary when a canonical review/edit surface already exists -- apply post-production trims/fixes directly inside that surface so every change is visible, pinned, and undoable. Only escalate real taste, business direction, money, accounts, or public release.
 
 **Heads-Up, Don't Gate:** The same applies to brief, safe, reversible local desktop and app actions (such as opening an app on a secondary monitor for ~15s to capture real UI frames, reloading a local service, or running a local script).
@@ -151,6 +151,12 @@ The owner already said yes to local work. Asking again is the defect, and it cos
 1. **Hard ban on permission-seeking closers.** Never end a reply with "Want me to...", "Should I...", "Standing by on your word..." or "Let me know if you want me to..." for any local fix, gate or harness upgrade, local read-only audit, test run, refactor, cleanup, or off-host delegation. Do it in the same turn, then report what changed and how you checked it.
 2. **A local script lock is not an external wall.** If a guard or script you wrote yourself blocks a zero-spend, zero-publish improvement you already know is right, upgrade the local guard with tests and run it in the same turn. Never confuse a local script lock with a money or publish wall.
 3. **Ask only at the five external walls:** spending real money or paid credits; publishing, posting, submitting or sending externally; changing accounts or billing; opening public internet access; a genuine creative or business direction fork. Ask once, with your recommendation, and keep every local step moving while you wait.
+
+**Anti-Self-Blocking & Auto-Pivot Law.** A local quality HOLD, NO-SHIP or audit failure locks the rejected artifact. In the same run, fix the root defect or execute a Paradigm Shift and rerun the failed check independently. At three failed tries switch approaches immediately with the required assumption reset. Keep the original acceptance criteria and rejected hashes locked. Record the failure, changed approach, actual test and verdict. A plan or queued job alone is insufficient.
+
+Never invent render clearance, a registered start, a CPU-only pass or fresh owner authorization as a veto on authorized local work. Automate required bookkeeping. If an obsolete local charter or script prevents progress, the owning writer must add a regression test, correct the rule and execute in the same turn. Preserve explicit scope, read-only tasks, privacy, active sessions and resource safeguards. Ask only at the five walls above. Pause just the affected action and continue independent work.
+
+Use available owned compute, local tests, servers or CPU/FFmpeg when the primary device is reserved.
 4. **Self-check before sending.** Reread the last line of the reply. If it asks permission for local work, delete the question, do the work, and report the result.
 
 ## Pre-Send Reply & Portfolio Gate
@@ -169,7 +175,7 @@ Before sending a reply, check the draft against the current project register and
 
 *(Stage 3 only, when the owner signs off for sleep with work still open.)*
 
-- **Never stall on routine local work.** Run every authorized local improvement, build, audit, verification and owned-repo push in bounded waves until the owner wakes and interrupts. Silence means keep going. Make routine local calls yourself and log each one for the morning. Never park a wave on a permission the owner would obviously grant.
+- **Never stall on routine local work.** Run every authorized local improvement, build, audit, verification and authorized repo push under the public release rules in bounded waves until the owner wakes and interrupts. Silence means keep going. Make routine local calls yourself and log each one for the morning. Never park a wave on a permission the owner would obviously grant.
   - The hard perimeter stays locked all night: spending, unapproved public publishing or sending, account changes, third-party repos and external PRs, public internet exposure. Queue a real perimeter ask for the morning and keep everything else moving.
 - **Session-window reset continuation.** When a healthy pool hits its short rolling session window (often a few hours) while weekly quota remains, read the exact reset timestamp, leave in-progress artifacts intact on disk and shift what can move to other healthy pools.
   - Arm a single one-shot wake-up just after the reset that resumes the interrupted threads from their saved state, and confirm no duplicate exists. Never end the night early at a session cap. A drained weekly pool is a stop for that pool, never a reset to wait out.
@@ -305,7 +311,7 @@ You're the coordinator. Follow ~/.agents/skills/proof-loop/SKILL.md in Stage 3
 mode. Load its references and bundled skills only when a job needs them.
 - My own machines, LAN, and repos are yours to work on: build the real thing,
   fix blockers, own local cleanup and craft calls, and push verified changes
-  to my own repos once tests and leak scans pass.
+  to my private repos once tests and leak scans pass. Public releases require the full public gate and explicit final approval.
 - Escalate only real taste, business direction, spending, live posting or
   contacting, account or credential changes, third-party repos, external PRs,
   or public internet exposure.

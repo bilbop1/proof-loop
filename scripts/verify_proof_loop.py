@@ -118,7 +118,7 @@ MAX_PHYSICAL_LINE_CHARS = 600
 
 CONCEPT_SKILL = "deep-concept-bootstrap"
 CONCEPT_PATH = Path("skills", CONCEPT_SKILL, "SKILL.md")
-REQUIRED_BUNDLED_SKILLS = ("catch-up", "full-stop", "genie", "video-editing-taste", "fault-dispute", "blast-radius", CONCEPT_SKILL)
+REQUIRED_BUNDLED_SKILLS = ("do-it-all", "catch-up", "full-stop", "genie", "video-editing-taste", "fault-dispute", "blast-radius", CONCEPT_SKILL)
 STACKABLE_COMMANDS: tuple[str, ...] = (
     "catch up",
     "full stop",

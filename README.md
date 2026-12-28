@@ -1,5 +1,9 @@
 # Proof Loop
 
+[Agent setup](AGENT-INSTALL.md) | [How the seven creator tools fit together](docs/ECOSYSTEM.md) | [Do it all](skills/do-it-all/SKILL.md) | [Public release gate](docs/PUBLIC-RELEASE.md)
+
+Companion projects include [intent-engine](https://github.com/bilbop1/intent-engine), [dance-os](https://github.com/bilbop1/dance-os), [creator-os](https://github.com/bilbop1/creator-os), [stream-deck-bridge](https://github.com/bilbop1/stream-deck-bridge), [studio-hq](https://github.com/bilbop1/studio-hq), [content-os-desk](https://github.com/bilbop1/content-os-desk) and [phone-capture-bridge](https://github.com/bilbop1/phone-capture-bridge).
+
 Built to help a first-timer go from a rough ask to one real, checked result inside their own folder — and then grow, only as fast as you want, all the way up to running dozens of projects from a single chat.
 
 If you've never built anything with AI before, start with the 2-minute [Start Here](START-HERE.md) guide or paste the starter prompt below. If you already run a workspace whose rules explicitly grant local autonomy or multi-project routing, [SKILL.md](SKILL.md) detects it automatically and runs at full speed on turn 1 with zero beginner walkthrough.

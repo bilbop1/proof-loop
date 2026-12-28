@@ -1,6 +1,10 @@
 *
 !/.gitignore
 !/README.md
+!/AGENT-INSTALL.md
+!/docs/
+!/docs/ECOSYSTEM.md
+!/docs/PUBLIC-RELEASE.md
 !/START-HERE.md
 !/SKILL.md
 !/references/

@@ -15,7 +15,7 @@ and visual deliverables:
   rounded cards, glass pills, Tailwind panels, or synthetic progress bars
   stamped onto video frames.
 - **Code-drawn bitmap graphics and HUD overlays:** Raw `PIL.ImageDraw` boxes,
-  `cv2.rectangle` neon frames, `matplotlib` charts dropped raw into videos, or
+  `cv2.rectangle` bright frames, `matplotlib` charts dropped raw into videos, or
   FFmpeg `drawbox`/`drawtext` HUD cards pretending to be motion graphics.
 - **Hand-coded LLM inline SVG "illustrations":** Multi-path inline `<svg>`
   cartoons, icons, mascots, or diagram art generated from model weights

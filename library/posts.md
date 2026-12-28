@@ -51,7 +51,7 @@ A task scheduled for tomorrow can fire into a busy session and just sit there. L
 Use your own team's embarrassing example. A new status agent that reports a stuck render faster still leaves the render stuck.
 
 ### 07 · A wild prediction is a hypothesis
-[Long-range prediction](https://x.com/realbilbop/status/2126693979986997648) · Text
+[Long-range prediction](https://x.com/i/status/2126693979986997648) · Text
 
 > Assume the dramatic forecast is wrong. Which small experiment is still worth running? Now assume it's right. What can we rehearse cheaply before it's normal?
 

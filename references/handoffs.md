@@ -50,7 +50,7 @@ Link evidence in the private workspace. Keys, customer info and full chat logs s
 
 ## Before you walk away
 
-On shared, jointly owned repos, have agents review partner PRs directly on GitHub and merge clean, tested changes within existing authority so the owner never has to relay messages.
+Review partner PRs directly on shared repos. Never merge in catch-up, full-stop or read-only mode. Elsewhere, merging requires explicit approval and passing checks. Apply the public release gate and final owner approval before any public push.
 
 Make sure the next agent knows what it may spend or change and when to stop. For each open question, write what would settle it. If repeated attempts keep showing the same problem, save the best checked version plus one failing example and move on to a different check.
 

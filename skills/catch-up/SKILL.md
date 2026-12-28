@@ -13,7 +13,7 @@ Run the steps in the thread that owns the work. From one coordinator chat ("catc
 
 ## Authority
 
-- **Narrow starter setup** (no rule grants local autonomy): look freely. Ask plainly before closing, commenting, force-pushing, deleting, or cancelling anything.
+- **Narrow starter setup** (no rule grants local autonomy): Ask plainly before closing, commenting, pushing, deleting or cancelling.
 - **Local authority already granted:** "catch up" authorizes closing this work's own PRs and issues, one handoff comment, rebasing its branch, cleaning up what it started, and settling its thread.
 - **Always:** never merge, never close someone else's PR, never publish, spend, or contact anyone beyond that one comment.
 
@@ -38,7 +38,7 @@ Choose **DROP** only on clear evidence. A borderline call is **CONTINUE**.
 
 1. **Check drift in meaning, not just in files.** Read what changed on the base branch since we split, and the user's latest correction. A changed API or goal can break work that still rebases cleanly.
 2. If the goal holds but the approach no longer fits, stop before pushing and put the smallest credible rewrite in the summary.
-3. Otherwise bring it current. Code: rebase onto the fresh base, compare with `git range-diff`, run focused checks, and push with `--force-with-lease`. Other work: reconcile it against the current files and re-run its check.
+3. Code: rebase, compare with `git range-diff`, test and push. Never force, even with `--force-with-lease`. Public pushes require the release gate and explicit final owner approval. For other work, reconcile and retest.
 4. Keep useful PR watches alive.
 
 Reply with exactly four short bullets per live piece of work, recommendation first, no wall of text. From a coordinator chat, add one line per thread dropped and settled.
