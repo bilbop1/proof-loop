@@ -412,6 +412,46 @@ def _positive(value: str) -> int:
     return number
 
 
+def route_skills(task, project, catalog):
+    """Catalog maps trusted skill paths to allowed project names or *."""
+    import sqlite3
+    from contextlib import closing
+
+    words = sorted(set(re.findall(r"[^\W_]{3,}", task.casefold())))[:64]
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE VIRTUAL TABLE skills USING fts5(path UNINDEXED, body, tokenize='porter')")
+        for path, scopes in catalog.items():
+            tokens = re.split(r"[,\s]+", scopes) if isinstance(scopes, str) else scopes
+            allowed = {token.strip() for token in tokens if token.strip()}
+            if project in allowed or "*" in allowed:
+                db.execute("INSERT INTO skills VALUES(?,?)", (str(path), Path(path).read_text("utf-8-sig")))
+        ranked = []
+        if words:
+            ranked = [r[0] for r in db.execute(
+                "SELECT path FROM skills WHERE skills MATCH ? ORDER BY rank,path LIMIT 2",
+                (" OR ".join(words),))]
+        return ranked or [r[0] for r in db.execute("SELECT path FROM skills ORDER BY path LIMIT 1")]
+
+
+def compile_run_brief(project, intent, source, task, negatives, tools, truth, catalog, checks, validate):
+    """Keep instructions distinct from prohibitions. Never truncate a lock to fit."""
+    if not all(isinstance(v, str) and v.strip() for v in (project, intent, source, task)):
+        raise ValueError("Missing intent, project, source or task")
+    if not checks or not all(isinstance(v, str) and v.strip() for v in checks):
+        raise ValueError("Missing acceptance checks")
+    validate(task)
+    skills = route_skills(task, project, catalog)
+    if not skills:
+        raise ValueError("No permitted skill")
+    brief = {"project": project, "INTENT-LOCK": intent, "source": source, "deliverable": task,
+             "KILLED-CONCEPTS": negatives, "OWNED-TOOLING": tools, "COMPILED TRUTH": truth,
+             "skills": skills, "checks": checks}
+    result = json.dumps(brief, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    if len(result.encode("utf8")) > 3000:
+        raise ValueError("Run brief exceeds 3000 bytes")
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compile project ledgers into small, checked state capsules.")
     sub = parser.add_subparsers(dest="command", required=True)

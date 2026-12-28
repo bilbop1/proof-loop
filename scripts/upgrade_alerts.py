@@ -161,7 +161,15 @@ def check_upgrades(root: Path, project: Path, ack: list[str], decision=None) -> 
             "docs": ["references/upgrade-alerts.md", "references/context-codification.md"],
             "verification_hint": "Record only their explicit choice with --context-decision accepted or declined.",
         })
+    if __package__:
+        from .jarvis_audit import audit
+    else:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from jarvis_audit import audit
     return {
+        "jarvis_audit": audit(project),
         "ok": True,
         "status": "UPGRADES_AVAILABLE" if pending else "UP_TO_DATE",
         "pending_count": len(pending),
@@ -200,5 +208,5 @@ def run(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": False, "status": "INVALID_INPUT", "error": str(exc)}, indent=2))
         return 2
     print(json.dumps(report, indent=2), flush=True)
-    print(_banner(report), file=sys.stderr)
+    print(_banner(report), report["jarvis_audit"]["summary"], file=sys.stderr)
     return 1 if report["pending"] else 0
