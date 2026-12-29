@@ -150,6 +150,7 @@ It also adds beginner-safe defaults, work that isn't code, and a check that has 
 - **Rebuilding something big without losing the plot.** Hand your assistant [context-glue.md](references/context-glue.md) before a major revamp: it checks the project against the real code and boils it down to one page of goals, live and dead code, past experiments and the next step.
 - **Keeping Windows smooth during background GPU renders.** Hand your assistant [windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): the measured history of false leads plus the complete six-layer fix (per-PID nested Job Objects, core partitioning, single-GPU queue, input priority floors, `HWND_BOTTOM` windowed renders, and DWM leak guards).
 - **UI, UX, GUI, or interactive polish.** Hand your assistant [beauty-intent-ux.md](references/beauty-intent-ux.md) alongside [additive-subtractive-forge.md](references/additive-subtractive-forge.md): amplify implicit beauty-intent on Turn 1 with human spring ease-in-out physics, poppy loading wheels, crisp 2-4 word human affordance copy, bounded scroll + hover-bridges, and real-browser visual proof.
+- **Preparing multi-project lanes for frontier model upgrades.** Hand your assistant [personalized-cev-harness.md](references/personalized-cev-harness.md) and validate each lane with `python scripts/wakeup_manifest.py validate WAKEUP-MANIFEST.json`: explicit root value profiles over passive log guessing, capability-absorption harnesses, backup-first Day-0 cutovers, and fanned-out live surface click audits against frustrated-prompt history.
 - **Genie only.** Paste this once, then say "Genie", "Genie blockers", "Genie since Friday", or "Genie, mostly the channel stuff".
 
 ```text
@@ -226,6 +227,7 @@ Full map:
 - [references/frontier-research-first.md](references/frontier-research-first.md) and [scripts/frontier_research_gate.py](scripts/frontier_research_gate.py): force a dated 30-90 day sweep across papers, builder demos and live repos before picking a stack or claiming a capability is not runnable yet.
 - [references/author-voice.md](references/author-voice.md) and [scripts/voice_gate.py](scripts/voice_gate.py): draft in the author's own voice, then block the stock AI version. Keep your voice profile outside the project folder.
 - [references/windows-dwm-gpu-headroom.md](references/windows-dwm-gpu-headroom.md): keep high-refresh Windows desktops smooth while background 3D renders, video encodes, and coding agents run.
+- [references/personalized-cev-harness.md](references/personalized-cev-harness.md) and [scripts/wakeup_manifest.py](scripts/wakeup_manifest.py): explicit per-lane value profiles, capability-absorption harnesses, backup-first frontier model upgrades, and fanned-out live surface click verification.
 - [references/upgrade-alerts.json](references/upgrade-alerts.json): the short list of upgrades big enough to interrupt you for.
 - [library/phrases.md](library/phrases.md): 10 sections of pasteable prompts from daily use.
 - [library/posts.md](library/posts.md): 23 curated public posts with a pasteable prompt and the exact way each one breaks.

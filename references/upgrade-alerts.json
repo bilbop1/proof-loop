@@ -80,6 +80,15 @@
       "applies_to": "Every YouTube, TikTok, Instagram, or media channel, thumbnail/overlay pipeline, PDF/media kit, and creator deliverable.",
       "docs": ["references/visual-craft-ban.md", "scripts/visual_slop_gate.py"],
       "verification_hint": "visual_slop_gate.py exits 0 on the project's video/overlay/document builders, fails with exit 2 on a planted Playwright/Pillow overlay or stock beige/serif PDF, and the cold visual judge confirms looks_codegen_or_ai_slop is false."
+    },
+    {
+      "id": "2026-12-29-personalized-cev-harness",
+      "date": "2026-12-29",
+      "headline": "Personalized CEV, Capability-Absorption Harnesses, and Day-0 Model Upgrades",
+      "why_high_value": "It replaces passive log guessing and premature project freezing with explicit per-lane value profiles, validated WAKEUP-MANIFEST.json files, backup-first cutovers, and fanned-out live surface click audits whenever a stronger frontier model lands.",
+      "applies_to": "Multi-project builders keeping parallel lanes pre-wired to absorb frontier model jumps cleanly without context rot or unverified surface drift.",
+      "docs": ["references/personalized-cev-harness.md", "scripts/wakeup_manifest.py"],
+      "verification_hint": "wakeup_manifest.py validate exits 0 on each lane's WAKEUP-MANIFEST.json, exits 2 when verifier_diff_family is false or backup_baseline is missing, and frontier upgrades run backup-first plus live surface click screenshots before cutover."
     }
   ]
 }
