@@ -215,6 +215,19 @@ class AutomateModeTests(unittest.TestCase):
                      "automation healthy", "automation everything", "automation available"):
             self.assertEqual(intake(text, source="owner")["mode"], "manual", text)
 
+    def test_naming_the_feature_after_a_start_verb_is_manual(self):
+        for verb in ("run", "start", "enable", "turn on", "please run"):
+            for noun in ("engine", "mode", "feature", "logic", "code", "gate", "rules", "settings", "handling",
+                         "tests", "checks", "suite", "script", "settings_page"):
+                text = f"{verb} automation {noun}"
+                result = intake(text, source="owner")
+                self.assertEqual((result["mode"], result["scope"], result["reason"]), ("manual", None, "discussion"), text)
+        # Real scopes still start, and "automate" itself keeps accepting these words.
+        for text, scope in (("run automation Daily reports", "Daily reports"), ("enable automation Publisher", "Publisher"),
+                            ("turn on automation", ""), ("automate dropdown tests", "dropdown tests")):
+            result = intake(text, source="owner")
+            self.assertEqual((result["mode"], result["scope"]), ("automate", scope), text)
+
     def test_problem_reports_are_manual(self):
         for text in ("automation needs fixing", "fix the automation", "automation requires repair",
                      "automation needs attention", "automation errors", "automation problems"):

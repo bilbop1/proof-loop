@@ -38,7 +38,7 @@ LEAD = (r"(?:(?:(?:you )?(?:just )?do it|go ahead|keep (?:driving|going)|yes|yea
         r"(?:don'?t|do not|stop) ask(?:ing)?(?: me)?(?: for permission)?)(?:[.!,;]+ ?| )(?:(?:and|then) )?){0,4}")
 COMMAND = re.compile(
     LEAD + r"(?:(?:just|please|now|full|fully) ){0,2}"
-    r"(?:automate|keep (?:on )?(?:driving and )?automating|(?:turn on|enable|run|start) automation)"
+    r"(?:automate|keep (?:on )?(?:driving and )?automating|(?P<noun>(?:turn on|enable|run|start) automation))"
     r"(?: (?P<scope>[\w#]+(?:[ /-][\w#]+){0,5}))?[.!]*", re.I)
 BUG = re.compile(
     r"\b(?:broken?|bugs?|crash(?:es|ed|ing)?|fail(?:s|ed|ing|ures?)?|p0|stuck|blocked|"
@@ -65,6 +65,9 @@ DISCUSSION = re.compile(
     r"\b(?:keyword|command|phrase|meaning|integrity|triggers?|triggered|works?|working|worked|do|does|did|has|had|"
     r"looks|seems|needs?|requires?|stopped|paused|off|on|never|no|not|nothing|none|less|"
     r"later|tomorrow|unless|except|without|instead|why|how|what|who|which|where)\b", re.I)
+# After "run automation", these name a part of the feature or a dev job, not work to automate.
+NOUN_USE = re.compile(
+    r"\b(?:engine|mode|feature|logic|code|gate|rules?|settings?|bugs?|handling|tests?|checks?|suite|scripts?)\b", re.I)
 INCIDENTAL = re.compile(
     r"\b(?:is|was|means?|word|said|say|quoted?|transcript|forwarded|relay|message|"
     r"user|agent|assistant|and|then|but|stop|hold|genie|cancel|please|because|when|if|should|would|could|will)\b", re.I)
@@ -133,7 +136,8 @@ def command(text):
     words = re.sub(r"[_/-]", " ", scope)
     if EXTERNAL.search(words):
         return None, "external_action"
-    if INCIDENTAL.search(words) or DISCUSSION.search(words):
+    if (INCIDENTAL.search(words) or DISCUSSION.search(words)
+            or (match["noun"] and NOUN_USE.search(words))):
         return None, "discussion"
     return scope, None
 
